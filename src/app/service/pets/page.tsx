@@ -158,10 +158,10 @@ export default function ServicePetsPage() {
             เราเข้าใจว่าน้องๆ คือสมาชิกคนสำคัญของครอบครัว บริการขนส่งด้วยรถกระบะตู้ทึบ ป้องกันแดดฝนอย่างดี สะอาด ปลอดเชื้อ ถ่ายรูปและวิดีโออัปเดตสถานะแบบ Real-time
           </p>
           
-          <div className="flex flex-col sm:flex-row justify-center items-center gap-4 max-w-md mx-auto hidden md:flex">
+          <div className="hidden md:flex flex-col sm:flex-row justify-center items-center gap-4 max-w-lg mx-auto">
             <a 
               href={SITE.phoneHref} 
-              className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 py-3.5 px-8 rounded-full font-bold text-base text-white bg-gradient-to-r from-amber-500 to-orange-500 shadow-neon-orange transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(245,158,11,0.9)]"
+              className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 whitespace-nowrap py-3.5 px-8 rounded-full font-bold text-base text-white bg-gradient-to-r from-amber-500 to-orange-500 shadow-neon-orange transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(245,158,11,0.9)]"
             >
               <FaPhoneVolume className="shrink-0 animate-pulse" /> 
               <span>โทรจองคิวรถ</span>
@@ -171,7 +171,7 @@ export default function ServicePetsPage() {
               href={SITE.lineUrl} 
               target="_blank" 
               rel="noreferrer" 
-              className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 py-3.5 px-8 rounded-full font-bold text-base text-white bg-[#06C755] shadow-neon-green transition-all duration-300 hover:scale-105 hover:bg-[#05b84e]"
+              className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 whitespace-nowrap py-3.5 px-8 rounded-full font-bold text-base text-white bg-[#06C755] shadow-neon-green transition-all duration-300 hover:scale-105 hover:bg-[#05b84e]"
             >
               <FaLine className="text-xl shrink-0" /> 
               <span>ทักไลน์ (24 ชม.)</span>
@@ -345,7 +345,7 @@ export default function ServicePetsPage() {
             <div className="lg:col-span-5 relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl aspect-[3/4] lg:aspect-auto bg-slate-900">
               <Image 
                 src="/images/services/nm18-pet-taxi-service.webp" 
-                alt="Pet Transport Service N&M18" 
+                alt="บริการรับส่งสัตว์เลี้ยง Pet Taxi ด้วยรถกระบะตู้ทึบ N&M18 TRANSPORT" 
                 fill 
                 loading="lazy"
                 quality={75}

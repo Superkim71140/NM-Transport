@@ -9,7 +9,7 @@ const SERVICE_LINKS = [
   { href: '/service/moving', label: 'ขนย้ายของ / ย้ายบ้าน' },
   { href: '/service/pets', label: 'รับส่งสัตว์เลี้ยง (Pet Taxi)' },
   { href: '/service/moto', label: 'ขนส่งมอเตอร์ไซค์ / บิ๊กไบค์' },
-  { href: '/service/cargo', label: 'ส่งสินค้าโรงงาน / พาเลท (B2B)' },
+  { href: '/service/cargo', label: 'ส่งสินค้าโรงงาน / พาเลท' },
   { href: '/route', label: 'เส้นทางขนส่งต่างจังหวัด' },
 ];
 

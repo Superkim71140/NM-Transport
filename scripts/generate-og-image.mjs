@@ -49,6 +49,12 @@ const TARGETS = [
     label: 'Pet Taxi  ·  รับส่งสัตว์เลี้ยง',
     sub: 'Climate-managed enclosed van, Bangkok to Chonburi & Rayong  ·  095-801-0958',
   },
+  {
+    file: 'nm18-cargo-og-1200x630.jpg',
+    source: 'public/images/portfolio/nm18-multi-truck-industrial-drum-convoy.webp',
+    label: 'Factory Cargo & Pallet Transport',
+    sub: 'Direct enclosed pickup dispatch to Amata, Bowin & Rayong  ·  095-801-0958',
+  },
 ];
 
 function overlay(label, sub) {

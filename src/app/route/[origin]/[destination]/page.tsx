@@ -8,7 +8,7 @@ import { Container } from '@/components/ui/Container';
 import { DirectAnswerBox } from '@/components/seo/DirectAnswerBox';
 import { QuickQuoteBuilder } from '@/components/conversion/QuickQuoteBuilder';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { SITE, absoluteUrl } from '@/data/site-config';
+import { ORGANIZATION_ID, SITE, absoluteUrl } from '@/data/site-config';
 import {
   buildBreadcrumbList,
   buildFaqPage,
@@ -177,14 +177,11 @@ export default function LongHaulRoutePage({ params }: Props) {
         url: absoluteUrl(canonicalPath),
         priceCurrency: SITE.currency,
         availability: 'https://schema.org/InStock',
+        seller: { '@id': ORGANIZATION_ID },
         priceSpecification: {
           '@type': 'PriceSpecification',
           minPrice: 4500,
           priceCurrency: SITE.currency,
-        },
-        itemOffered: {
-          '@type': 'Service',
-          name: serviceName,
         },
       }
     : buildPriceOffer({
@@ -229,10 +226,11 @@ export default function LongHaulRoutePage({ params }: Props) {
   const relatedRoutes = [...sameCategoryRoutes, ...otherCategoryRoutes].slice(0, 4);
 
   return (
-    <main className="bg-[#02040a] min-h-screen text-[#e2e8f0] pb-[80px]" style={{ backgroundImage: "radial-gradient(circle at 50% 0%, #1a2c4e 0%, #02040a 70%)", backgroundAttachment: "fixed" }}>
+    <main className="min-h-screen nm-ambient-page relative overflow-hidden text-[#e2e8f0] pb-[80px]">
+      <div aria-hidden="true" className="nm-ambient-grid pointer-events-none absolute inset-x-0 top-0 h-[420px]" />
       <JsonLd id={`route-${route.originSlug}-${route.destinationSlug}-jsonld`} data={schemaGraph} />
 
-      <Container className="pt-10 max-w-[900px] mx-auto px-5">
+      <Container className="pt-10 max-w-[900px] mx-auto px-5 relative z-10">
         {/* Breadcrumb Navigation UI */}
         <nav className="text-sm text-text-gray mb-6 flex items-center gap-2" aria-label="Breadcrumb">
           <Link href="/" className="hover:text-orange-lava transition-colors">หน้าแรก</Link>

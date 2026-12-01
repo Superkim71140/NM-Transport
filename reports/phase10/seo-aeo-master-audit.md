@@ -537,6 +537,45 @@ Phase 13 resolved 10 deep architectural/on-page audit findings across canonicals
 - **Workspace CSS Settings**: Added `.vscode/settings.json` with `"css.lint.unknownAtRules": "ignore"` to silence Tailwind at-rule noise in VS Code Problems.
 - **Phase 13 Verification**: `npm run llms:build` (`177.1 KB`, `/service/cargo` + `คุณนัท`), `tsc` (0 errors), `lint` (0 warnings), clean `build` (`137/137` static pages), `validate-service-areas.mjs` (29/159), `validate-phase10.mjs --quiet` (`131` pages validated, 0 failures, 0 warnings), and HTTP smoke check on port `3389` confirming HTTP `200` on `/`, `/service/cargo`, `/service/moving`, `/service/moto`, `/service/pets`, `/area/thonburi` (`jsonLdBlocks=2`), `/area/chonburi`, `/location/bang-khae`, `/location/chatuchak` (`noindex=true`), `/route/bangkok/phuket`, `/blog`, `/sitemap.xml` (`urls=80`, `imageLocs=59`), and `/llms.txt` (`cargo=true`, `contactNat=true`).
 
+---
+
+## 18. Phase 14 Ambient Lighting & Editorial Visual Upgrade Addendum
+
+Phase 14 introduced a zero-JS, pure-CSS dark-mode ambient lighting system across all blog and service-area pages and paired every editorial guide with real Phase 11/12.4 `.webp` portfolio photos without hurting Core Web Vitals.
+
+### 18.1 Pure-CSS Ambient Lighting System (`src/app/globals.css`)
+- Added `.nm-ambient-page` (base `#050a14` + top navy spotlight + subtle orange/sky dual-tone radial glows), `.nm-ambient-grid` (36px CSS grid limited to top `420px` hero band via `mask-image`), `.nm-divider-glow` (1px horizontal sky/orange gradient divider), and `.nm-editorial-card` (`rgba(11, 22, 43, 0.75)` surface with crisp hairline border).
+- Applied `.nm-ambient-page` + `.nm-ambient-grid` + `.nm-divider-glow` across `/blog`, all 4 `/blog/*` articles, `/area`, all 10 `/area/[zone]` hubs, and all 86 `/location/[district]` pages, replacing heavy `blur-3xl` divs and `backgroundAttachment: "fixed"`.
+
+### 18.2 Editorial Visual-Text Pairing & Image Sitemap Expansion
+- **`src/components/blog/EditorialPhotoSplit.tsx`**: Created alternating 2-column visual-editorial component (`aspect-[4/3]`, `loading="lazy"`, `quality={75}`, `sizes="(max-width: 768px) 100vw, 380px"`, `FaCircleCheck` bullets).
+- **`src/app/blog/page.tsx`**: Added `aspect-[16/9]` `.webp` thumbnails (`loading="lazy"`) to all 4 article cards.
+- **Blog Articles (`condo-moving-thonburi-bangkok`, `pet-transport-bangkok-chonburi-rayong`, `ultimate-moving-guide`, `packing-fragile-items`)**: Compacted the 6 condo prep cards into a 2-column × 6-card grid and embedded `3` verified real `.webp` portfolio/service photos per article (`EditorialPhotoSplit` blocks) while preserving all JSON-LD graphs, pricing tables, checklists, and FAQs.
+- **`src/lib/sitemap-entries.ts`**: Expanded `<image:loc>` coverage across all 4 blog articles (`59` → **`68` `<image:loc>` tags**, `80` `<url>` entries) with `LAST_MODIFIED` set to `2026-12-02`.
+
+### 18.3 Phase 14 Verification Log
+- `npx tsc --noEmit` → `0` errors.
+- `npm run lint` → `✔ No ESLint warnings or errors`.
+- `npm run build` (clean `.next`) → `137/137` static pages compiled cleanly.
+- `node scripts/validate-service-areas.mjs` → `✓ service-areas dataset integrity OK (29 districts / 159 sub-districts)`.
+- `node scripts/validate-phase10.mjs --quiet` → `Pages validated: 131`, `0` failures, `0` warnings.
+- HTTP smoke check (`next start` on port `3388`) → HTTP `200` + `nmAmbient=true` on `/blog`, all 4 `/blog/*` pages (`uniqueWebpImgs=3`, `lazy=true` on each), `/area`, `/area/thonburi`, `/location/bang-khae`, and `/sitemap.xml` (`urls=80`, `imageLocs=68`).
+
+### 18.4 Phase 14.1 Hotfix — `/service/cargo` Hero Contrast, `(B2B)` Copy Removal & Navbar Polish
+- **`src/app/service/cargo/page.tsx`**: Added 3-layer Hero stack matching `/service/moto` (`bg-gradient-to-b` + `radial-gradient` center vignette `rgba(5,10,20,0.45) -> 0.88`, `drop-shadow` on `<h1>`), rebalanced `<h1>` sizing (`text-3xl sm:text-4xl md:text-5xl`), updated pill badge to `บริการขนส่งสินค้าโรงงาน & นิคมอุตสาหกรรม 24 ชม.`, and added `whitespace-nowrap` to Hero CTAs across `/service/cargo`, `/service/moving`, `/service/moto`, and `/service/pets`.
+- **Removed `(B2B)` / `B2B` from user-facing UI**: Updated `Header.tsx` (`สินค้าโรงงาน`), `Footer.tsx` (`ส่งสินค้าโรงงาน / พาเลท`), `/service/cargo`, `public/llms.txt`, and `scripts/generate-llms-full.mjs`.
+- **`src/components/layout/Header.tsx`**: Tuned desktop logo width (`w-[128px] xl:w-[165px]`), nav spacing (`gap-3.5 xl:gap-5`), and `whitespace-nowrap` across all links, `"พื้นที่ให้บริการ"` dropdown, and CTA buttons so the navbar stays strictly single-line across `1024px–1440px`.
+- **Phase 14.1 Verification**: `npm run llms:build` (`177.1 KB`), `tsc` (0 errors), `lint` (0 warnings), clean `build` (`137/137` static pages), `validate-service-areas.mjs` (29/159), `validate-phase10.mjs --quiet` (131 pages, 0 failures), and HTTP smoke check on port `3387` confirming HTTP `200`, `noB2B=true`, and `/service/cargo` Hero vignette/badge.
+
+### 18.5 Phase 14.2 Pre-Launch Final Polish Addendum
+1. **Deleted Legacy Artifact**: Removed `public/e3b5a2a961fd4861.htm` (old Z.com control-panel error HTML) so it returns `404` and cannot be indexed.
+2. **Legacy Blog OG & Schema Upgrades (`packing-fragile-items`, `ultimate-moving-guide`)**: Replaced broken `/images/portfolio/S__2531424.jpg` references with `/images/og/nm18-moving-og-1200x630.jpg` (`1200×630`) and upgraded JSON-LD to `<JsonLd>` + `buildGraph` (`WebPage` + `BlogPosting` + `BreadcrumbList` + 3-question `FAQPage` synced with visible `<details>` FAQs).
+3. **`QuickQuoteBuilder` & Route Schema/Ambient (`route/[origin]/[destination]`)**: Verified fallback `resolveInitialArea` → `OTHER` pre-fill in `QuickQuoteBuilder.tsx`; removed circular nested `itemOffered: { '@type': 'Service' }` inside `offerNode` for routes `> 500` km (added `seller: { '@id': ORGANIZATION_ID }`); replaced inline `backgroundAttachment: "fixed"` with `.nm-ambient-page` + `.nm-ambient-grid`.
+4. **Homepage `/service/cargo` Feature, Dedicated Cargo OG & Zone Cross-Links**: Added a 4th `ServiceCard` (`/service/cargo`, `เริ่ม 1,500.-`) in `src/app/page.tsx` (`lg:grid-cols-4`) and swapped heavy blur blobs in `#services` + Section 5 for `.nm-ambient-page`; generated `public/images/og/nm18-cargo-og-1200x630.jpg` via `npm run og:build` (`1200×630`); added a 6th gallery card (`nm18-night-service-24h-moving-truck.webp`) on `/service/cargo`; added `/service/cargo` and Pet Taxi guide cross-links (`chonburi` / `rayong`) in `/area/[zone]`.
+5. **Tightened `<title>` Tags**: Shortened `/` (`HOME_TITLE`), `/service/moving`, `/service/moto`, `/area`, and `/location/ramintra` titles to avoid mobile SERP truncation while keeping target keywords and brand.
+6. **Alt Text, Organization Schema & `/works` OG**: Updated `/service/pets` secondary image `alt` to descriptive Thai (`บริการรับส่งสัตว์เลี้ยง Pet Taxi ด้วยรถกระบะตู้ทึบ N&M18 TRANSPORT`), added `ขนส่งสินค้าโรงงาน พาเลท เครื่องจักร` to `organizationNode().description`, and switched `/works` OG/Twitter image to `nm18-transport-og-1200x630.jpg` (`1200×630`).
+7. **Phase 14.2 Verification**: `npm run llms:build` (`177.1 KB`), `tsc` (0 errors), `lint` (0 warnings), clean `build` (`137/137` static pages), `validate-service-areas.mjs` (29/159), `validate-phase10.mjs --quiet` (`131` pages, 0 failures, 0 warnings), and HTTP smoke check on port `3386` confirming `/e3b5a2a961fd4861.htm` → `404`, both legacy blogs → `200` (`og=true`, `breadcrumb=true`, `faq=true`), `/service/cargo` → `200` (`og=true`, `galleryCards=6/6`), `/route/bangkok/phuket` → `200` (`nmAmbient=true`, `quickQuote=true`), `/` → `200` (`cargoServiceCard=true`), and `/area/chonburi` → `200` (`petGuideLink=true`).
+
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Built by agricidaniel — Join the AI Marketing Hub community
 🆓 Free  → https://www.skool.com/ai-marketing-hub

@@ -45,5 +45,7 @@ superpowers-main/
 nm-transport-code-bundle.txt
 phase10-review-*.txt
 seo-full-review-*.md
+final-seo-audit-*.md
+.env*
 
 

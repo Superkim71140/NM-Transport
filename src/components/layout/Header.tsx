@@ -81,7 +81,7 @@ export const Header: React.FC = () => {
     { label: 'ย้ายบ้าน/หอพัก', href: '/service/moving', icon: FaBoxOpen },
     { label: 'รับส่งสัตว์เลี้ยง', href: '/service/pets', icon: FaPaw },
     { label: 'ขนส่งมอเตอร์ไซค์', href: '/service/moto', icon: FaMotorcycle },
-    { label: 'สินค้าโรงงาน (B2B)', href: '/service/cargo', icon: FaIndustry },
+    { label: 'สินค้าโรงงาน', href: '/service/cargo', icon: FaIndustry },
     { label: 'ผลงาน', href: '/works', icon: FaImages },
     { label: 'ติดต่อเรา', href: '/contact', icon: FaPhoneVolume },
   ];
@@ -108,7 +108,7 @@ export const Header: React.FC = () => {
         {/* Brand Logo */}
         <Link 
           href="/" 
-          className="flex items-center gap-2 relative h-[48px] md:h-[62px] w-[140px] md:w-[180px] transition-transform duration-300 hover:scale-105" 
+          className="flex items-center gap-2 relative h-[48px] md:h-[58px] w-[128px] xl:w-[165px] shrink-0 transition-transform duration-300 hover:scale-105" 
           onClick={closeMobileMenu}
           aria-label="NM-Transport หน้าแรก"
         >
@@ -117,19 +117,19 @@ export const Header: React.FC = () => {
             alt="N&M18 TRANSPORT รถกระบะตู้ทึบรับจ้าง" 
             fill 
             className="object-contain" 
-            sizes="(max-width: 768px) 140px, 180px"
+            sizes="(max-width: 1280px) 128px, 165px"
           />
         </Link>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-5 xl:gap-6" aria-label="Main Navigation">
+        <nav className="hidden lg:flex items-center gap-3.5 xl:gap-5" aria-label="Main Navigation">
           {navLinks.map((link) => {
             const active = isActive(link.href);
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-sm font-medium whitespace-nowrap transition-all duration-200 py-1 relative hover:text-white ${
+                className={`text-[13px] xl:text-sm font-medium whitespace-nowrap transition-all duration-200 py-1 relative hover:text-white ${
                   active
                     ? 'text-orange-lava font-semibold after:content-[\'\'] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-orange-lava after:rounded-full after:shadow-[0_0_8px_rgba(255,69,0,0.8)]'
                     : 'text-text-gray hover:text-white'
@@ -144,7 +144,7 @@ export const Header: React.FC = () => {
           <div className="relative group">
             <button 
               type="button"
-              className={`flex items-center gap-1.5 text-sm font-medium transition-all py-1 relative hover:text-white ${isAreaActive ? 'text-orange-lava font-semibold' : 'text-text-gray'}`}
+              className={`flex items-center gap-1.5 whitespace-nowrap text-[13px] xl:text-sm font-medium transition-all py-1 relative hover:text-white ${isAreaActive ? 'text-orange-lava font-semibold' : 'text-text-gray'}`}
             >
               พื้นที่ให้บริการ
               <FaChevronDown className="text-xs transition-transform group-hover:rotate-180" aria-hidden="true" />
@@ -166,13 +166,13 @@ export const Header: React.FC = () => {
         </nav>
 
         {/* CTA Action Buttons (Desktop) */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden md:flex items-center gap-2.5 shrink-0">
           <a
             href={SITE.lineUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="แอดไลน์สอบถามราคา N&M18 TRANSPORT"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-line-green/10 text-line-green border border-line-green/30 transition-all duration-300 hover:bg-line-green hover:text-white hover:shadow-neon-green focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-green"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold bg-line-green/10 text-line-green border border-line-green/30 transition-all duration-300 hover:bg-line-green hover:text-white hover:shadow-neon-green focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-green"
           >
             <FaLine className="text-sm shrink-0" aria-hidden="true" />
             <span>เช็คราคา Line</span>
@@ -181,7 +181,7 @@ export const Header: React.FC = () => {
           <a
             href={SITE.phoneHref}
             aria-label={`โทรติดต่อ N&M18 TRANSPORT ${SITE.phoneDisplay}`}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs md:text-sm font-bold bg-gradient-to-r from-orange-lava to-orange-glow text-white shadow-neon-orange transition-all duration-300 hover:scale-105 hover:shadow-[0_0_25px_rgba(255,69,0,0.8)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-lava"
+            className="inline-flex items-center gap-2 whitespace-nowrap px-4 py-2 rounded-full text-xs xl:text-sm font-bold bg-gradient-to-r from-orange-lava to-orange-glow text-white shadow-neon-orange transition-all duration-300 hover:scale-105 hover:shadow-[0_0_25px_rgba(255,69,0,0.8)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-lava"
           >
             <FaPhoneVolume className="text-sm shrink-0 animate-[pulseIcon_1.5s_infinite]" aria-hidden="true" />
             <span>{SITE.phoneDisplay}</span>

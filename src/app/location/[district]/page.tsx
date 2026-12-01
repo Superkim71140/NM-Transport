@@ -79,7 +79,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : `/location/${location.slug}`;
 
   const title = core
-    ? `รถรับจ้างขนของ ${core.thaiName} ย้ายบ้าน ย้ายคอนโด เริ่ม 1,000.-`
+    ? core.slug === 'ramintra'
+      ? 'รถรับจ้างขนของ รามอินทรา ย้ายบ้าน ย้ายคอนโด เริ่ม 1,000.-'
+      : `รถรับจ้างขนของ ${core.thaiName} ย้ายบ้าน ย้ายคอนโด เริ่ม 1,000.-`
     : `รถรับจ้างขนของ ${location.thaiName} ย้ายบ้าน ย้ายหอพัก ${location.zone}`;
 
   const description = core
@@ -569,10 +571,11 @@ export default function LocationPage({ params }: Props) {
   ]);
 
   return (
-    <main className="min-h-screen bg-[#050a14] pb-24 text-slate-200">
+    <main className="min-h-screen nm-ambient-page relative overflow-hidden pb-24 text-slate-200">
+      <div aria-hidden="true" className="nm-ambient-grid pointer-events-none absolute inset-x-0 top-0 h-[420px]" />
       <JsonLd id={`location-${location.slug}-jsonld`} data={graph} />
 
-      <Container className="max-w-[1040px] px-5 pt-10">
+      <Container className="max-w-[1040px] px-5 pt-10 relative z-10">
         {/* Breadcrumbs */}
         <nav aria-label="Breadcrumb" className="mb-6">
           <ol className="flex flex-wrap items-center gap-2 text-xs text-slate-400 sm:text-sm">

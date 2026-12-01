@@ -1,60 +1,106 @@
-import { FaCalendarCheck, FaListCheck, FaBoxesStacked, FaTruck, FaTriangleExclamation, FaArrowRight, FaFileInvoiceDollar, FaCircleXmark } from 'react-icons/fa6';
+import { FaCalendarCheck, FaListCheck, FaBoxesStacked, FaTruck, FaTriangleExclamation, FaArrowRight, FaFileInvoiceDollar, FaCircleXmark, FaCircleQuestion } from 'react-icons/fa6';
 import { FaClock, FaBuilding, FaBoxOpen, FaMotorcycle, FaPhone, FaLine } from 'react-icons/fa6';
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Container } from '../../../components/ui/Container';
+import { EditorialPhotoSplit } from '../../../components/blog/EditorialPhotoSplit';
+import { JsonLd } from '../../../components/seo/JsonLd';
+import { ORGANIZATION_ID, SITE, WEBSITE_ID, absoluteUrl } from '../../../data/site-config';
+import { buildBreadcrumbList, buildFaqPage, buildGraph, buildWebPageNode } from '../../../lib/schema';
+
+const PAGE_PATH = '/blog/ultimate-moving-guide';
+const OG_IMAGE = '/images/og/nm18-moving-og-1200x630.jpg';
+const PAGE_TITLE = 'คู่มือย้ายบ้าน ย้ายคอนโด ย้ายหอพัก วางแผนขนย้ายอย่างปลอดภัย';
+const PAGE_DESCRIPTION =
+  'เจาะลึกขั้นตอนการวางแผนย้ายบ้าน ย้ายคอนโด ย้ายหอพัก วิธีเตรียมตัว แพ็คของ และเลือกประเภทรถขนของรับจ้างให้ปลอดภัย ประหยัดงบ และคุ้มค่าที่สุด';
+const HEADLINE = 'คู่มือย้ายบ้าน ย้ายคอนโด และย้ายหอพัก ฉบับครบถ้วน วางแผนขนย้ายปลอดภัย';
+
+const guideFaqs = [
+  {
+    question: 'ควรจองรถรับจ้างย้ายบ้านหรือย้ายคอนโดล่วงหน้ากี่วัน?',
+    answer:
+      'แนะนำจองล่วงหน้า 1–3 วัน สำหรับวันธรรมดา และ 5–7 วันหากย้ายตรงกับวันเสาร์–อาทิตย์หรือช่วงสิ้นเดือน ส่วนงานด่วนสามารถโทรเช็คคิวรถกับคุณนัทได้ตลอด 24 ชั่วโมงที่ 095-801-0958',
+  },
+  {
+    question: 'ย้ายหอหรือคอนโด 1 ห้องนอน ใช้รถกระบะตู้ทึบเที่ยวเดียวพอไหม?',
+    answer:
+      'โดยส่วนใหญ่เพียงพอสำหรับกล่องของใช้ ตู้เย็น เครื่องซักผ้า และเฟอร์นิเจอร์ 2–3 ชิ้น ทีมงานแนะนำให้ถ่ายรูปสิ่งของทั้งหมดส่งทาง LINE @952yyanc เพื่อเลือกขนาดรถให้พอดีในรอบเดียว',
+  },
+  {
+    question: 'รถกระบะตู้ทึบเข้าลานจอดคอนโดหรือซอยแคบได้ไหม?',
+    answer:
+      'ได้ครับ ตู้ทึบมีความสูงประมาณ 2.10 เมตร คล่องตัวเข้าซอยแคบได้ หากอาคารมีคานต่ำกว่า 2.10 เมตร ทีมงานจะจอดที่จุด Loading Bay ด้านนอกแล้วใช้รถเข็นลำเลียงขึ้นลิฟต์แทน',
+  },
+];
 
 export const metadata: Metadata = {
-  title: "คู่มือย้ายบ้าน ย้ายคอนโด ย้ายหอพัก วางแผนขนย้ายอย่างปลอดภัย",
-  description: "เจาะลึกขั้นตอนการวางแผนย้ายบ้าน ย้ายคอนโด ย้ายหอพัก วิธีเตรียมตัว แพ็คของ และเลือกประเภทรถขนของรับจ้างให้ปลอดภัย ประหยัดงบ และคุ้มค่าที่สุด",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   alternates: {
-    canonical: "/blog/ultimate-moving-guide",
+    canonical: absoluteUrl(PAGE_PATH),
   },
   openGraph: {
-    title: "คู่มือย้ายบ้าน ย้ายคอนโด และย้ายหอพัก ฉบับครบถ้วน วางแผนขนย้ายปลอดภัย",
-    description: "เจาะลึกขั้นตอนการวางแผนย้ายบ้าน ย้ายคอนโด ย้ายหอพัก วิธีเตรียมตัว แพ็คของ และเลือกประเภทรถขนของรับจ้างให้ปลอดภัย ประหยัดงบ และคุ้มค่าที่สุด",
-    url: "https://www.nm18transport.com/blog/ultimate-moving-guide",
-    images: [{ url: "https://www.nm18transport.com/images/portfolio/S__2531424.jpg" }],
-    type: "article",
+    title: HEADLINE,
+    description: PAGE_DESCRIPTION,
+    url: absoluteUrl(PAGE_PATH),
+    siteName: SITE.name,
+    locale: SITE.locale,
+    images: [
+      {
+        url: absoluteUrl(OG_IMAGE),
+        width: SITE.ogImageWidth,
+        height: SITE.ogImageHeight,
+        alt: HEADLINE,
+      },
+    ],
+    type: 'article',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: HEADLINE,
+    description: PAGE_DESCRIPTION,
+    images: [absoluteUrl(OG_IMAGE)],
   },
 };
 
 export default function UltimateMovingGuidePage() {
-  const articleSchema = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "@id": "https://www.nm18transport.com/blog/ultimate-moving-guide#article",
-    "isPartOf": {
-      "@id": "https://www.nm18transport.com/#website"
+  const graph = buildGraph([
+    buildWebPageNode({
+      path: PAGE_PATH,
+      name: HEADLINE,
+      description: PAGE_DESCRIPTION,
+      image: OG_IMAGE,
+    }),
+    {
+      '@type': 'BlogPosting',
+      '@id': `${absoluteUrl(PAGE_PATH)}#article`,
+      isPartOf: { '@id': WEBSITE_ID },
+      mainEntityOfPage: { '@id': `${absoluteUrl(PAGE_PATH)}#webpage` },
+      headline: HEADLINE,
+      description: PAGE_DESCRIPTION,
+      inLanguage: SITE.inLanguage,
+      datePublished: '2026-06-12T11:00:00+07:00',
+      dateModified: '2026-12-02T00:00:00+07:00',
+      author: { '@id': ORGANIZATION_ID },
+      publisher: { '@id': ORGANIZATION_ID },
+      image: absoluteUrl(OG_IMAGE),
     },
-    "mainEntityOfPage": "https://www.nm18transport.com/blog/ultimate-moving-guide",
-    "headline": "คู่มือย้ายบ้าน ย้ายคอนโด และย้ายหอพัก ฉบับครบถ้วน วางแผนขนย้ายปลอดภัย",
-    "description": "เจาะลึกขั้นตอนการวางแผนย้ายบ้าน ย้ายคอนโด ย้ายหอพัก วิธีเตรียมตัว แพ็คของ และเลือกประเภทรถขนของรับจ้างให้ปลอดภัย ประหยัดงบ และคุ้มค่าที่สุด",
-    "inLanguage": "th-TH",
-    "datePublished": "2026-06-12T11:00:00+07:00",
-    "dateModified": "2026-06-12T11:00:00+07:00",
-    "author": {
-      "@id": "https://www.nm18transport.com/#organization"
-    },
-    "publisher": {
-      "@id": "https://www.nm18transport.com/#organization"
-    },
-    "image": "https://www.nm18transport.com/images/portfolio/S__2531424.jpg"
-  };
+    buildBreadcrumbList([
+      { name: 'หน้าแรก', item: '/' },
+      { name: 'บทความและคู่มือขนย้าย', item: '/blog' },
+      { name: 'คู่มือย้ายบ้านฉบับสมบูรณ์', item: PAGE_PATH },
+    ]),
+    buildFaqPage(guideFaqs, PAGE_PATH),
+  ]);
 
   return (
-    <main className="bg-[#02040a] min-h-screen text-[#e2e8f0] pb-[70px] md:pb-[40px]" style={{ backgroundImage: "radial-gradient(circle at 50% 0%, #1a2c4e 0%, #02040a 70%)", backgroundAttachment: "fixed" }}>
-      <script
-        type="application/ld+json"
-        id="blog-pillar-jsonld"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(articleSchema).replace(/</g, '\\u003c'),
-        }}
-      />
+    <main className="min-h-screen nm-ambient-page relative overflow-hidden text-[#e2e8f0] pb-[70px] md:pb-[40px]">
+      <div aria-hidden="true" className="nm-ambient-grid pointer-events-none absolute inset-x-0 top-0 h-[420px]" />
+      <JsonLd id="blog-pillar-jsonld" data={graph} />
 
-      <article className="max-w-[850px] mx-auto px-5 pt-[60px] md:pt-[80px]">
+      <Container className="max-w-[850px] px-5 pt-10 md:pt-14 relative z-10">
+        <article>
         <header className="mb-8 border-b border-white/10 pb-6 text-center md:text-left">
           <div className="flex items-center justify-center md:justify-start gap-3 text-sm text-text-gray mb-3">
             <span className="bg-orange-lava/10 text-orange-lava px-3 py-1 rounded-full font-semibold">คู่มือขนย้าย</span>
@@ -121,20 +167,38 @@ export default function UltimateMovingGuidePage() {
             <FaTruck aria-hidden="true" focusable="false" className="h-[1em] w-[1em] shrink-0 -moving text-orange-lava" /> 5. วิธีเลือกประเภทรถขนของให้เหมาะสม
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-4">
-            <div className="bg-white/5 border border-white/10 p-5 rounded-xl text-center">
+            <div className="nm-editorial-card p-5 rounded-xl text-center">
               <h3 className="text-orange-lava font-bold text-lg mb-2">รถกระบะตู้ทึบ</h3>
               <p className="text-sm text-text-gray">เหมาะสำหรับการย้ายหอพัก ย้ายคอนโด หรือย้ายห้องพักสัมภาระไม่เกิน 1-2 ตู้/เตียง และกล่องบรรจุภัณฑ์ทั่วไป ตู้ทึบช่วยกันแดดกันฝนได้ 100%</p>
             </div>
-            <div className="bg-white/5 border border-white/10 p-5 rounded-xl text-center">
+            <div className="nm-editorial-card p-5 rounded-xl text-center">
               <h3 className="text-orange-lava font-bold text-lg mb-2">รถ 4 ล้อใหญ่</h3>
               <p className="text-sm text-text-gray">มีขนาดใหญ่กว่ารถกระบะ เหมาะสำหรับการย้ายทาวน์โฮม คอนโดขนาดใหญ่ หรือบ้านที่มีของชิ้นใหญ่ เช่น ตู้เย็นขนาดใหญ่ ที่นอน 6 ฟุต หลายหลัง</p>
             </div>
-            <div className="bg-white/5 border border-white/10 p-5 rounded-xl text-center">
+            <div className="nm-editorial-card p-5 rounded-xl text-center">
               <h3 className="text-orange-lava font-bold text-lg mb-2">รถ 6 ล้อรับจ้าง</h3>
               <p className="text-sm text-text-gray">เหมาะสำหรับการย้ายบ้านเดี่ยวทั้งหลัง ย้ายสำนักงาน หรือขนส่งสินค้าล็อตใหญ่ที่ต้องการพื้นที่การบรรทุกสูงเป็นพิเศษ</p>
             </div>
           </div>
+
+          <div className="mt-8">
+            <EditorialPhotoSplit
+              imageSrc="/images/portfolio/nm18-night-service-24h-moving-truck.webp"
+              imageAlt="บริการย้ายบ้านด่วนช่วงกลางคืนตลอด 24 ชั่วโมง ด้วยรถกระบะตู้ทึบ N&M18 TRANSPORT"
+              caption="บริการย้ายบ้านด่วนช่วงกลางคืน 24 ชม. เลี่ยงรถติดและสะดวกสำหรับลูกค้าที่ติดงานกลางวัน"
+              badge="พร้อมวิ่งงาน 24 ชม."
+              title="เลือกช่วงเวลาย้ายที่คล่องตัว ทั้งกลางวันและรอบกะกลางคืน"
+              summary="สำหรับเส้นทางในกรุงเทพฯ-ปริมณฑล การนัดหมายนอกชั่วโมงเร่งด่วนช่วยประหยัดเวลาเดินทางได้มาก"
+              bullets={[
+                'ให้บริการตลอด 24 ชั่วโมง เลือกเวลาเริ่มงานตามความสะดวกและระเบียบคอนโด',
+                'ตู้ทึบปิดมิดชิด กันแดด กันฝน และฝุ่นละอองตลอดเส้นทาง',
+                'ประเมินขนาดรถให้พอดีในรอบเดียวจากรูปถ่ายสัมภาระ',
+              ]}
+              imagePosition="right"
+            />
+          </div>
         </section>
+        <div className="nm-divider-glow my-10" aria-hidden="true" />
 
         {/* Section 6: Condo/Estate Rules */}
         <section className="mb-10">
@@ -159,22 +223,36 @@ export default function UltimateMovingGuidePage() {
           <p className="text-[#ccc] leading-relaxed mb-4">
             จัดวางของที่มีน้ำหนักมากลงที่ก้นกล่อง และของที่มีน้ำหนักเบาไว้ด้านบน ปิดกล่องและซีลเทปกาวให้แน่นหนาทั้งด้านบนและด้านล่าง การพันฟิล์มยืดรอบเฟอร์นิเจอร์ชิ้นใหญ่จะช่วยป้องกันไม่ให้หน้าลิ้นชักหรือประตูตู้เปิดออกระหว่างการเคลื่อนย้ายและป้องกันฝุ่นละออง
           </p>
-          <figure className="mt-5">
-            <div className="relative aspect-[4/3] max-w-[600px] overflow-hidden rounded-2xl border border-white/10 bg-slate-900">
-              <Image
-                src="/images/portfolio/nm18-enclosed-pickup-house-moving-cargo.webp"
-                alt="การจัดเรียงสัมภาระย้ายบ้านและกล่องติดเทประวังแตกภายในรถกระบะตู้ทึบ N&M18 TRANSPORT"
-                fill
-                loading="lazy"
-                sizes="(max-width: 768px) 100vw, 600px"
-                className="object-cover"
-              />
-            </div>
-            <figcaption className="mt-2 text-xs text-slate-400">
-              ตัวอย่างการจัดเรียงสัมภาระและห่อของแตกง่ายด้วยเทประวังแตกภายในรถกระบะตู้ทึบปิดมิดชิด
-            </figcaption>
-          </figure>
+          <div className="mt-5 space-y-6">
+            <EditorialPhotoSplit
+              imageSrc="/images/portfolio/nm18-enclosed-pickup-house-moving-cargo.webp"
+              imageAlt="การจัดเรียงสัมภาระย้ายบ้านและกล่องติดเทประวังแตกภายในรถกระบะตู้ทึบ N&M18 TRANSPORT"
+              caption="จัดเรียงสัมภาระเต็มตู้ทึบกันฝน 100% วางกล่องหนักด้านล่างและกล่องแตกง่ายไว้แถวบน"
+              badge="จัดเรียงเป็นระบบ"
+              title="จัดเรียงสัมภาระเต็มตู้ทึบ กันฝน 100% ไม่ทับกล่องบอบบาง"
+              summary="แยกกล่องของหนักและกล่องติดป้ายระวังแตกอย่างเป็นสัดส่วน พร้อมสายรัดยึดแน่นตลอดการเดินทาง"
+              bullets={[
+                'วางกล่องหนักไว้ชั้นล่างและจัดวางกล่องแตกง่ายไว้ชั้นบนสุด',
+                'ซีลเทปกาวบน-ล่างแน่นหนา พร้อมเขียนชื่อห้องปลายทางข้างกล่อง',
+              ]}
+              imagePosition="left"
+            />
+            <EditorialPhotoSplit
+              imageSrc="/images/portfolio/S__2531422.webp"
+              imageAlt="การห่อฟิล์มกันรอยและรัดเฟอร์นิเจอร์ชิ้นใหญ่ภายในรถกระบะตู้ทึบ N&M18 TRANSPORT"
+              caption="ห่อฟิล์มกันรอยและใช้ผ้าห่มกันกระแทกรัดตรึงเฟอร์นิเจอร์ชิ้นใหญ่ในตู้ทึบ"
+              badge="ป้องกันรอยขีดข่วน"
+              title="ห่อฟิล์มกันรอยและรัดเฟอร์นิเจอร์ชิ้นใหญ่ก่อนเคลื่อนย้าย"
+              summary="ป้องกันบานตู้ ลิ้นชัก และมุมเฟอร์นิเจอร์เสียดสีหรือเปิดออกระหว่างขนย้าย"
+              bullets={[
+                'พันฟิล์มยืด (Stretch Film) รอบตู้เย็น เครื่องซักผ้า ตู้เสื้อผ้า และโซฟา',
+                'ใช้ผ้าห่มกันกระแทกคั่นระหว่างเฟอร์นิเจอร์กับผนังตู้ทึบ',
+              ]}
+              imagePosition="right"
+            />
+          </div>
         </section>
+        <div className="nm-divider-glow my-10" aria-hidden="true" />
 
         {/* Section 8: Fragile Items Warning & Link */}
         <section className="mb-10 p-6 bg-gradient-to-br from-orange-lava/10 to-transparent border border-orange-lava/20 rounded-2xl">
@@ -252,19 +330,43 @@ export default function UltimateMovingGuidePage() {
           </div>
         </div>
 
+        {/* FAQ section synced with FAQPage schema */}
+        <section className="mb-10" id="faq">
+          <h2 className="text-[1.4rem] md:text-[1.6rem] font-bold text-white mb-5 flex items-center gap-2.5">
+            <FaCircleQuestion aria-hidden="true" className="h-[1em] w-[1em] shrink-0 text-orange-lava" />
+            <span>คำถามที่พบบ่อยก่อนย้ายบ้านและคอนโด</span>
+          </h2>
+          <div className="space-y-3">
+            {guideFaqs.map((faq) => (
+              <details
+                key={faq.question}
+                className="group nm-editorial-card rounded-2xl p-4 sm:p-5 open:border-orange-lava/40"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm sm:text-base font-bold text-white">
+                  <span>{faq.question}</span>
+                  <span className="shrink-0 text-orange-lava transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-3 border-t border-white/10 pt-3 text-sm leading-relaxed text-slate-300">
+                  {faq.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+        </section>
+
         {/* CTA section */}
         <footer className="bg-gradient-to-br from-[#0f1c38] to-navy-dark border border-orange-lava/30 p-6 md:p-8 rounded-2xl text-center shadow-lg relative overflow-hidden">
           <p className="text-white text-[1.1rem] mb-2">จองบริการรถรับจ้างขนของล่วงหน้า ได้ราคาพิเศษ!</p>
           <p className="text-[#ccc] text-sm mb-6">บริษัท เอ็นแอนด์เอ็ม 18 ทรานสปอร์ต จำกัด ยินดีประเมินราคาให้ฟรี ไม่มีค่าใช้จ่ายแฝง</p>
           <div className="flex gap-4 justify-center flex-wrap">
-            <Link 
-              href="tel:+66958010958" 
+            <a 
+              href={SITE.phoneHref} 
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold bg-orange-lava text-white hover:bg-orange-glow transition-all shadow-neon-orange"
             >
-              <FaPhone aria-hidden="true" focusable="false" className="h-[1em] w-[1em] shrink-0" /> โทร 095-801-0958
-            </Link>
+              <FaPhone aria-hidden="true" focusable="false" className="h-[1em] w-[1em] shrink-0" /> โทร {SITE.phoneDisplay}
+            </a>
             <a 
-              href="https://liff.line.me/1645278921-kWRPP32q/?accountId=952yyanc" 
+              href={SITE.lineUrl} 
               target="_blank" 
               rel="noopener noreferrer" 
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold bg-[#06C755] text-white hover:bg-[#05a84a] transition-all"
@@ -274,6 +376,7 @@ export default function UltimateMovingGuidePage() {
           </div>
         </footer>
       </article>
+      </Container>
     </main>
   );
 }

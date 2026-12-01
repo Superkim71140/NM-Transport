@@ -41,7 +41,7 @@ import ServiceLocalSEO from '../../../components/sections/ServiceLocalSEO';
 const PAGE_PATH = '/service/moving';
 const HERO_IMAGE = '/images/portfolio/S__2531437.webp';
 const OG_IMAGE = '/images/og/nm18-moving-og-1200x630.jpg';
-const PAGE_TITLE = 'รถกระบะตู้ทึบรับจ้างย้ายบ้าน ย้ายคอนโดพร้อมคนยกของ ฝั่งธนบุรี-กรุงเทพฯ';
+const PAGE_TITLE = 'รถกระบะตู้ทึบรับจ้างย้ายบ้าน ย้ายคอนโดพร้อมคนยกของ';
 const PAGE_DESCRIPTION =
   'บริการรถกระบะตู้ทึบรับจ้างย้ายบ้าน ย้ายคอนโด ย้ายหอพัก พร้อมคนยกของ ฝั่งธนบุรี กรุงเทพฯ ปทุมธานี นนทบุรี ชลบุรี ระยอง และต่างจังหวัด เริ่มต้น 1,000 บาท ประเมินราคาฟรี โทร 095-801-0958';
 
@@ -159,10 +159,10 @@ export default function ServiceMovingPage() {
             ด้วยรถกระบะตู้ทึบพร้อมทีมงานผู้เชี่ยวชาญ ประเมินราคาฟรี
           </p>
           
-          <div className="flex flex-col sm:flex-row justify-center items-center gap-4 max-w-md mx-auto hidden md:flex">
+          <div className="hidden md:flex flex-col sm:flex-row justify-center items-center gap-4 max-w-lg mx-auto">
             <a 
               href={SITE.phoneHref} 
-              className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 py-3.5 px-8 rounded-full font-bold text-base text-white bg-gradient-to-r from-orange-500 to-orange-600 shadow-neon-orange transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(255,69,0,0.9)]"
+              className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 whitespace-nowrap py-3.5 px-8 rounded-full font-bold text-base text-white bg-gradient-to-r from-orange-500 to-orange-600 shadow-neon-orange transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(255,69,0,0.9)]"
             >
               <FaPhoneVolume className="shrink-0 animate-pulse" /> 
               <span>ประเมินราคาฟรี</span>
@@ -172,7 +172,7 @@ export default function ServiceMovingPage() {
               href={SITE.lineUrl} 
               target="_blank" 
               rel="noreferrer" 
-              className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 py-3.5 px-8 rounded-full font-bold text-base text-white bg-[#06C755] shadow-neon-green transition-all duration-300 hover:scale-105 hover:bg-[#05b84e]"
+              className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 whitespace-nowrap py-3.5 px-8 rounded-full font-bold text-base text-white bg-[#06C755] shadow-neon-green transition-all duration-300 hover:scale-105 hover:bg-[#05b84e]"
             >
               <FaLine className="text-xl shrink-0" /> 
               <span>ทักไลน์จองคิว</span>

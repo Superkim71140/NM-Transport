@@ -17,6 +17,7 @@ import {
 } from 'react-icons/fa6';
 import { Container } from '@/components/ui/Container';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { EditorialPhotoSplit } from '@/components/blog/EditorialPhotoSplit';
 import {
   ORGANIZATION_ID,
   POSTAL_ADDRESS_NODE,
@@ -135,10 +136,11 @@ export default function CondoMovingThonburiBangkokPage() {
   ]);
 
   return (
-    <main className="min-h-screen bg-[#050a14] pb-24 text-slate-200">
+    <main className="min-h-screen nm-ambient-page relative overflow-hidden pb-24 text-slate-200">
+      <div aria-hidden="true" className="nm-ambient-grid pointer-events-none absolute inset-x-0 top-0 h-[420px]" />
       <JsonLd id="blog-condo-jsonld" data={graph} />
 
-      <Container className="max-w-[860px] px-5 pt-10">
+      <Container className="max-w-[860px] px-5 pt-10 relative z-10">
         <nav aria-label="Breadcrumb" className="mb-8">
           <ol className="flex flex-wrap items-center gap-2 text-xs text-slate-400 sm:text-sm">
             <li>
@@ -216,54 +218,45 @@ export default function CondoMovingThonburiBangkokPage() {
               </Link>
             </p>
 
-            <ul className="space-y-3">
-              <li className={card}>
-                <strong className="text-white">ข้อกำหนดอาคารและลิฟต์ขนของ</strong>
-                <p className={`${body} mt-1`}>
-                  ถามนิติบุคคลเรื่องช่วงเวลาขนของ เงินมัดจำลิฟต์ การปูพื้นกันกระแทก
-                  และจุดจอดรถที่อนุญาต ก่อนเลือกวันย้ายเพื่อไม่ให้ต้องเลื่อนคิว
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <li className="nm-editorial-card rounded-2xl p-4 sm:p-5">
+                <strong className="text-white text-sm sm:text-base">1. ข้อกำหนดอาคารและลิฟต์ขนของ</strong>
+                <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-300 line-clamp-2">
+                  เช็กช่วงเวลาขนของ เงินมัดจำลิฟต์ การปูพื้นกันกระแทก และจุดจอดรถที่นิติบุคคลอนุญาตล่วงหน้า
                 </p>
               </li>
-              <li className={card}>
-                <strong className="text-white">ขนาดและปริมาณของ</strong>
-                <p className={`${body} mt-1`}>
-                  วัดความกว้าง x ยาว x สูง ของเตียง ตู้เสื้อผ้า ตู้เย็น และโซฟา
-                  พร้อมถ่ายรูปส่งให้ทีมประเมิน ถ้าของไม่เกิน 1 ห้องนอน
-                  รถกระบะตู้ทึบย้ายคอนโดเที่ยวเดียวก็เพียงพอในหลายกรณี
+              <li className="nm-editorial-card rounded-2xl p-4 sm:p-5">
+                <strong className="text-white text-sm sm:text-base">2. ขนาดและปริมาณของ</strong>
+                <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-300 line-clamp-2">
+                  วัดขนาดเตียง ตู้เย็น โซฟา และถ่ายรูปส่งประเมิน — ห้อง 1 นอนส่วนมากจบในกระบะตู้ทึบ 1 เที่ยว
                 </p>
               </li>
-              <li className={card}>
-                <strong className="text-white">อุปกรณ์แพ็คและป้องกันความเสียหาย</strong>
-                <p className={`${body} mt-1`}>
-                  เตรียมกล่องกระดาษหนา เทปกาว ฟิล์มยืด ผ้าห่มกันกระแทก และสายรัด
-                  รถของ N&amp;M18 มีผ้าห่มกันกระแทก ฟิล์มยืด และสายรัดประจำรถ
-                  ช่วยยึดของชิ้นใหญ่ไม่ให้ล้มระหว่างทาง
+              <li className="nm-editorial-card rounded-2xl p-4 sm:p-5">
+                <strong className="text-white text-sm sm:text-base">3. อุปกรณ์แพ็คและกันกระแทก</strong>
+                <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-300 line-clamp-2">
+                  เตรียมกล่องหนาและเทปกาว ส่วนรถ N&amp;M18 มีผ้าห่มกันกระแทก ฟิล์มยืด และสายรัดประจำรถให้ครบ
                 </p>
               </li>
-              <li className={card}>
-                <strong className="text-white">เอกสารและสิทธิ์เข้าอาคาร</strong>
-                <p className={`${body} mt-1`}>
-                  เตรียมบัตรประชาชน สัญญาเช่าหรือหนังสือมอบอำนาจ ใบจองลิฟต์
-                  รายชื่อทีมงาน และทะเบียนรถตามที่นิติบุคคลกำหนด
-                  หากผู้ว่าจ้างไม่ใช่เจ้าของห้องควรมีหนังสือยินยอมให้ชัดเจน
+              <li className="nm-editorial-card rounded-2xl p-4 sm:p-5">
+                <strong className="text-white text-sm sm:text-base">4. เอกสารและสิทธิ์เข้าอาคาร</strong>
+                <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-300 line-clamp-2">
+                  เตรียมบัตรประชาชน ใบจองลิฟต์ สัญญาเช่าหรือหนังสือมอบอำนาจ และทะเบียนรถตามระเบียบอาคาร
                 </p>
               </li>
-              <li className={card}>
-                <strong className="text-white">สัตว์เลี้ยงและของใช้จำเป็น</strong>
-                <p className={`${body} mt-1`}>
-                  แจ้งนิติบุคคลล่วงหน้าหากมีสัตว์เลี้ยง และแยกสัตว์เลี้ยงออกจากรอบขนของ
-                  เพื่อลดความเครียดของสัตว์ ถ้าต้องย้ายทั้งของและสัตว์เลี้ยงพร้อมกัน
-                  ดูบริการรับส่งสัตว์เลี้ยงได้ที่{' '}
+              <li className="nm-editorial-card rounded-2xl p-4 sm:p-5">
+                <strong className="text-white text-sm sm:text-base">5. สัตว์เลี้ยงและของจำเป็น</strong>
+                <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-300 line-clamp-2">
+                  แยกกรงสัตว์เลี้ยงออกจากรอบขนของเพื่อลดความเครียด หรือใช้{' '}
                   <Link href="/service/pets" className={inlineLink}>
                     บริการ Pet Taxi
-                  </Link>
+                  </Link>{' '}
+                  ควบคู่กันได้
                 </p>
               </li>
-              <li className={card}>
-                <strong className="text-white">เงินสำรองและผู้ประสานงานหน้างาน</strong>
-                <p className={`${body} mt-1`}>
-                  เตรียมเงินสำหรับเงินมัดจำลิฟต์หรือค่าธรรมเนียมส่วนกลางถ้ามี
-                  และกำหนดคนเดียวที่รับผิดชอบเปิดห้อง เซ็นเอกสาร และตัดสินใจแทนเจ้าของห้อง
+              <li className="nm-editorial-card rounded-2xl p-4 sm:p-5">
+                <strong className="text-white text-sm sm:text-base">6. เงินสำรองและผู้ประสานงาน</strong>
+                <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-300 line-clamp-2">
+                  เตรียมเงินมัดจำลิฟต์และกำหนดผู้ประสานงาน 1 คนสำหรับเปิดห้อง ตรวจนับของ และเซ็นเอกสาร
                 </p>
               </li>
             </ul>
@@ -363,6 +356,24 @@ export default function CondoMovingThonburiBangkokPage() {
               </li>
             </ul>
           </section>
+
+          <div className="nm-divider-glow my-10" aria-hidden="true" />
+          <div className="mb-12">
+            <EditorialPhotoSplit
+              imageSrc="/images/portfolio/S__2531426.webp"
+              imageAlt="รถกระบะตู้ทึบ N&M18 TRANSPORT จอดเทียบจุดขนย้ายคอนโด ตรวจความสูงเพดาน 2.10 ม."
+              caption="ความสูงตู้ทึบ 2.10 ม. กับลานจอดคอนโดและจุด Loading Bay — เช็กก่อนเข้าลดปัญหารถติดคาน"
+              badge="เช็กหน้างานก่อนเข้าตึก"
+              title="เตรียมจุดจอดและทางเข้า Loading Bay ไม่ให้สะดุดวันย้าย"
+              summary="การตรวจความสูงเพดานลานจอดและระยะเข็นจากจุดจอดถึงลิฟต์ช่วยคุมเวลาขนย้ายให้อยู่ในรอบที่นิติบุคคลกำหนด"
+              bullets={[
+                'รถกระบะตู้ทึบสูงประมาณ 2.10 ม. เข้าซอยและลานจอดคอนโดทั่วไปได้คล่องตัว',
+                'กรณีเพดานชั้นใต้ดินต่ำกว่า 2.10 ม. ทีมงานจอดจุด Loading Bay ด้านนอกแล้วใช้รถเข็นลำเลียง',
+                'แจ้งระยะเข็นของและรอบลิฟต์ล่วงหน้าเพื่อให้จัดคนยกพอดีกับเวลา',
+              ]}
+              imagePosition="left"
+            />
+          </div>
 
           <section className="mb-12" aria-labelledby="height">
             <h2 id="height" className={h2}>
@@ -570,6 +581,23 @@ export default function CondoMovingThonburiBangkokPage() {
           </section>
 
           <section className="mb-12" aria-labelledby="areas">
+            <div className="nm-divider-glow mb-10" aria-hidden="true" />
+            <div className="mb-8">
+              <EditorialPhotoSplit
+                imageSrc="/images/portfolio/nm18-narrow-alley-motorcycle-pickup-bangkok.webp"
+                imageAlt="รถกระบะตู้ทึบ N&M18 เข้าซอยแคบฝั่งธนบุรี-กรุงเทพฯ ให้บริการย้ายคอนโดและหอพัก"
+                caption="เข้าซอยแคบฝั่งธนบุรี-กรุงเทพฯ ได้จริง พร้อมทีมรถเข็นและสายรัดตรึงครบชุด"
+                badge="เชี่ยวชาญพื้นที่ฝั่งธนบุรี"
+                title="เข้าซอยแคบและคอนโดแนวรถไฟฟ้าฝั่งธนบุรีได้จริง"
+                summary="ทีมงานคุ้นเคยเส้นทางเพชรเกษม จรัญสนิทวงศ์ เจริญนคร พระราม 2 และจุดกลับรถหลักในฝั่งธนบุรี"
+                bullets={[
+                  'รถกระบะตู้ทึบคล่องตัว เข้าซอยย่านภาษีเจริญ คลองสาน บางแค และบางพลัดได้สะดวก',
+                  'มีรถเข็นลำเลียงและผ้าปูพื้นกันรอยสำหรับทางเดินส่วนกลางและลิฟต์คอนโด',
+                  'รองรับทั้งงานย้ายคอนโดในฝั่งธนบุรี-กรุงเทพฯ และขนย้ายข้ามจังหวัด',
+                ]}
+                imagePosition="right"
+              />
+            </div>
             <h2 id="areas" className={h2}>
               <FaMapLocationDot
                 aria-hidden="true"

@@ -23,7 +23,7 @@ const PAGE_TITLE =
 const PAGE_DESCRIPTION = `N&M18 TRANSPORT ให้บริการรถกระบะตู้ทึบรับจ้าง ครอบคลุม ${EXPECTED.districts} เขต/อำเภอ และ ${EXPECTED.subDistricts} แขวง/ตำบล ทั้งฝั่งธนบุรี กรุงเทพฯ ตอนเหนือ ปทุมธานี นนทบุรี ชลบุรี และระยอง เริ่มต้น ${SITE.startingPriceThb.toLocaleString('th-TH')} บาท โทร ${SITE.phoneDisplay}`;
 
 export const metadata: Metadata = {
-  title: 'พื้นที่ให้บริการ 29 เขต/อำเภอ ฝั่งธนบุรี กรุงเทพฯ ปทุมธานี ชลบุรี ระยอง',
+  title: 'พื้นที่ให้บริการ 29 เขต/อำเภอ ฝั่งธนฯ กทม. ชลบุรี ระยอง',
   description: PAGE_DESCRIPTION,
   alternates: {
     canonical: absoluteUrl(PAGE_PATH),
@@ -81,15 +81,12 @@ export default function AreaHubPage() {
   ]);
 
   return (
-    <main className="min-h-screen bg-[#050a14] pb-24 text-slate-200">
+    <main className="min-h-screen nm-ambient-page relative overflow-hidden pb-24 text-slate-200">
+      <div aria-hidden="true" className="nm-ambient-grid pointer-events-none absolute inset-x-0 top-0 h-[420px]" />
       <JsonLd id="area-hub-jsonld" data={graph} />
 
       {/* HERO */}
-      <section className="relative overflow-hidden border-b border-white/5 py-16 sm:py-20">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/3 h-72 w-72 rounded-full bg-orange-lava/15 blur-3xl"
-        />
+      <section className="relative overflow-hidden py-16 sm:py-20">
         <Container className="relative z-10 text-center">
           <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-orange-lava/25 bg-orange-lava/10 px-4 py-1.5 text-xs font-semibold text-orange-lava sm:text-sm">
             <FaMapLocationDot aria-hidden="true" />
@@ -130,6 +127,7 @@ export default function AreaHubPage() {
           </div>
         </Container>
       </section>
+      <div className="nm-divider-glow" aria-hidden="true" />
 
       {/* ZONE HUBS */}
       <section className="border-b border-white/5 py-14">

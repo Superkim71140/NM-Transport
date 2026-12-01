@@ -36,7 +36,7 @@ import ServiceLocalSEO from '../../../components/sections/ServiceLocalSEO';
 const PAGE_PATH = '/service/moto';
 const HERO_IMAGE = '/images/portfolio/S__17556169.webp';
 const OG_IMAGE = '/images/og/nm18-moto-og-1200x630.jpg';
-const PAGE_TITLE = 'ขนส่งมอเตอร์ไซค์ บิ๊กไบค์ ล็อคล้อ 100% ส่งถึงบ้าน ฝั่งธนบุรี-กรุงเทพฯ';
+const PAGE_TITLE = 'ขนส่งมอเตอร์ไซค์ บิ๊กไบค์ เวสป้า รถพ่วงข้าง ทั่วไทย';
 const PAGE_DESCRIPTION =
   'บริการขนส่งมอเตอร์ไซค์และบิ๊กไบค์ (Big Bike) ไปต่างจังหวัด ด้วยรถกระบะตู้ทึบ มีทางลาดขึ้น-ลง ล็อคล้อ Wheel Chock และสายรัด 4 จุด ส่งถึงหน้าบ้าน ไม่ล้ม ไม่เป็นรอย เริ่มต้น 1,000 บาท โทร 095-801-0958';
 
@@ -159,10 +159,10 @@ export default function ServiceMotoPage() {
             มั่นใจทุกการเดินทาง รถกระบะตู้ทึบกันฝน 100% มีทางลาดขึ้น-ลงสะดวก พร้อมอุปกรณ์ Wheel Chock ล็อคล้อหน้า ไม่ต้องขี่มาส่ง เราไปรับถึงหน้าบ้าน
           </p>
           
-          <div className="flex flex-col sm:flex-row justify-center items-center gap-4 max-w-md mx-auto hidden md:flex">
+          <div className="hidden md:flex flex-col sm:flex-row justify-center items-center gap-4 max-w-lg mx-auto">
             <a 
               href={SITE.phoneHref} 
-              className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 py-3.5 px-8 rounded-full font-bold text-base text-navy-dark bg-neon-blue shadow-neon-blue transition-all duration-300 hover:scale-105 hover:bg-white hover:shadow-[0_0_30px_rgba(0,242,255,0.8)]"
+              className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 whitespace-nowrap py-3.5 px-8 rounded-full font-bold text-base text-navy-dark bg-neon-blue shadow-neon-blue transition-all duration-300 hover:scale-105 hover:bg-white hover:shadow-[0_0_30px_rgba(0,242,255,0.8)]"
             >
               <FaPhoneVolume className="shrink-0 animate-pulse" /> 
               <span>โทรประเมินราคา</span>
@@ -172,7 +172,7 @@ export default function ServiceMotoPage() {
               href={SITE.lineUrl} 
               target="_blank" 
               rel="noreferrer" 
-              className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 py-3.5 px-8 rounded-full font-bold text-base text-white bg-[#06C755] shadow-neon-green transition-all duration-300 hover:scale-105 hover:bg-[#05b84e]"
+              className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 whitespace-nowrap py-3.5 px-8 rounded-full font-bold text-base text-white bg-[#06C755] shadow-neon-green transition-all duration-300 hover:scale-105 hover:bg-[#05b84e]"
             >
               <FaLine className="text-xl shrink-0" /> 
               <span>ส่งรูปรถทาง LINE</span>

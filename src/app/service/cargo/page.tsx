@@ -33,8 +33,8 @@ import ServiceLocalSEO from '../../../components/sections/ServiceLocalSEO';
 
 const PAGE_PATH = '/service/cargo';
 const HERO_IMAGE = '/images/portfolio/nm18-multi-truck-industrial-drum-convoy.webp';
-const OG_IMAGE = SITE.ogImage;
-const PAGE_TITLE = 'รถกระบะตู้ทึบรับส่งสินค้าโรงงาน พาเลท เครื่องจักร (B2B)';
+const OG_IMAGE = '/images/og/nm18-cargo-og-1200x630.jpg';
+const PAGE_TITLE = 'รถกระบะตู้ทึบรับส่งสินค้าโรงงาน พาเลท เครื่องจักร';
 const PAGE_DESCRIPTION =
   'บริการรถกระบะตู้ทึบรับจ้างและรถ 4 ล้อใหญ่ รับส่งสินค้าโรงงาน พาเลท เครื่องจักร อะไหล่อุตสาหกรรม เหมารถวิ่งตรงเข้านิคมอุตสาหกรรม อมตะซิตี้ บ่อวิน ปลวกแดง มาบตาพุด นวนคร 24 ชม. โทร 095-801-0958';
 
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     'เหมารถส่งนิคมอุตสาหกรรม',
     'รถรับจ้างนิคมอมตะซิตี้ บ่อวิน',
     'รถรับจ้างปลวกแดง มาบตาพุด',
-    'ขนส่งสินค้า B2B ตู้ทึบ',
+    'ขนส่งสินค้าโรงงานและนิคมอุตสาหกรรม',
   ],
   alternates: {
     canonical: absoluteUrl(PAGE_PATH),
@@ -106,7 +106,13 @@ const INDUSTRIAL_GALLERY = [
     src: '/images/portfolio/nm18-multi-truck-industrial-drum-convoy.webp',
     alt: 'ขบวนรถกระบะตู้ทึบ 2 คันพร้อมสายรัดแน่นหนา สำหรับงานเหมาส่งโรงงาน',
     caption: 'จัดขบวนรถหลายคันพร้อมกันสำหรับงานเหมาล็อตใหญ่และส่งด่วนข้ามจังหวัด',
-    tag: 'ขบวนรถเหมา B2B',
+    tag: 'ขบวนรถเหมาส่งโรงงาน',
+  },
+  {
+    src: '/images/portfolio/nm18-night-service-24h-moving-truck.webp',
+    alt: 'รถกระบะตู้ทึบ N&M18 ออกงานขนส่งสินค้าโรงงานด่วนช่วงกลางคืนตลอด 24 ชั่วโมง',
+    caption: 'รองรับปล่อยรถวิ่งด่วนกะกลางคืนและนอกเวลาทำการตลอด 24 ชั่วโมงถึงหน้าคลัง',
+    tag: 'ปล่อยรถด่วน 24 ชม.',
   },
 ];
 
@@ -153,12 +159,12 @@ export default function ServiceCargoPage() {
     }),
     buildBreadcrumbList([
       { name: 'หน้าแรก', item: '/' },
-      { name: 'ขนส่งสินค้าโรงงาน / พาเลท (B2B)', item: PAGE_PATH },
+      { name: 'ขนส่งสินค้าโรงงาน / พาเลท', item: PAGE_PATH },
     ]),
     buildServiceNode({
       path: PAGE_PATH,
       name: 'บริการรถกระบะตู้ทึบรับส่งสินค้าโรงงาน พาเลท และเครื่องจักร',
-      serviceType: 'Industrial Cargo and B2B Freight Transport Service',
+      serviceType: 'Industrial Cargo and Freight Transport Service',
       description: PAGE_DESCRIPTION,
       offer: buildPriceOffer({
         path: PAGE_PATH,
@@ -188,15 +194,19 @@ export default function ServiceCargoPage() {
           />
         </div>
 
-        <div className="absolute inset-0 z-10 bg-gradient-to-b from-[#070b14]/88 via-[#070b14]/78 to-[#070b14]/96 backdrop-blur-[1px]" />
+        <div className="absolute inset-0 z-10 bg-gradient-to-b from-[#070b14]/88 via-[#070b14]/80 to-[#070b14]/96 backdrop-blur-[1px]" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_center,rgba(5,10,20,0.45)_0%,rgba(5,10,20,0.88)_100%)]"
+        />
 
         <div className="relative z-20 container mx-auto px-4 py-16 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-orange-400 bg-orange-500/10 border border-orange-500/20 mb-6">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-orange-300 bg-orange-500/15 border border-orange-400/35 backdrop-blur-sm mb-6">
             <FaIndustry className="text-xs shrink-0" aria-hidden="true" />
-            <span>B2B &amp; Industrial Logistics 24 ชม.</span>
+            <span>บริการขนส่งสินค้าโรงงาน &amp; นิคมอุตสาหกรรม 24 ชม.</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-5 text-white">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight mb-5 text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)]">
             รถกระบะตู้ทึบรับส่งสินค้าโรงงาน
             <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-200 via-orange-400 to-orange-500">
@@ -204,12 +214,12 @@ export default function ServiceCargoPage() {
             </span>
           </h1>
 
-          <p className="text-slate-300 text-sm sm:text-base md:text-lg mb-8 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-slate-200 text-sm sm:text-base md:text-lg mb-8 max-w-2xl mx-auto leading-relaxed">
             เหมารถตู้ทึบวิ่งตรงส่งสินค้าอุตสาหกรรม อะไหล่ ลังไม้ และพาเลท เข้าพื้นที่นิคมฯ อมตะซิตี้ บ่อวิน
             ปลวกแดง มาบตาพุด นวนคร และคลังสินค้ากรุงเทพฯ–ปริมณฑล กันแดดกันฝน 100%
           </p>
 
-          <div className="hidden md:flex flex-col sm:flex-row justify-center items-center gap-4 max-w-md mx-auto">
+          <div className="hidden md:flex flex-col sm:flex-row justify-center items-center gap-4 max-w-lg mx-auto">
             <a
               href={SITE.phoneHref}
               className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 whitespace-nowrap py-3.5 px-8 rounded-full font-bold text-base text-white bg-gradient-to-r from-orange-lava to-orange-glow shadow-neon-orange transition-all duration-300 hover:scale-105"
@@ -239,7 +249,7 @@ export default function ServiceCargoPage() {
         <DirectAnswerBox
           headingId="cargo-direct-answer"
           question="เหมารถกระบะตู้ทึบรับส่งสินค้าโรงงาน พาเลท และเครื่องจักร มีบริการอะไรบ้าง ราคาเท่าไหร่?"
-          answer={`${SITE.legalName} (${SITE.name}) ให้บริการรถกระบะตู้ทึบและรถ 4 ล้อใหญ่สำหรับงานขนส่ง B2B รับส่งสินค้าโรงงาน พาเลท ถังอุตสาหกรรม ม้วนสายไฟ และเครื่องจักรตีลังไม้ วิ่งตรงไม่แวะถ่ายของเข้านิคมอุตสาหกรรมชลบุรี ระยอง ปทุมธานี และกรุงเทพฯ–ปริมณฑล ตลอด 24 ชั่วโมง จองคิวได้ที่ ${SITE.phoneDisplay} (${SITE.contactName}) หรือ LINE ${SITE.lineId}`}
+          answer={`${SITE.legalName} (${SITE.name}) ให้บริการรถกระบะตู้ทึบและรถ 4 ล้อใหญ่สำหรับงานขนส่งสินค้าโรงงานและนิคมอุตสาหกรรม รับส่งสินค้าพาเลท ถังอุตสาหกรรม ม้วนสายไฟ และเครื่องจักรตีลังไม้ วิ่งตรงไม่แวะถ่ายของเข้านิคมอุตสาหกรรมชลบุรี ระยอง ปทุมธานี และกรุงเทพฯ–ปริมณฑล ตลอด 24 ชั่วโมง จองคิวได้ที่ ${SITE.phoneDisplay} (${SITE.contactName}) หรือ LINE ${SITE.lineId}`}
           facts={[
             { label: 'ประเภทสินค้าที่รองรับ', value: 'สินค้าพาเลท · ถัง/เคมีภัณฑ์ปิดฝา · ลังไม้เครื่องจักร · อะไหล่' },
             { label: 'การขึ้น-ลงสินค้า', value: 'รองรับโฟล์คลิฟท์/แฮนด์ลิฟท์ พร้อมสายรัด Cargo Strap' },

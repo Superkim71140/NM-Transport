@@ -20,7 +20,8 @@ import {
   FaHouseCircleCheck, 
   FaMotorcycle, 
   FaBoxOpen, 
-  FaPaw 
+  FaPaw,
+  FaIndustry 
 } from 'react-icons/fa6';
 import React from 'react';
 import Link from 'next/link';
@@ -51,7 +52,7 @@ import { ProgrammaticHub } from '../components/seo/ProgrammaticHub';
 const IndexFAQ = dynamic(() => import('./IndexFAQ').then(m => m.IndexFAQ), { ssr: true });
 
 const HOME_TITLE =
-  "รถกระบะตู้ทึบรับจ้างย้ายบ้าน ย้ายคอนโด กรุงเทพฯ ฝั่งธนบุรี เริ่ม 1,000.-";
+  "รถกระบะตู้ทึบรับจ้าง ย้ายบ้าน ย้ายคอนโด ฝั่งธนฯ-กทม. เริ่ม 1,000.-";
 const HOME_DESCRIPTION =
   "รถกระบะตู้ทึบรับจ้างย้ายบ้าน ย้ายคอนโด ย้ายหอพัก พร้อมคนยกของ ฝั่งธนบุรี กรุงเทพฯ ปทุมธานี นนทบุรี ชลบุรี ระยอง และขนย้ายต่างจังหวัด เริ่มต้น 1,000 บาท โทร 095-801-0958 LINE @952yyanc";
 
@@ -216,17 +217,7 @@ export default function Home() {
       <ServiceHighlightBanner />
 
       {/* 3. Core Services Section */}
-      <section className="relative py-24 bg-[#050A14] overflow-hidden w-full" id="services">
-        {/* Ambient Color Lighting (Depth & Brand Glow) */}
-        <div 
-          className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[85vw] max-w-[800px] h-[350px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none z-0" 
-          aria-hidden="true" 
-        />
-        <div 
-          className="absolute bottom-10 right-0 w-[85vw] max-w-[600px] h-[300px] bg-[#FF4500]/10 rounded-full blur-[130px] pointer-events-none z-0" 
-          aria-hidden="true" 
-        />
-
+      <section className="relative py-24 nm-ambient-page overflow-hidden w-full" id="services">
         {/* Background Decorative Graphic */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden">
           <div className="relative w-full max-w-[1400px] h-full min-h-[550px] opacity-25 lg:opacity-30">
@@ -251,7 +242,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 items-stretch">
             
             <ServiceCard
               title="ขนย้ายบ้าน / ย้ายหอพัก"
@@ -281,6 +272,16 @@ export default function Home() {
               imageSrc="/images/services/nm18-pet-taxi-service.webp"
               imageAlt="บริการรับส่งสัตว์เลี้ยง Pet Taxi ด้วยรถกระบะตู้ทึบควบคุมอุณหภูมิ N&M18 TRANSPORT"
               priceBadge="VIP Service"
+            />
+
+            <ServiceCard
+              title="ขนส่งสินค้าโรงงาน / พาเลท"
+              description="รองรับโฟล์คลิฟท์ ถังอุตสาหกรรม ลังไม้เครื่องจักร เหมารถวิ่งตรงเข้านิคมฯ อมตะ บ่อวิน ปลวกแดง นวนคร 24 ชม."
+              icon={FaIndustry}
+              href="/service/cargo"
+              imageSrc="/images/portfolio/nm18-multi-truck-industrial-drum-convoy.webp"
+              imageAlt="บริการรถกระบะตู้ทึบรับส่งสินค้าโรงงาน พาเลท และเครื่องจักร N&M18 TRANSPORT"
+              priceBadge="เริ่ม 1,500.-"
             />
 
           </div>
@@ -352,17 +353,7 @@ export default function Home() {
       <FleetAuthoritySection />
 
       {/* 5. Feature Comparison Table */}
-      <section className="relative py-24 bg-[#050A14] overflow-hidden w-full">
-        {/* Ambient Color Lighting (Depth & Glow) */}
-        <div 
-          className="absolute top-1/6 left-10 w-[85vw] max-w-[450px] h-[350px] bg-[#FF4500]/10 rounded-full blur-[140px] pointer-events-none z-0" 
-          aria-hidden="true" 
-        />
-        <div 
-          className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[85vw] max-w-[650px] h-[400px] bg-blue-600/10 rounded-full blur-[160px] pointer-events-none z-0" 
-          aria-hidden="true" 
-        />
-
+      <section className="relative py-24 nm-ambient-page overflow-hidden w-full">
         {/* Background Decorative Graphic */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden">
           <div className="relative w-full max-w-[1400px] h-full min-h-[600px] opacity-25 lg:opacity-30">

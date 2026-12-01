@@ -14,7 +14,7 @@ import { ORGANIZATION_ID, SITE, absoluteUrl } from '@/data/site-config';
 import { buildBreadcrumbList, buildGraph, buildWebPageNode } from '@/lib/schema';
 
 const PAGE_PATH = '/works';
-const OG_IMAGE = '/images/portfolio/nm18-team-trolley-house-moving-loading.webp';
+const OG_IMAGE = SITE.ogImage;
 const PAGE_TITLE = 'ผลงานการขนย้ายจริง รถกระบะตู้ทึบรับจ้าง';
 const PAGE_DESCRIPTION = `รวมภาพผลงานการขนย้ายจริง ${portfolioItems.length} งาน ย้ายบ้าน ย้ายคอนโด เข้าซอยแคบ ขนส่งมอเตอร์ไซค์ เวสป้า รถพ่วงข้าง สัตว์เลี้ยง และสินค้าโรงงาน โดย ${SITE.name} โทร ${SITE.phoneDisplay}`;
 
@@ -36,8 +36,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: absoluteUrl(OG_IMAGE),
-        width: 1000,
-        height: 750,
+        width: SITE.ogImageWidth,
+        height: SITE.ogImageHeight,
         alt: `ภาพผลงานการขนย้ายจริง ${SITE.name}`,
       },
     ],

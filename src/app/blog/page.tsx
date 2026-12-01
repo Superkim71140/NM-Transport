@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   FaArrowRight,
   FaBookOpen,
@@ -69,6 +70,8 @@ const ARTICLES = [
     dateTime: '2026-11-30',
     readTime: 'อ่านประมาณ 8 นาที',
     icon: FaBuilding,
+    imageSrc: '/images/portfolio/nm18-team-trolley-house-moving-loading.webp',
+    imageAlt: 'ทีมงาน N&M18 TRANSPORT ใช้รถเข็นลำเลียงของย้ายคอนโดฝั่งธนบุรี-กรุงเทพฯ',
   },
   {
     href: '/blog/pet-transport-bangkok-chonburi-rayong',
@@ -80,6 +83,8 @@ const ARTICLES = [
     dateTime: '2026-11-30',
     readTime: 'อ่านประมาณ 7 นาที',
     icon: FaPaw,
+    imageSrc: '/images/services/nm18-pet-taxi-service.webp',
+    imageAlt: 'บริการรถรับส่งสัตว์เลี้ยง Pet Taxi กรุงเทพ ชลบุรี ระยอง',
   },
   {
     href: '/blog/ultimate-moving-guide',
@@ -91,6 +96,8 @@ const ARTICLES = [
     dateTime: '2026-06-12',
     readTime: 'อ่านประมาณ 6 นาที',
     icon: FaBoxOpen,
+    imageSrc: '/images/portfolio/nm18-enclosed-pickup-house-moving-cargo.webp',
+    imageAlt: 'จัดเรียงกล่องและเฟอร์นิเจอร์ในรถกระบะตู้ทึบกันฝน N&M18 TRANSPORT',
   },
   {
     href: '/blog/packing-fragile-items',
@@ -102,6 +109,8 @@ const ARTICLES = [
     dateTime: '2026-06-12',
     readTime: 'อ่านประมาณ 5 นาที',
     icon: FaShieldHalved,
+    imageSrc: '/images/portfolio/S__2531422.webp',
+    imageAlt: 'การห่อฟิล์มกันรอยและผ้าห่มกันกระแทกสำหรับเฟอร์นิเจอร์และเครื่องใช้ไฟฟ้า',
   },
 ] as const;
 
@@ -140,15 +149,12 @@ export default function BlogHubPage() {
   ]);
 
   return (
-    <main className="min-h-screen bg-[#050a14] pb-24 text-slate-200">
+    <main className="min-h-screen nm-ambient-page relative overflow-hidden pb-24 text-slate-200">
+      <div aria-hidden="true" className="nm-ambient-grid pointer-events-none absolute inset-x-0 top-0 h-[420px]" />
       <JsonLd id="blog-hub-jsonld" data={graph} />
 
       {/* HERO */}
-      <section className="relative overflow-hidden border-b border-white/5 py-16 sm:py-20">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/3 h-72 w-72 rounded-full bg-orange-lava/15 blur-3xl"
-        />
+      <section className="relative overflow-hidden py-16 sm:py-20">
         <Container className="relative z-10">
           <nav aria-label="Breadcrumb" className="mb-6">
             <ol className="flex flex-wrap items-center gap-2 text-xs text-slate-400 sm:text-sm">
@@ -203,6 +209,7 @@ export default function BlogHubPage() {
           </div>
         </Container>
       </section>
+      <div className="nm-divider-glow" aria-hidden="true" />
 
       {/* ARTICLE LIST */}
       <section className="py-14">
@@ -214,29 +221,42 @@ export default function BlogHubPage() {
                 <Link
                   key={article.href}
                   href={article.href}
-                  className="group flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-[#0f1c38]/60 p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-lava/50 hover:bg-[#101d36]"
+                  className="nm-editorial-card group flex h-full flex-col justify-between overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-lava/50"
                 >
                   <div>
-                    <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-lava/25 bg-orange-lava/10 px-3 py-1 text-xs font-semibold text-orange-lava">
-                        <Icon aria-hidden="true" className="text-xs" />
-                        {article.category}
-                      </span>
-                      <span className="text-xs text-slate-400">
-                        <time dateTime={article.dateTime}>{article.dateLabel}</time> · {article.readTime}
-                      </span>
+                    <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-900 border-b border-white/10">
+                      <Image
+                        src={article.imageSrc}
+                        alt={article.imageAlt}
+                        fill
+                        loading="lazy"
+                        quality={75}
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
                     </div>
+                    <div className="p-6 pb-0">
+                      <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-lava/25 bg-orange-lava/10 px-3 py-1 text-xs font-semibold text-orange-lava">
+                          <Icon aria-hidden="true" className="text-xs" />
+                          {article.category}
+                        </span>
+                        <span className="text-xs text-slate-400">
+                          <time dateTime={article.dateTime}>{article.dateLabel}</time> · {article.readTime}
+                        </span>
+                      </div>
 
-                    <h2 className="mb-3 text-lg font-bold leading-snug text-white transition-colors group-hover:text-orange-lava sm:text-xl">
-                      {article.title}
-                    </h2>
+                      <h2 className="mb-2.5 text-lg font-bold leading-snug text-white transition-colors group-hover:text-orange-lava sm:text-xl">
+                        {article.title}
+                      </h2>
 
-                    <p className="text-sm leading-relaxed text-slate-300">
-                      {article.description}
-                    </p>
+                      <p className="text-sm leading-relaxed text-slate-300">
+                        {article.description}
+                      </p>
+                    </div>
                   </div>
 
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-orange-lava">
+                  <span className="mt-5 px-6 pb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-orange-lava">
                     อ่านคู่มือฉบับเต็ม
                     <FaArrowRight
                       aria-hidden="true"

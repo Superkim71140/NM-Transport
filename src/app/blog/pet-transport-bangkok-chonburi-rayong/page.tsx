@@ -18,6 +18,7 @@ import {
 
 import { Container } from '@/components/ui/Container';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { EditorialPhotoSplit } from '@/components/blog/EditorialPhotoSplit';
 import { buildGraph, buildBreadcrumbList, buildFaqPage, buildWebPageNode } from '@/lib/schema';
 import { ORGANIZATION_ID, WEBSITE_ID, SITE, absoluteUrl } from '@/data/site-config';
 
@@ -128,10 +129,11 @@ const graph = buildGraph([
 
 export default function PetTransportBlogPage() {
   return (
-    <main className="min-h-screen bg-[#050a14] pb-24 text-slate-200">
+    <main className="min-h-screen nm-ambient-page relative overflow-hidden pb-24 text-slate-200">
+      <div aria-hidden="true" className="nm-ambient-grid pointer-events-none absolute inset-x-0 top-0 h-[420px]" />
       <JsonLd id="blog-pets-jsonld" data={graph} />
 
-      <Container className="max-w-[860px] px-5 pt-10">
+      <Container className="max-w-[860px] px-5 pt-10 relative z-10">
         <nav aria-label="Breadcrumb" className="mb-6">
           <ol className="flex flex-wrap items-center gap-2 text-xs text-slate-400 sm:text-sm">
             <li>
@@ -416,7 +418,43 @@ export default function PetTransportBlogPage() {
             </div>
           </section>
 
+          <div className="nm-divider-glow my-10" aria-hidden="true" />
+          <div className="mt-8">
+            <EditorialPhotoSplit
+              imageSrc="/images/portfolio/S__2531423.webp"
+              imageAlt="การจัดเรียงพื้นที่ภายในรถกระบะตู้ทึบ N&M18 แยกโซนปลอดภัยระหว่างกรงและสัมภาระ"
+              caption="จัดวางกรงและอุปกรณ์สัตว์เลี้ยงแยกพื้นที่ชัดเจนในตู้ทึบ ป้องกันการเลื่อนกระแทก"
+              badge="มาตรฐานความปลอดภัย Pet Taxi"
+              title="แยกโซนกรงชัดเจน ยึดตรึงแน่นหนา ไม่ขังกรงบนกระบะเปิด"
+              summary="กรงเดินทางทุกใบถูกจัดวางในตู้ทึบปิดมิดชิด แยกห่างจากสัมภาระหนักและยึดสายตรึงกับพื้นตู้"
+              bullets={[
+                'กั้นโซนแยกกรงสัตว์เลี้ยงออกจากกล่องและเฟอร์นิเจอร์ป้องกันของเลื่อนทับ',
+                'ปูแผ่นรองซับและจัดตำแหน่งกรงให้ระบายอากาศดี ไม่อับชื้น',
+                'คนขับอัปเดตภาพถ่ายและวิดีโอน้องให้เจ้าของดูทุกจุดพักรถ',
+              ]}
+              imagePosition="left"
+            />
+          </div>
+
           <section className="mt-12">
+            <div className="nm-divider-glow my-10" aria-hidden="true" />
+            <div className="mb-10">
+              <EditorialPhotoSplit
+                imageSrc="/images/portfolio/nm18-multi-truck-industrial-drum-convoy.webp"
+                imageAlt="รถกระบะตู้ทึบ N&M18 ให้บริการเหมารถวิ่งตรงเส้นทางกรุงเทพ ชลบุรี ระยอง"
+                caption="เหมารถย้ายที่พักพร้อมกรงสัตว์เลี้ยงวิ่งตรง กทม.–ชลบุรี–ระยอง ไม่แวะถ่ายของ"
+                badge="วิ่งตรงสายตะวันออก"
+                title="เหมารถย้ายที่พักพร้อมกรงสัตว์เลี้ยงในเที่ยวเดียว"
+                summary="รองรับลูกค้าที่ย้ายงานหรือย้ายคอนโดไปชลบุรี พัทยา ปลวกแดง บ่อวิน และระยอง พร้อมน้องหมา-น้องแมว"
+                bullets={[
+                  'เหมารถวิ่งตรงถึงปลายทางภายใน 2–3.5 ชั่วโมง ไม่แวะรับงานซ้อน',
+                  'แยกพื้นที่กรงและสัมภาระในตู้ทึบ หรือจัดรถแยก 2 คันสำหรับงานย้ายบ้านใหญ่',
+                  'มีจุดแวะพักให้น้ำและตรวจความเรียบร้อยของกรงตามเวลาที่ตกลง',
+                ]}
+                imagePosition="right"
+              />
+            </div>
+
             <h2 className="text-xl sm:text-2xl font-bold text-white mb-4 flex items-start gap-2.5">
               <FaRoute aria-hidden="true" className="mt-0.5 shrink-0 text-orange-lava" />
               <span>เวลาเดินทางและเส้นทางที่ให้บริการ</span>
@@ -586,6 +624,24 @@ export default function PetTransportBlogPage() {
               </p>
             </div>
           </section>
+
+          <div className="nm-divider-glow my-10" aria-hidden="true" />
+          <div className="mt-8">
+            <EditorialPhotoSplit
+              imageSrc="/images/portfolio/S__2531423.webp"
+              imageAlt="การจัดเรียงพื้นที่ภายในรถกระบะตู้ทึบ N&M18 แยกโซนปลอดภัยระหว่างกรงและสัมภาระ"
+              caption="จัดวางกรงและอุปกรณ์สัตว์เลี้ยงแยกพื้นที่ชัดเจนในตู้ทึบ ป้องกันการเลื่อนกระแทก"
+              badge="มาตรฐานความปลอดภัย Pet Taxi"
+              title="แยกโซนกรงชัดเจน ยึดตรึงแน่นหนา ไม่ขังกรงบนกระบะเปิด"
+              summary="กรงเดินทางทุกใบถูกจัดวางในตู้ทึบปิดมิดชิด แยกห่างจากสัมภาระหนักและยึดสายตรึงกับพื้นตู้"
+              bullets={[
+                'กั้นโซนแยกกรงสัตว์เลี้ยงออกจากกล่องและเฟอร์นิเจอร์ป้องกันของเลื่อนทับ',
+                'ปูแผ่นรองซับและจัดตำแหน่งกรงให้ระบายอากาศดี ไม่อับชื้น',
+                'คนขับอัปเดตภาพถ่ายและวิดีโอน้องให้เจ้าของดูทุกจุดพักรถ',
+              ]}
+              imagePosition="left"
+            />
+          </div>
 
           <section className="mt-12">
             <h2 className="text-xl sm:text-2xl font-bold text-white mb-4 flex items-start gap-2.5">

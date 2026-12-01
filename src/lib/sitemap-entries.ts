@@ -34,11 +34,11 @@ const LAST_MODIFIED = {
   areas: '2026-12-02',
   locations: '2026-12-02',
   routes: '2026-12-02',
-  blogLegacy: '2026-06-13',
+  blogLegacy: '2026-12-02',
   blogUltimate: '2026-12-02',
   blogCondo: '2026-12-02',
   blogNew: '2026-12-02',
-  blogHub: '2026-12-01',
+  blogHub: '2026-12-02',
 } as const;
 
 const toDate = (iso: string): Date => new Date(`${iso}T00:00:00+07:00`);
@@ -157,27 +157,44 @@ export function getSitemapEntries(): SitemapEntry[] {
       lastModified: toDate(LAST_MODIFIED.blogUltimate),
       changeFrequency: 'yearly',
       priority: 0.65,
-      images: [`${domain}/images/portfolio/nm18-enclosed-pickup-house-moving-cargo.webp`],
+      images: [
+        `${domain}/images/portfolio/nm18-enclosed-pickup-house-moving-cargo.webp`,
+        `${domain}/images/portfolio/S__2531422.webp`,
+        `${domain}/images/portfolio/nm18-night-service-24h-moving-truck.webp`,
+      ],
     },
     {
       url: `${domain}/blog/packing-fragile-items`,
       lastModified: toDate(LAST_MODIFIED.blogLegacy),
       changeFrequency: 'yearly',
       priority: 0.6,
+      images: [
+        `${domain}/images/portfolio/nm18-enclosed-pickup-house-moving-cargo.webp`,
+        `${domain}/images/portfolio/S__2531422.webp`,
+        `${domain}/images/portfolio/S__2531424.webp`,
+      ],
     },
     {
       url: `${domain}/blog/condo-moving-thonburi-bangkok`,
       lastModified: toDate(LAST_MODIFIED.blogCondo),
       changeFrequency: 'monthly',
       priority: 0.75,
-      images: [`${domain}/images/portfolio/nm18-team-trolley-house-moving-loading.webp`],
+      images: [
+        `${domain}/images/portfolio/nm18-team-trolley-house-moving-loading.webp`,
+        `${domain}/images/portfolio/S__2531426.webp`,
+        `${domain}/images/portfolio/nm18-narrow-alley-motorcycle-pickup-bangkok.webp`,
+      ],
     },
     {
       url: `${domain}/blog/pet-transport-bangkok-chonburi-rayong`,
       lastModified: toDate(LAST_MODIFIED.blogNew),
       changeFrequency: 'monthly',
       priority: 0.75,
-      images: [`${domain}/images/services/nm18-pet-taxi-service.webp`],
+      images: [
+        `${domain}/images/services/nm18-pet-taxi-service.webp`,
+        `${domain}/images/portfolio/S__2531423.webp`,
+        `${domain}/images/portfolio/nm18-multi-truck-industrial-drum-convoy.webp`,
+      ],
     },
   ];
 

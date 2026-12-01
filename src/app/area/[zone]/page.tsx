@@ -30,6 +30,8 @@ import {
   FaCircleCheck,
   FaMapLocationDot,
   FaBuilding,
+  FaIndustry,
+  FaPaw,
   FaCalendarDays,
   FaChevronDown,
   FaCircleQuestion,
@@ -217,22 +219,13 @@ export default function AreaZonePage({ params }: Props) {
   ]);
 
   return (
-    <main className="min-h-screen bg-[#050A14] text-slate-200 selection:bg-[#FF4500] selection:text-white">
+    <main className="min-h-screen nm-ambient-page relative overflow-hidden text-slate-200 selection:bg-[#FF4500] selection:text-white">
+      <div aria-hidden="true" className="nm-ambient-grid pointer-events-none absolute inset-x-0 top-0 h-[420px]" />
       <JsonLd id={`area-${zone.slug}-jsonld`} data={graph} />
 
       {/* SECTION 1: HERO */}
-      <section className="relative pt-12 pb-16 md:pt-16 md:pb-24 overflow-hidden border-b border-white/5">
-        {/* Ambient Glow Effects */}
-        <div
-          aria-hidden="true"
-          className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-gradient-to-br from-[#FF4500]/15 via-[#FF6B35]/5 to-transparent rounded-full blur-3xl pointer-events-none -z-10"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute -bottom-20 -left-20 w-[450px] h-[450px] bg-[#0f1c38]/80 rounded-full blur-3xl pointer-events-none -z-10"
-        />
-
-        <Container className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative pt-12 pb-16 md:pt-16 md:pb-24 overflow-hidden">
+        <Container className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Semantic Breadcrumbs */}
           <nav aria-label="Breadcrumb" className="mb-6 md:mb-8">
             <ol className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-400">
@@ -379,6 +372,7 @@ export default function AreaZonePage({ params }: Props) {
       </section>
 
       {/* SECTION 1.5: VISUAL SERVICE HIGHLIGHT BANNER */}
+      <div className="nm-divider-glow" aria-hidden="true" />
       <Container className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ServiceHighlightBanner areaName={zone.displayName} compact />
       </Container>
@@ -741,6 +735,13 @@ export default function AreaZonePage({ params }: Props) {
                 <FaBoxOpen className="text-[#FF6B35]" aria-hidden="true" />
                 รับส่งสัตว์เลี้ยง
               </Link>
+              <Link
+                href="/service/cargo"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0B1528] border border-white/10 text-slate-300 hover:text-white hover:border-[#FF6B35]/50 transition-colors"
+              >
+                <FaIndustry className="text-[#FF6B35]" aria-hidden="true" />
+                ขนส่งสินค้าโรงงาน
+              </Link>
               {zone.slug === 'thonburi' && (
                 <Link
                   href="/blog/condo-moving-thonburi-bangkok"
@@ -748,6 +749,15 @@ export default function AreaZonePage({ params }: Props) {
                 >
                   <FaBuilding className="text-[#FF6B35]" aria-hidden="true" />
                   คู่มือย้ายคอนโดฝั่งธนบุรี
+                </Link>
+              )}
+              {(zone.slug === 'chonburi' || zone.slug === 'rayong') && (
+                <Link
+                  href="/blog/pet-transport-bangkok-chonburi-rayong"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-amber-400/10 border border-amber-400/30 text-amber-300 hover:text-white hover:border-amber-400 transition-colors font-medium"
+                >
+                  <FaPaw className="text-amber-300" aria-hidden="true" />
+                  คู่มือ Pet Taxi กรุงเทพฯ–ชลบุรี–ระยอง
                 </Link>
               )}
             </div>
