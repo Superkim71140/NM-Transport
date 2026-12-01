@@ -16,7 +16,7 @@ export const TopBar: React.FC = () => {
         </div>
         
         <div className="flex items-center gap-3 w-full sm:w-auto justify-center sm:justify-end font-medium">
-          <a href="tel:0958010958" aria-label="โทรติดต่อ N&M18 TRANSPORT" className="flex items-center gap-2 text-white hover:text-[#FF4500] transition-colors bg-white/5 hover:bg-white/10 px-4 py-1.5 rounded-full border border-white/10">
+          <a href="tel:+66958010958" aria-label="โทรติดต่อ N&M18 TRANSPORT" className="flex items-center gap-2 text-white hover:text-[#FF4500] transition-colors bg-white/5 hover:bg-white/10 px-4 py-1.5 rounded-full border border-white/10">
             <FaPhone aria-hidden="true" focusable="false" className="text-[#FF4500]" /> 
             <span>095-801-0958</span>
           </a>

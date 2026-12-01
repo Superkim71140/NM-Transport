@@ -2,33 +2,52 @@ import { FaPhoneVolume, FaLine, FaFacebookF, FaLocationDot, FaPhone } from 'reac
 import React from 'react';
 import Image from 'next/image';
 import type { Metadata } from 'next';
+import { JsonLd } from '../../components/seo/JsonLd';
+import { buildBreadcrumbList, buildFaqPage, buildGraph, buildServiceNode, buildWebPageNode } from '../../lib/schema';
+import { SITE, REGISTERED_ADDRESS, absoluteUrl } from '../../data/site-config';
+
+const PAGE_PATH = '/contact';
+const PAGE_TITLE = 'ติดต่อเรา จองคิวรถรับจ้าง ย้ายบ้าน 24 ชม.';
+const PAGE_DESCRIPTION =
+  'ติดต่อจองคิว N&M18 TRANSPORT บริการรถกระบะตู้ทึบรับจ้าง ย้ายบ้าน ย้ายคอนโด ย้ายหอพัก ฝั่งธนบุรี กรุงเทพฯ ปทุมธานี นนทบุรี ชลบุรี ระยอง และต่างจังหวัด ประเมินราคาฟรี โทร 095-801-0958 LINE @952yyanc';
 
 export const metadata: Metadata = {
-  title: "ติดต่อเรา จองคิวรถรับจ้าง ย้ายบ้าน 24 ชม. - N&M18 TRANSPORT",
-  description: "ติดต่อจองคิว N&M18 TRANSPORT บริการรถรับจ้างขนของ ย้ายบ้าน ย้ายคอนโด ย้ายหอพัก ครอบคลุมกรุงเทพฯ และปริมณฑล ประเมินราคาเบื้องต้นฟรี ติดต่อได้ทันที โทร 095-801-0958",
-  keywords: "ติดต่อรถรับจ้าง, จองรถขนของ, เบอร์โทรรถรับจ้าง, แผนที่ N&M18 TRANSPORT, รถรับจ้าง นครสวรรค์, รถรับจ้าง กรุงเทพ, ไลน์รถรับจ้าง, จองคิวรถย้ายบ้าน, ขนส่งสินค้าทั่วไทย",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  keywords: [
+    'ติดต่อรถรับจ้าง',
+    'จองรถขนของ',
+    'เบอร์โทรรถรับจ้าง',
+    'ที่อยู่ N&M18 TRANSPORT',
+    'ไลน์รถรับจ้าง',
+    'จองคิวรถย้ายบ้าน',
+    'รถรับจ้าง นครสวรรค์',
+    'รถรับจ้าง กรุงเทพ',
+  ],
   alternates: {
-    canonical: "https://www.nm18transport.com/contact",
+    canonical: absoluteUrl('/contact'),
   },
   openGraph: {
-    title: "ติดต่อเรา จองคิวรถรับจ้าง ย้ายบ้าน 24 ชม. - N&M18 TRANSPORT",
-    description: "ติดต่อจองคิว N&M18 TRANSPORT บริการรถรับจ้างขนของ ย้ายบ้าน ย้ายคอนโด ย้ายหอพัก ครอบคลุมกรุงเทพฯ และปริมณฑล ประเมินราคาเบื้องต้นฟรี ติดต่อได้ทันที โทร 095-801-0958",
-    url: "https://www.nm18transport.com/contact",
-    siteName: "N&M18 TRANSPORT",
-    locale: "th_TH",
-    images: [{ 
-      url: "https://www.nm18transport.com/images/portfolio/S__2531437.webp",
-      width: 1200,
-      height: 630,
-      alt: "ติดต่อเรา N&M18 TRANSPORT"
-    }],
-    type: "website",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: absoluteUrl('/contact'),
+    siteName: SITE.name,
+    locale: SITE.locale,
+    images: [
+      {
+        url: absoluteUrl(SITE.ogImage),
+        width: SITE.ogImageWidth,
+        height: SITE.ogImageHeight,
+        alt: 'ติดต่อ N&M18 TRANSPORT',
+      },
+    ],
+    type: 'website',
   },
   twitter: {
-    card: "summary_large_image",
-    title: "ติดต่อเรา จองคิวรถรับจ้าง ย้ายบ้าน 24 ชม. - N&M18 TRANSPORT",
-    description: "ติดต่อจองคิว N&M18 TRANSPORT บริการรถรับจ้างขนของ ย้ายบ้าน ย้ายคอนโด ย้ายหอพัก โทร 095-801-0958",
-    images: ["https://www.nm18transport.com/images/portfolio/S__2531437.webp"],
+    card: 'summary_large_image',
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [absoluteUrl(SITE.ogImage)],
   },
 };
 
@@ -48,91 +67,43 @@ export default function ContactPage() {
     }
   ];
 
-  const pageEntityGraph = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "ContactPage",
-        "@id": "https://www.nm18transport.com/contact#webpage",
-        "url": "https://www.nm18transport.com/contact",
-        "name": "ติดต่อเรา จองคิวรถรับจ้าง ย้ายบ้าน 24 ชม. - N&M18 TRANSPORT",
-        "description": "ติดต่อจองคิว N&M18 TRANSPORT บริการรถรับจ้างขนของ ย้ายบ้าน ย้ายคอนโด ย้ายหอพัก ครอบคลุมกรุงเทพฯ และปริมณฑล ประเมินราคาเบื้องต้นฟรี ติดต่อได้ทันที โทร 095-801-0958",
-        "isPartOf": {
-          "@id": "https://www.nm18transport.com/#website"
-        },
-        "mainEntity": {
-          "@id": "https://www.nm18transport.com/#organization"
-        },
-        "about": {
-          "@id": "https://www.nm18transport.com/contact#transportation-service"
-        }
-      },
-      {
-        "@type": "Service",
-        "@id": "https://www.nm18transport.com/contact#transportation-service",
-        "name": "บริการรถรับจ้างขนของ N&M18 TRANSPORT",
-        "serviceType": "TransportationService",
-        "provider": {
-          "@id": "https://www.nm18transport.com/#organization"
-        },
-        "areaServed": [
-          {
-            "@type": "AdministrativeArea",
-            "name": "กรุงเทพมหานคร"
-          },
-          {
-            "@type": "AdministrativeArea",
-            "name": "นนทบุรี"
-          },
-          {
-            "@type": "AdministrativeArea",
-            "name": "ปทุมธานี"
-          },
-          {
-            "@type": "AdministrativeArea",
-            "name": "สมุทรปราการ"
-          }
-        ],
-        "description": "บริการรถรับจ้างขนของ ย้ายบ้าน คอนโด หอพัก ครอบคลุมพื้นที่กรุงเทพมหานคร นนทบุรี ปทุมธานี และสมุทรปราการ"
-      }
-    ]
-  };
-
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": faqData.map((item) => ({
-      "@type": "Question",
-      "name": item.question,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": item.answer
-      }
-    }))
-  };
+  const contactGraph = buildGraph([
+    buildWebPageNode({
+      path: PAGE_PATH,
+      name: PAGE_TITLE,
+      description: PAGE_DESCRIPTION,
+      type: 'ContactPage',
+      image: SITE.ogImage,
+    }),
+    buildBreadcrumbList([
+      { name: 'หน้าแรก', item: '/' },
+      { name: 'ติดต่อเรา', item: PAGE_PATH },
+    ]),
+    buildServiceNode({
+      path: PAGE_PATH,
+      name: 'บริการรถรับจ้างขนของ N&M18 TRANSPORT',
+      serviceType: 'TransportationService',
+      description:
+        'บริการรถกระบะตู้ทึบรับจ้างขนของ ย้ายบ้าน คอนโด หอพัก ครอบคลุมฝั่งธนบุรี กรุงเทพมหานคร ปทุมธานี นนทบุรี ชลบุรี ระยอง สมุทรปราการ สมุทรสาคร และสำนักงานจดทะเบียนที่ อ.เก้าเลี้ยว จ.นครสวรรค์',
+    }),
+    buildFaqPage(faqData, PAGE_PATH),
+  ]);
 
   return (
     <main>
-      <script
-        id="contact-page-entity-graph-jsonld"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageEntityGraph).replace(/</g, '\\u003c') }}
-      />
-      <script
-        id="contact-page-faq-jsonld"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c') }}
-      />
+      <JsonLd id="contact-page-jsonld" data={contactGraph} />
       
       <section className="py-[60px] pb-[100px] relative overflow-hidden bg-[#02040a] min-h-[calc(100vh-80px)] bg-slate-900">
         {/* Background Overlay mapped from the HTML's background image */}
         <Image 
           src="/images/portfolio/S__2531437.webp" 
-          alt="Background" 
+          alt="" 
+          aria-hidden="true"
           fill 
           priority={true} 
           fetchPriority="high" 
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 1920px"
+          quality={75}
+          sizes="100vw"
           className="object-cover absolute inset-0 -z-20" 
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[rgba(2,4,10,0.85)] to-[rgba(2,4,10,0.95)] -z-10"></div>
@@ -155,29 +126,29 @@ export default function ContactPage() {
             
             <div className="flex flex-col gap-[20px]">
               
-              <a href="tel:+66958010958" aria-label="โทรติดต่อ N&M18 TRANSPORT เพื่อประเมินราคาและจองคิวรถรับจ้าง" className="group flex items-center gap-[20px] p-[20px] bg-gradient-to-br from-[rgba(255,255,255,0.03)] to-[rgba(255,255,255,0.01)] border border-[rgba(255,255,255,0.08)] rounded-[16px] transition-all duration-400 cursor-pointer hover:-translate-y-[5px] hover:border-[#FF4500] hover:bg-gradient-to-br hover:from-[rgba(255,69,0,0.1)] hover:to-[rgba(255,255,255,0.01)] hover:shadow-[0_10px_20px_rgba(0,0,0,0.3)]">
+              <a href={SITE.phoneHref} aria-label="โทรติดต่อ N&M18 TRANSPORT เพื่อประเมินราคาและจองคิวรถรับจ้าง" className="group flex items-center gap-[20px] p-[20px] bg-gradient-to-br from-[rgba(255,255,255,0.03)] to-[rgba(255,255,255,0.01)] border border-[rgba(255,255,255,0.08)] rounded-[16px] transition-all duration-400 cursor-pointer hover:-translate-y-[5px] hover:border-[#FF4500] hover:bg-gradient-to-br hover:from-[rgba(255,69,0,0.1)] hover:to-[rgba(255,255,255,0.01)] hover:shadow-[0_10px_20px_rgba(0,0,0,0.3)]">
                 <div className="w-[50px] h-[50px] rounded-[12px] bg-[rgba(255,255,255,0.05)] flex items-center justify-center text-[1.4rem] text-[#FF4500] transition-all duration-400 flex-shrink-0 group-hover:bg-[#FF4500] group-hover:text-white group-hover:shadow-[0_0_20px_#FF4500]">
                   <FaPhoneVolume aria-hidden="true" focusable="false" className="h-[1em] w-[1em] shrink-0" />
                 </div>
                 <div>
-                  <h3 className="text-[0.9rem] text-[#94a3b8] font-medium mb-[2px]">โทรด่วน (คุณนัท)</h3>
-                  <p className="text-[1.2rem] font-semibold text-white tracking-[0.5px]">095-801-0958</p>
+                  <h3 className="text-[0.9rem] text-[#94a3b8] font-medium mb-[2px]">โทรด่วน ({SITE.contactName})</h3>
+                  <p className="text-[1.2rem] font-semibold text-white tracking-[0.5px]">{SITE.phoneDisplay}</p>
                   <span className="block text-[0.85rem] text-[#94a3b8] font-normal mt-[2px] opacity-70">พร้อมรับสายตลอด 24 ชม.</span>
                 </div>
               </a>
 
-              <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=952yyanc" target="_blank" rel="noreferrer" className="group flex items-center gap-[20px] p-[20px] bg-gradient-to-br from-[rgba(255,255,255,0.03)] to-[rgba(255,255,255,0.01)] border border-[rgba(255,255,255,0.08)] rounded-[16px] transition-all duration-400 cursor-pointer hover:-translate-y-[5px] hover:border-[#FF4500] hover:bg-gradient-to-br hover:from-[rgba(255,69,0,0.1)] hover:to-[rgba(255,255,255,0.01)] hover:shadow-[0_10px_20px_rgba(0,0,0,0.3)]">
+              <a href={SITE.lineUrl} target="_blank" rel="noreferrer" className="group flex items-center gap-[20px] p-[20px] bg-gradient-to-br from-[rgba(255,255,255,0.03)] to-[rgba(255,255,255,0.01)] border border-[rgba(255,255,255,0.08)] rounded-[16px] transition-all duration-400 cursor-pointer hover:-translate-y-[5px] hover:border-[#FF4500] hover:bg-gradient-to-br hover:from-[rgba(255,69,0,0.1)] hover:to-[rgba(255,255,255,0.01)] hover:shadow-[0_10px_20px_rgba(0,0,0,0.3)]">
                 <div className="w-[50px] h-[50px] rounded-[12px] bg-[rgba(255,255,255,0.05)] flex items-center justify-center text-[1.4rem] text-[#FF4500] transition-all duration-400 flex-shrink-0 group-hover:bg-[#FF4500] group-hover:text-white group-hover:shadow-[0_0_20px_#FF4500]">
                   <FaLine aria-hidden="true" focusable="false" className="h-[1em] w-[1em] shrink-0" />
                 </div>
                 <div>
                   <h3 className="text-[0.9rem] text-[#94a3b8] font-medium mb-[2px]">Line Official</h3>
-                  <p className="text-[1.2rem] font-semibold text-white tracking-[0.5px]">ID: 0958010958</p>
+                  <p className="text-[1.2rem] font-semibold text-white tracking-[0.5px]">ID: {SITE.lineId}</p>
                   <span className="block text-[0.85rem] text-[#94a3b8] font-normal mt-[2px] opacity-70">ส่งรูปของเพื่อประเมินราคา</span>
                 </div>
               </a>
 
-              <a href="https://www.facebook.com/profile.php?id=100085299521050" target="_blank" rel="noreferrer" className="group flex items-center gap-[20px] p-[20px] bg-gradient-to-br from-[rgba(255,255,255,0.03)] to-[rgba(255,255,255,0.01)] border border-[rgba(255,255,255,0.08)] rounded-[16px] transition-all duration-400 cursor-pointer hover:-translate-y-[5px] hover:border-[#FF4500] hover:bg-gradient-to-br hover:from-[rgba(255,69,0,0.1)] hover:to-[rgba(255,255,255,0.01)] hover:shadow-[0_10px_20px_rgba(0,0,0,0.3)]">
+              <a href={SITE.facebookUrl} target="_blank" rel="noreferrer" className="group flex items-center gap-[20px] p-[20px] bg-gradient-to-br from-[rgba(255,255,255,0.03)] to-[rgba(255,255,255,0.01)] border border-[rgba(255,255,255,0.08)] rounded-[16px] transition-all duration-400 cursor-pointer hover:-translate-y-[5px] hover:border-[#FF4500] hover:bg-gradient-to-br hover:from-[rgba(255,69,0,0.1)] hover:to-[rgba(255,255,255,0.01)] hover:shadow-[0_10px_20px_rgba(0,0,0,0.3)]">
                 <div className="w-[50px] h-[50px] rounded-[12px] bg-[rgba(255,255,255,0.05)] flex items-center justify-center text-[1.4rem] text-[#FF4500] transition-all duration-400 flex-shrink-0 group-hover:bg-[#FF4500] group-hover:text-white group-hover:shadow-[0_0_20px_#FF4500]">
                   <FaFacebookF aria-hidden="true" focusable="false" className="h-[1em] w-[1em] shrink-0 -messenger" />
                 </div>
@@ -190,12 +161,19 @@ export default function ContactPage() {
 
               <address className="mt-[10px] p-[20px] rounded-[16px] bg-[rgba(0,0,0,0.3)] border border-dashed border-[rgba(255,255,255,0.15)] not-italic">
                 <h4 className="text-[#00f2ff] text-[1rem] mb-[8px]">
-                  <FaLocationDot aria-hidden="true" focusable="false" className="h-[1em] w-[1em] shrink-0" /> ที่ตั้งสำนักงาน
+                  <FaLocationDot aria-hidden="true" focusable="false" className="h-[1em] w-[1em] shrink-0" /> สำนักงานจดทะเบียน (Headquarters)
                 </h4>
                 <p className="text-[0.95rem] text-[#ccc] leading-[1.5]">
-                  232/8 หมู่ 3 ซอยมหาโพธิ 15/1<br/>
-                  ต.มหาโพธิ อ.เก้าเลี้ยว<br/>
-                  จ.นครสวรรค์ 60230
+                  {REGISTERED_ADDRESS.lines.map((line) => (
+                    <React.Fragment key={line}>
+                      {line}
+                      <br />
+                    </React.Fragment>
+                  ))}
+                </p>
+                <p className="text-[0.8rem] text-[#94a3b8] mt-2 leading-relaxed">
+                  * พื้นที่ให้บริการหลัก: ฝั่งธนบุรี กรุงเทพฯ ปทุมธานี นนทบุรี ชลบุรี ระยอง
+                  และวิ่งทั่วไทย — ไม่มีสำนักงานสาขาในกรุงเทพฯ
                 </p>
               </address>
 
@@ -214,10 +192,10 @@ export default function ContactPage() {
               </div>
 
               <div className="flex flex-col md:flex-row gap-[12px] md:gap-[15px] mt-[25px]">
-                <a href="tel:+66958010958" aria-label="โทรติดต่อ N&M18 TRANSPORT เพื่อประเมินราคาและจองคิวรถรับจ้าง" className="inline-flex flex-1 items-center justify-center gap-[10px] py-[12px] rounded-[50px] font-semibold transition-all duration-300 tracking-[0.5px] bg-[#FF4500] text-white shadow-[0_0_15px_rgba(255,69,0,0.4)] hover:shadow-[0_0_25px_rgba(255,69,0,0.6)]">
+                <a href={SITE.phoneHref} aria-label="โทรติดต่อ N&M18 TRANSPORT เพื่อประเมินราคาและจองคิวรถรับจ้าง" className="inline-flex flex-1 items-center justify-center gap-[10px] py-[12px] rounded-[50px] font-semibold transition-all duration-300 tracking-[0.5px] bg-[#FF4500] text-white shadow-[0_0_15px_rgba(255,69,0,0.4)] hover:shadow-[0_0_25px_rgba(255,69,0,0.6)]">
                   <FaPhone aria-hidden="true" focusable="false" className="h-[1em] w-[1em] shrink-0" /> โทรสอบถาม
                 </a>
-                <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=952yyanc" target="_blank" rel="noreferrer" className="inline-flex flex-1 items-center justify-center gap-[10px] py-[12px] rounded-[50px] font-semibold transition-all duration-300 tracking-[0.5px] bg-[#06C755] text-white shadow-[0_0_15px_rgba(6,199,85,0.4)] hover:shadow-[0_0_25px_rgba(6,199,85,0.6)]">
+                <a href={SITE.lineUrl} target="_blank" rel="noreferrer" className="inline-flex flex-1 items-center justify-center gap-[10px] py-[12px] rounded-[50px] font-semibold transition-all duration-300 tracking-[0.5px] bg-[#06C755] text-white shadow-[0_0_15px_rgba(6,199,85,0.4)] hover:shadow-[0_0_25px_rgba(6,199,85,0.6)]">
                   <FaLine aria-hidden="true" focusable="false" className="h-[1em] w-[1em] shrink-0" /> แอดไลน์จองคิว
                 </a>
               </div>

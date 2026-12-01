@@ -22,7 +22,7 @@ export const CTASection: React.FC = () => {
       </p>
       
       <div className="flex flex-col md:flex-row gap-3 sm:gap-4 justify-center items-center">
-        <Button href="tel:0958010958" aria-label="โทรติดต่อ N&M18 TRANSPORT เพื่อจองคิวรถรับจ้าง" className="w-full md:w-auto px-6 sm:px-8 py-3.5 sm:py-4 text-base sm:text-lg">
+        <Button href="tel:+66958010958" aria-label="โทรติดต่อ N&M18 TRANSPORT เพื่อจองคิวรถรับจ้าง" className="w-full md:w-auto px-6 sm:px-8 py-3.5 sm:py-4 text-base sm:text-lg">
           <FaPhone aria-hidden="true" focusable="false" className="h-[1em] w-[1em] shrink-0" /> โทรสอบถามราคา
         </Button>
         <Button variant="line" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=952yyanc" target="_blank" aria-label="แอดไลน์ N&M18 TRANSPORT เพื่อประเมินราคาค่าขนย้ายฟรี" className="w-full md:w-auto px-6 sm:px-8 py-3.5 sm:py-4 text-base sm:text-lg">

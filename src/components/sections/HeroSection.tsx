@@ -58,7 +58,7 @@ export const HeroSection: React.FC = () => {
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12 w-full max-w-lg mx-auto">
           
           <a 
-            href="tel:0958010958" 
+            href="tel:+66958010958" 
             aria-label="โทรติดต่อ N&M18 TRANSPORT จองรถรับจ้างทันที" 
             className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 py-3.5 px-8 rounded-full font-bold text-base md:text-lg text-white bg-gradient-to-r from-orange-lava to-orange-glow shadow-neon-orange transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(255,69,0,0.9)] active:scale-95"
           >

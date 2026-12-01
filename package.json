@@ -6,7 +6,14 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "validate:areas": "node scripts/validate-service-areas.mjs",
+    "validate:sitemap": "node scripts/test-sitemap.js",
+    "llms:build": "node scripts/generate-llms-full.mjs",
+    "og:build": "node scripts/generate-og-image.mjs",
+    "drift:baseline": "node scripts/drift-baseline.mjs",
+    "seo:validate": "node scripts/validate-phase10.mjs"
   },
   "dependencies": {
     "next": "14.2.3",

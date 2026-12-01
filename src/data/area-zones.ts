@@ -40,7 +40,17 @@ export interface AreaZoneFaq {
 }
 
 export interface AreaZone {
-  slug: 'thonburi' | 'bangkok-inner' | 'perimeter' | 'chiangmai' | 'chiangrai';
+  slug:
+    | 'thonburi'
+    | 'bangkok-inner'
+    | 'perimeter'
+    | 'chiangmai'
+    | 'chiangrai'
+    | 'bangkok-north'
+    | 'pathum-thani'
+    | 'nonthaburi'
+    | 'chonburi'
+    | 'rayong';
   displayName: string;
   heroHeading: string;
   heroTagline: string;

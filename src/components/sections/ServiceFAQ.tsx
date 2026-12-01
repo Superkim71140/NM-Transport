@@ -20,28 +20,14 @@ export default function ServiceFAQ({ faqs }: ServiceFAQProps) {
     setActiveIndex(activeIndex === index ? null : index);
   };
 
-  // Generate JSON-LD Structured Data
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": faqs.map(faq => ({
-      "@type": "Question",
-      "name": faq.question,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": faq.answer
-      }
-    }))
-  };
+  // NOTE: this component intentionally does NOT emit FAQPage JSON-LD.
+  // Each service page owns a single, page-level @graph (see src/lib/schema.ts)
+  // that carries BreadcrumbList + Service + FAQPage with a stable @id.
+  // Emitting a second, anonymous FAQPage here produced duplicate nodes and
+  // HTML entities (&lt;strong&gt;) inside the structured answer text.
 
   return (
     <section className="py-16 bg-[#040812]">
-      {/* Inject JSON-LD Schema to <head> automatically */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-      
       <Container className="max-w-3xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold text-orange-400 bg-orange-500/10 border border-orange-500/20 mb-3">

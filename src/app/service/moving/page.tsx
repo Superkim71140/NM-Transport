@@ -17,41 +17,70 @@ import {
 } from 'react-icons/fa6';
 import React from 'react';
 import type { Metadata } from 'next';
-import Script from 'next/script';
 import Image from 'next/image';
+import Link from 'next/link';
 import { Container } from '../../../components/ui/Container';
+import { JsonLd } from '../../../components/seo/JsonLd';
+import { DirectAnswerBox } from '../../../components/seo/DirectAnswerBox';
+import { QuickQuoteBuilder } from '../../../components/conversion/QuickQuoteBuilder';
+import { SITE, absoluteUrl } from '../../../data/site-config';
+import {
+  buildBreadcrumbList,
+  buildFaqPage,
+  buildGraph,
+  buildPriceOffer,
+  buildServiceNode,
+  buildWebPageNode,
+} from '../../../lib/schema';
 import ServiceTrustBadges from '../../../components/sections/ServiceTrustBadges';
 import ServiceWorkflow from '../../../components/sections/ServiceWorkflow';
 import ServiceChatReviews from '../../../components/sections/ServiceChatReviews';
 import ServiceFAQ from '../../../components/sections/ServiceFAQ';
 import ServiceLocalSEO from '../../../components/sections/ServiceLocalSEO';
 
+const PAGE_PATH = '/service/moving';
+const HERO_IMAGE = '/images/portfolio/S__2531437.webp';
+const OG_IMAGE = '/images/og/nm18-moving-og-1200x630.jpg';
+const PAGE_TITLE = 'รถกระบะตู้ทึบรับจ้างย้ายบ้าน ย้ายคอนโดพร้อมคนยกของ ฝั่งธนบุรี-กรุงเทพฯ';
+const PAGE_DESCRIPTION =
+  'บริการรถกระบะตู้ทึบรับจ้างย้ายบ้าน ย้ายคอนโด ย้ายหอพัก พร้อมคนยกของ ฝั่งธนบุรี กรุงเทพฯ ปทุมธานี นนทบุรี ชลบุรี ระยอง และต่างจังหวัด เริ่มต้น 1,000 บาท ประเมินราคาฟรี โทร 095-801-0958';
+
 export const metadata: Metadata = {
-  title: "รับจ้างย้ายบ้าน ย้ายหอพัก ด้วยรถกระบะตู้ทึบ ปลอดภัย กันฝน 100% - N&M18 TRANSPORT",
-  description: "บริการรับจ้างย้ายบ้าน ย้ายหอพัก คอนโด ด้วยรถกระบะตู้ทึบรับจ้าง และรถ 4 ล้อใหญ่ ปลอดภัย กันฝน 100% พร้อมคนยกของ ราคาถูก โทร 095-801-0958 ประเมินราคาฟรี",
-  keywords: "รับจ้างย้ายบ้าน, ย้ายหอพัก, รถกระบะตู้ทึบรับจ้าง, รถ 4 ล้อใหญ่ย้ายบ้าน, รถรับจ้างย้ายบ้าน, ย้ายบ้านราคาถูก, ขนย้ายบ้านตู้ทึบ, N&M18 TRANSPORT",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  keywords: [
+    'รถกระบะตู้ทึบรับจ้างย้ายบ้าน',
+    'รถรับจ้างย้ายคอนโด',
+    'ย้ายคอนโดพร้อมคนยกของ',
+    'รถรับจ้างย้ายหอพัก',
+    'รถ 4 ล้อใหญ่ย้ายบ้าน',
+    'รถรับจ้างย้ายบ้านฝั่งธนบุรี',
+    'บริการขนย้ายกรุงเทพ ปริมณฑล',
+  ],
   alternates: {
-    canonical: "https://www.nm18transport.com/service/moving",
+    canonical: absoluteUrl(PAGE_PATH),
   },
   openGraph: {
-    title: "รับจ้างย้ายบ้าน ย้ายหอพัก ด้วยรถกระบะตู้ทึบ ปลอดภัย กันฝน 100%",
-    description: "บริการรับจ้างย้ายบ้าน ย้ายหอพัก คอนโด ด้วยรถกระบะตู้ทึบรับจ้าง และรถ 4 ล้อใหญ่ ปลอดภัย กันฝน 100% พร้อมคนยกของ ราคาถูก โทร 095-801-0958",
-    url: "https://www.nm18transport.com/service/moving",
-    siteName: "N&M18 TRANSPORT",
-    locale: "th_TH",
-    images: [{ 
-      url: "https://www.nm18transport.com/images/portfolio/S__2531437.webp",
-      width: 1200,
-      height: 630,
-      alt: "บริการรับจ้างย้ายบ้าน ย้ายหอพัก N&M18 TRANSPORT",
-    }],
-    type: "article",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: absoluteUrl(PAGE_PATH),
+    siteName: SITE.name,
+    locale: SITE.locale,
+    images: [
+      {
+        url: absoluteUrl(OG_IMAGE),
+        width: SITE.ogImageWidth,
+        height: SITE.ogImageHeight,
+        alt: 'บริการรถกระบะตู้ทึบรับจ้างย้ายบ้าน ย้ายคอนโด N&M18 TRANSPORT',
+      },
+    ],
+    type: 'website',
   },
   twitter: {
-    card: "summary_large_image",
-    title: "รับจ้างย้ายบ้าน ย้ายหอพัก ด้วยรถกระบะตู้ทึบ ปลอดภัย กันฝน 100%",
-    description: "บริการรับจ้างย้ายบ้าน ย้ายหอพัก คอนโด ด้วยรถกระบะตู้ทึบรับจ้าง และรถ 4 ล้อใหญ่ ปลอดภัย กันฝน 100% พร้อมคนยกของ โทร 095-801-0958",
-    images: ["https://www.nm18transport.com/images/portfolio/S__2531437.webp"],
+    card: 'summary_large_image',
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [absoluteUrl(OG_IMAGE)],
   },
 };
 
@@ -62,41 +91,35 @@ export default function ServiceMovingPage() {
     { question: "ไปช่วยขนด้วยได้ไหม นั่งไปกับรถได้ไหม?", answer: "ได้ครับ! ลูกค้าสามารถนั่งติดรถไปกับคนขับได้ 1 ท่าน (สำหรับรถกระบะ) และหากลูกค้ามีคนช่วยยกอยู่แล้ว สามารถจ้างเฉพาะรถพร้อมคนขับได้ ราคาจะประหยัดลงครับ" }
   ];
 
-  const jsonLd = [
-    {
-      "@context": "https://schema.org",
-      "@type": "MovingCompany",
-      "@id": "https://www.nm18transport.com/#organization",
-      "name": "N&M18 TRANSPORT",
-      "image": "https://www.nm18transport.com/logo-nm18.png",
-      "telephone": "095-801-0958",
-      "url": "https://www.nm18transport.com/service/moving",
-      "priceRange": "฿500 - ฿10,000",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Bang Khae",
-        "addressRegion": "Bangkok",
-        "addressCountry": "TH"
-      },
-      "areaServed": [
-        { "@type": "City", "name": "Bangkok" },
-        { "@type": "City", "name": "Nonthaburi" },
-        { "@type": "City", "name": "Pathum Thani" },
-        { "@type": "City", "name": "Samut Prakan" },
-        { "@type": "Country", "name": "Thailand" }
-      ],
-      "description": "บริการรับจ้างย้ายบ้าน หอพัก คอนโด ขนย้ายเฟอร์นิเจอร์ รถกระบะตู้ทึบและรถ 4 ล้อรับจ้าง พร้อมคนยกของมืออาชีพ ปลอดภัย กันฝน 100% บริการ 24 ชม.",
-      "openingHours": "Mo-Su 00:00-23:59"
-    }
-  ];
+  const graph = buildGraph([
+    buildWebPageNode({
+      path: PAGE_PATH,
+      name: PAGE_TITLE,
+      description: PAGE_DESCRIPTION,
+      image: HERO_IMAGE,
+    }),
+    buildBreadcrumbList([
+      { name: 'หน้าแรก', item: '/' },
+      { name: 'ย้ายบ้าน / ย้ายคอนโด', item: PAGE_PATH },
+    ]),
+    buildServiceNode({
+      path: PAGE_PATH,
+      name: 'บริการรถกระบะตู้ทึบรับจ้างย้ายบ้าน ย้ายคอนโด ย้ายหอพัก',
+      serviceType: 'Moving and Relocation Service',
+      description:
+        'บริการรับจ้างย้ายบ้าน ย้ายคอนโด ย้ายหอพัก ด้วยรถกระบะตู้ทึบและรถ 4 ล้อใหญ่ พร้อมทีมยกของและแพ็คกันกระแทก ครอบคลุมฝั่งธนบุรี กรุงเทพฯ ปทุมธานี นนทบุรี ชลบุรี ระยอง และต่างจังหวัด',
+      offer: buildPriceOffer({
+        path: PAGE_PATH,
+        price: SITE.startingPriceThb,
+        name: 'ค่าบริการเริ่มต้นรถกระบะตู้ทึบรับจ้างย้ายบ้าน',
+      }),
+    }),
+    buildFaqPage(movingFaqs, PAGE_PATH),
+  ]);
 
   return (
     <main className="bg-[#02040a] min-h-screen text-[#e2e8f0] pb-24 md:pb-0">
-      <Script
-        id="service-moving-jsonld"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd id="service-moving-jsonld" data={graph} />
       
       {/* HERO SECTION */}
       <section className="relative w-full min-h-[550px] md:min-h-[620px] flex items-center justify-center overflow-hidden">
@@ -104,10 +127,12 @@ export default function ServiceMovingPage() {
         <div className="absolute inset-0 z-0 bg-slate-900">
           <Image 
             src="/images/portfolio/S__2531437.webp" 
-            alt="บริการรับจ้างย้ายบ้าน ย้ายหอพัก ด้วยรถกระบะตู้ทึบ ปลอดภัย กันฝน 100%" 
+            alt="บริการรับจ้างย้ายบ้าน ย้ายคอนโด ย้ายหอพัก ด้วยรถกระบะตู้ทึบ ปลอดภัย กันฝน 100%" 
             fill 
             priority={true}
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 1920px"
+            fetchPriority="high"
+            quality={78}
+            sizes="100vw"
             className="object-cover object-center" 
           />
         </div>
@@ -123,9 +148,9 @@ export default function ServiceMovingPage() {
           </div>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-5 text-white">
-            รับจ้างย้ายบ้าน ย้ายหอพัก<br />
+            รับจ้างย้ายบ้าน ย้ายคอนโด ย้ายหอพัก<br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-200 via-orange-400 to-orange-500">
-              ด้วยรถกระบะตู้ทึบ กันฝน 100%
+              รถกระบะตู้ทึบพร้อมคนยกของ กันฝน 100%
             </span>
           </h1>
 
@@ -136,7 +161,7 @@ export default function ServiceMovingPage() {
           
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4 max-w-md mx-auto hidden md:flex">
             <a 
-              href="tel:0958010958" 
+              href={SITE.phoneHref} 
               className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 py-3.5 px-8 rounded-full font-bold text-base text-white bg-gradient-to-r from-orange-500 to-orange-600 shadow-neon-orange transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(255,69,0,0.9)]"
             >
               <FaPhoneVolume className="shrink-0 animate-pulse" /> 
@@ -144,7 +169,7 @@ export default function ServiceMovingPage() {
             </a>
 
             <a 
-              href="https://liff.line.me/1645278921-kWRPP32q/?accountId=952yyanc" 
+              href={SITE.lineUrl} 
               target="_blank" 
               rel="noreferrer" 
               className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 py-3.5 px-8 rounded-full font-bold text-base text-white bg-[#06C755] shadow-neon-green transition-all duration-300 hover:scale-105 hover:bg-[#05b84e]"
@@ -159,6 +184,67 @@ export default function ServiceMovingPage() {
       <ServiceTrustBadges />
       <ServiceWorkflow />
       <ServiceChatReviews />
+
+      <Container className="pt-12 pb-2">
+        <DirectAnswerBox
+          headingId="moving-direct-answer"
+          question="รถกระบะตู้ทึบรับจ้างย้ายบ้าน ย้ายคอนโด ราคาเท่าไหร่ และมีคนยกของให้ไหม?"
+          answer={`N&M18 TRANSPORT ให้บริการรถกระบะตู้ทึบรับจ้างย้ายบ้าน ย้ายคอนโด และย้ายหอพัก พร้อมทีมยกของและแพ็คกันกระแทก ครอบคลุมฝั่งธนบุรี กรุงเทพฯ ปทุมธานี นนทบุรี ชลบุรี ระยอง และขนย้ายต่างจังหวัด ราคาเริ่มต้น 1,000 บาท ประเมินจากระยะทางจริงและปริมาณสัมภาระ จองคิวได้ตลอด 24 ชั่วโมงที่ 095-801-0958 หรือ LINE @952yyanc`}
+          facts={[
+            { label: 'ประเภทรถ', value: 'กระบะตู้ทึบ (สูง ~2.10 ม.) และ 4 ล้อใหญ่ตู้ทึบ' },
+            { label: 'บริการยกของ', value: 'มีทีมยกของ เพิ่มได้ตามจำนวนชั้นและปริมาณของ' },
+            { label: 'พื้นที่ให้บริการ', value: '29 เขต/อำเภอ 159 แขวง/ตำบล + ต่างจังหวัดทั่วไทย' },
+            { label: 'เวลาให้บริการ', value: '24 ชั่วโมง ทุกวัน (แนะนำจองล่วงหน้า 1–3 วัน)' },
+          ]}
+          priceRows={[
+            {
+              service: 'ย้ายหอพัก / คอนโด 1 ห้องนอน',
+              startingPrice: 'เริ่ม 1,000.-',
+              note: 'รถกระบะตู้ทึบ + คนขับช่วยยก 1 ท่าน',
+            },
+            {
+              service: 'ย้ายคอนโดพร้อมคนยกของ',
+              startingPrice: 'เริ่ม 1,500.-',
+              note: 'เพิ่มทีมยกตามจำนวนชั้น/ปริมาณของ',
+            },
+            {
+              service: 'ย้ายบ้าน / ทาวน์โฮม (4 ล้อใหญ่)',
+              startingPrice: 'เริ่ม 2,500.-',
+              note: 'เหมาะกับเฟอร์นิเจอร์ครบชุด',
+            },
+            {
+              service: 'ขนย้ายต่างจังหวัด',
+              startingPrice: 'ประเมินตามระยะทาง',
+              note: 'เหมารถวิ่งตรง พร้อมค่าทางด่วน',
+            },
+          ]}
+        />
+      </Container>
+
+      <Container className="py-12">
+        <QuickQuoteBuilder
+          defaultService="ย้ายคอนโด"
+          title="เช็คราคาย้ายบ้าน/คอนโด ไวใน 3 ขั้นตอน"
+          intro="เลือกประเภทงาน ต้นทาง และปลายทาง ระบบจะสร้างข้อความสรุปให้คัดลอกส่งให้ทีมงานประเมินราคาได้ทันที"
+        />
+        <div className="mt-6 flex flex-col justify-between gap-3 rounded-2xl border border-orange-lava/25 bg-orange-lava/[0.06] p-5 sm:flex-row sm:items-center">
+          <div>
+            <p className="text-sm font-bold text-white sm:text-base">
+              กำลังวางแผนย้ายคอนโดฝั่งธนบุรีหรือในกรุงเทพฯ?
+            </p>
+            <p className="text-xs text-slate-300 sm:text-sm">
+              อ่านเช็กลิสต์จองลิฟต์นิติบุคคล ความสูงเพดานลานจอด (2.10 ม.) และวิธีเตรียมของก่อนวันย้าย
+            </p>
+          </div>
+          <Link
+            href="/blog/condo-moving-thonburi-bangkok"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-orange-lava/40 bg-orange-lava/15 px-5 py-2.5 text-xs font-bold text-orange-lava transition-colors hover:bg-orange-lava hover:text-white sm:text-sm"
+          >
+            <span>อ่านคู่มือย้ายคอนโดฝั่งธนบุรี</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </Container>
 
       <Container className="py-16">
         
@@ -253,22 +339,75 @@ export default function ServiceMovingPage() {
           </div>
         </section>
 
+        {/* REAL WORK VISUAL PROOF (PHASE 11) */}
+        <section className="mb-12">
+          <div className="mb-6 text-center">
+            <h2 className="text-2xl font-bold text-white sm:text-3xl">
+              ภาพหน้างานจริง <span className="text-orange-lava">เข้าซอยแคบ · พร้อมทีมยก · บริการ 24 ชม.</span>
+            </h2>
+            <p className="mt-2 text-sm text-slate-400">
+              รถกระบะตู้ทึบคล่องตัว เข้าซอยหมู่บ้านและคอนโดได้จริง พร้อมรถเข็นและทีมงานช่วยยก
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            <figure className="m-0 overflow-hidden rounded-2xl border border-white/10 bg-slate-900/50">
+              <div className="relative aspect-[4/3] w-full bg-slate-900">
+                <Image
+                  src="/images/portfolio/nm18-team-trolley-house-moving-loading.webp"
+                  alt="ทีมงาน N&M18 ใช้รถเข็นลำเลียงตู้เย็นและกล่องขึ้นรถกระบะตู้ทึบ"
+                  fill
+                  loading="lazy"
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="p-4 text-xs leading-relaxed text-slate-300 sm:text-sm">
+                ทีมยกของและรถเข็นลำเลียงมาตรฐาน ช่วยย้ายเครื่องใช้ไฟฟ้าและกล่องจากหน้าบ้านขึ้นตู้ทึบ
+              </figcaption>
+            </figure>
+            <figure className="m-0 overflow-hidden rounded-2xl border border-white/10 bg-slate-900/50">
+              <div className="relative aspect-[4/3] w-full bg-slate-900">
+                <Image
+                  src="/images/portfolio/nm18-narrow-alley-motorcycle-pickup-bangkok.webp"
+                  alt="รถกระบะตู้ทึบเข้าซอยแคบหน้าบ้านลูกค้าในกรุงเทพฯ"
+                  fill
+                  loading="lazy"
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="p-4 text-xs leading-relaxed text-slate-300 sm:text-sm">
+                รถกระบะตู้ทึบคล่องตัว เข้าซอยแคบและหน้าบ้านในหมู่บ้านจัดสรรได้สะดวก
+              </figcaption>
+            </figure>
+            <figure className="m-0 overflow-hidden rounded-2xl border border-white/10 bg-slate-900/50">
+              <div className="relative aspect-[4/3] w-full bg-slate-900">
+                <Image
+                  src="/images/portfolio/nm18-night-service-24h-moving-truck.webp"
+                  alt="ทีมงาน N&M18 ขนย้ายของช่วงกลางคืน บริการตลอด 24 ชั่วโมง"
+                  fill
+                  loading="lazy"
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="p-4 text-xs leading-relaxed text-slate-300 sm:text-sm">
+                ให้บริการขนย้ายด่วนช่วงกลางคืนตลอด 24 ชั่วโมง สำหรับงานที่ต้องเลี่ยงเวลารถติด
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
       </Container>
 
       <ServiceFAQ faqs={movingFaqs} />
       <ServiceLocalSEO />
 
-      {/* STICKY MOBILE CTA BAR */}
-      <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-[#02040a]/90 backdrop-blur-md border-t border-white/10 p-4">
-        <div className="flex gap-3 max-w-md mx-auto">
-          <a href="tel:0958010958" className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-xl font-bold text-white bg-gradient-to-r from-orange-500 to-orange-600 shadow-neon-orange">
-            <FaPhoneVolume className="animate-pulse" /> โทรด่วน
-          </a>
-          <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=952yyanc" target="_blank" rel="noreferrer" className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-xl font-bold text-white bg-[#06C755] shadow-neon-green">
-            <FaLine className="text-xl" /> ทักไลน์
-          </a>
-        </div>
-      </div>
+      {/*
+        NOTE: no page-level sticky CTA bar here.
+        The single global <MobileStickyBar /> lives in src/app/layout.tsx so the
+        same three actions (call / LINE / Facebook) never stack on top of each other.
+      */}
     </main>
   );
 }

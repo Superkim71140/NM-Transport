@@ -4,7 +4,18 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Container } from '@/components/ui/Container';
-import { AREA_ZONES, AreaZone } from '@/data/area-zones';
+import { ServiceHighlightBanner } from '@/components/home/ServiceHighlightBanner';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { AREA_ZONES, AreaZone } from '@/data/zones';
+import { SITE, absoluteUrl } from '@/data/site-config';
+import {
+  buildBreadcrumbList,
+  buildFaqPage,
+  buildGraph,
+  buildPriceOffer,
+  buildServiceNode,
+  buildWebPageNode,
+} from '@/lib/schema';
 import {
   FaPhoneVolume,
   FaLine,
@@ -16,11 +27,8 @@ import {
   FaArrowRight,
   FaBoxOpen,
   FaMotorcycle,
-  FaCity,
   FaCircleCheck,
   FaMapLocationDot,
-  FaHouse,
-  FaCouch,
   FaBuilding,
   FaCalendarDays,
   FaChevronDown,
@@ -51,11 +59,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const canonicalPath = `/area/${zone.slug}`;
-  const ogImageUrl = `https://www.nm18transport.com${zone.coverImage}`;
+  const ogImageUrl = absoluteUrl('/images/og/nm18-moving-og-1200x630.jpg');
 
   return {
     title: {
-      absolute: zone.metaTitle,
+      // Legacy zone metaTitles already contain the brand; the new operational
+      // hubs do not. Append it once so no hub title is ever brand-less or doubled.
+      absolute: zone.metaTitle.includes('N&M18')
+        ? zone.metaTitle
+        : `${zone.metaTitle} | ${SITE.name}`,
     },
     description: zone.metaDescription,
     alternates: {
@@ -64,17 +76,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: zone.metaTitle,
       description: zone.ogDescription,
-      url: `https://www.nm18transport.com${canonicalPath}`,
-      siteName: 'N&M18 TRANSPORT',
+      url: absoluteUrl(canonicalPath),
+      siteName: SITE.name,
       images: [
         {
           url: ogImageUrl,
-          width: 800,
-          height: 600,
+          width: SITE.ogImageWidth,
+          height: SITE.ogImageHeight,
           alt: zone.heroHeading,
         },
       ],
-      locale: 'th_TH',
+      locale: SITE.locale,
       type: 'website',
     },
     twitter: {
@@ -116,18 +128,21 @@ function renderChecklistIcon(name: string) {
   }
 }
 
-// Icon helper for job cards
-function renderJobIcon(name: string) {
-  switch (name) {
-    case 'dorm':
-      return <FaHouse className="w-6 h-6 text-[#FF6B35]" aria-hidden="true" />;
-    case 'furniture':
-      return <FaCouch className="w-6 h-6 text-[#FF6B35]" aria-hidden="true" />;
-    case 'moto':
-    default:
-      return <FaMotorcycle className="w-6 h-6 text-[#FF6B35]" aria-hidden="true" />;
-  }
-}
+// Verified Phase 11 WebP photos for each job card category
+const JOB_CARD_PHOTOS: Record<AreaZone['jobCards'][number]['iconName'], { src: string; altLabel: string }> = {
+  dorm: {
+    src: '/images/portfolio/nm18-enclosed-pickup-house-moving-cargo.webp',
+    altLabel: 'บริการย้ายหอพักและคอนโดด้วยรถกระบะตู้ทึบ',
+  },
+  furniture: {
+    src: '/images/portfolio/nm18-team-trolley-house-moving-loading.webp',
+    altLabel: 'บริการขนย้ายเฟอร์นิเจอร์และของชิ้นใหญ่พร้อมทีมยก',
+  },
+  moto: {
+    src: '/images/portfolio/nm18-sidecar-motorcycle-transport-thailand.webp',
+    altLabel: 'บริการขนส่งรถมอเตอร์ไซค์ สินค้า และสัตว์เลี้ยง',
+  },
+};
 
 // Verified portfolio items depicting enclosed pickup truck operations only
 interface PortfolioItem {
@@ -139,40 +154,28 @@ interface PortfolioItem {
 
 const VERIFIED_PORTFOLIO_ITEMS: PortfolioItem[] = [
   {
-    src: '/images/portfolio/S__2531424.webp',
-    alt: 'ภาพท้ายรถกระบะตู้ทึบ Isuzu D-Max บรรทุกกระเป๋าเดินทาง พัดลม และกล่องย้ายหอพักปิดมิดชิด',
-    caption: 'ขนย้ายหอพักและคอนโดด้วยรถกระบะตู้ทึบ จัดเรียงกระเป๋าและกล่องสัมภาระแน่นหนา',
-    tag: 'ย้ายหอพักและคอนโด',
+    src: '/images/portfolio/nm18-team-trolley-house-moving-loading.webp',
+    alt: 'ทีมงาน N&M18 TRANSPORT ใช้รถเข็นลำเลียงเครื่องใช้ไฟฟ้าและกล่องขึ้นรถกระบะตู้ทึบ',
+    caption: 'ทีมยกของและรถเข็นลำเลียงมาตรฐาน ช่วยย้ายเครื่องใช้ไฟฟ้าและกล่องสัมภาระเข้าคอนโดและบ้านพัก',
+    tag: 'ย้ายบ้านและคอนโด',
   },
   {
-    src: '/images/portfolio/S__2531422.webp',
-    alt: 'ภาพภายในรถกระบะตู้ทึบ จัดวางเฟอร์นิเจอร์ห่อฟิล์มกันรอยพร้อมสายรัดก๊อกแก๊กมาตรฐาน',
-    caption: 'เฟอร์นิเจอร์ห่อฟิล์มกันรอย จัดวางชิดผนังตู้พร้อมสายรัด ไม่ให้โยกหรือกระแทกระหว่างทาง',
-    tag: 'ป้องกันเฟอร์นิเจอร์',
+    src: '/images/portfolio/nm18-narrow-alley-motorcycle-pickup-bangkok.webp',
+    alt: 'รถกระบะตู้ทึบ N&M18 เข้าซอยแคบหน้าบ้านลูกค้าในกรุงเทพฯ และฝั่งธนบุรี',
+    caption: 'รถกระบะตู้ทึบคล่องตัว เข้าซอยแคบหน้าบ้านและจุด Loading Bay คอนโดได้สะดวก',
+    tag: 'เข้าซอยแคบได้จริง',
   },
   {
-    src: '/images/portfolio/S__2531423.webp',
-    alt: 'ภาพรถกระบะตู้ทึบ Isuzu D-Max N&M18 บรรทุกอุปกรณ์สัตว์เลี้ยง กรง และกล่องพัสดุปิดสนิท',
-    caption: 'ขนย้ายสิ่งของและอุปกรณ์สัตว์เลี้ยงในตู้ทึบสะอาด ปิดมิดชิด ปลอดภัยจากฝุ่นและละอองฝน',
-    tag: 'ขนส่งสิ่งของและอุปกรณ์',
+    src: '/images/portfolio/nm18-multi-truck-industrial-drum-convoy.webp',
+    alt: 'ขบวนรถกระบะตู้ทึบ 2 คันพร้อมสายรัดแน่นหนา สำหรับงานเหมาขนส่งและย้ายบ้านใหญ่',
+    caption: 'รองรับขบวนรถหลายคันพร้อมกันสำหรับงานย้ายบ้านหลังใหญ่หรืองานเหมาต่างจังหวัด',
+    tag: 'ขบวนรถงานเหมา',
   },
   {
-    src: '/images/portfolio/S__2531431.webp',
-    alt: 'ภาพการนำรถมอเตอร์ไซค์ขึ้นท้ายรถกระบะตู้ทึบผ่านสะพานทางลาดอะลูมิเนียมอย่างปลอดภัย',
-    caption: 'บริการขนส่งมอเตอร์ไซค์ มีสะพานทางลาดและสายรัดสำหรับขึ้น-ลงตู้ทึบอย่างปลอดภัย',
-    tag: 'ขนส่งมอเตอร์ไซค์',
-  },
-  {
-    src: '/images/portfolio/S__2531436.webp',
-    alt: 'ภาพรถกระบะตู้ทึบ Isuzu D-Max บรรทุกมอเตอร์ไซค์ 2 คัน พร้อมกล่องของและแผ่นกั้นกันกระแทก',
-    caption: 'ขนย้ายมอเตอร์ไซค์และสัมภาระในรถกระบะตู้ทึบ มัดตรึงแน่นหนา ป้องกันการล้มหรือเสียดสี',
-    tag: 'ยึดตรึงสัมภาระแน่นหนา',
-  },
-  {
-    src: '/images/portfolio/S__17556170.webp',
-    alt: 'ภาพมอเตอร์ไซค์ห่อฟิล์มกันรอยสีแดง เตรียมเคลื่อนย้ายขึ้นรถกระบะตู้ทึบ Toyota Hilux Revo',
-    caption: 'แพ็กรถมอเตอร์ไซค์ด้วยฟิล์มยืดกันรอยรอบคันก่อนนำขึ้นรถกระบะตู้ทึบ ปลอดภัยไร้รอยขีดข่วน',
-    tag: 'แพ็กกิ้งกันรอยก่อนขนย้าย',
+    src: '/images/portfolio/nm18-night-service-24h-moving-truck.webp',
+    alt: 'ทีมงาน N&M18 ให้บริการขนย้ายด่วนช่วงกลางคืนตลอด 24 ชั่วโมง',
+    caption: 'บริการขนย้ายด่วน 24 ชั่วโมง พร้อมออกงานช่วงกลางคืนสำหรับลูกค้าที่ติดเวลาทำงาน',
+    tag: 'บริการ 24 ชม.',
   },
 ];
 
@@ -183,86 +186,39 @@ export default function AreaZonePage({ params }: Props) {
     notFound();
   }
 
-  // Schema 1: BreadcrumbList
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'หน้าแรก',
-        item: 'https://www.nm18transport.com',
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'พื้นที่ให้บริการ',
-        item: 'https://www.nm18transport.com/area',
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: zone.displayName,
-        item: `https://www.nm18transport.com/area/${zone.slug}`,
-      },
-    ],
-  };
+  const canonicalPath = `/area/${zone.slug}`;
+  const serviceName = `บริการรถกระบะตู้ทึบรับจ้างขนของ ${zone.displayName} - ${SITE.name}`;
 
-  // Schema 2: Service (No arbitrary fixed price)
-  const serviceSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    '@id': `https://www.nm18transport.com/area/${zone.slug}#service`,
-    name: `บริการรถกระบะตู้ทึบรับจ้างขนของ ${zone.displayName} - N&M18 TRANSPORT`,
-    serviceType: 'บริการขนย้ายและขนส่งสินค้าด้วยรถกระบะตู้ทึบ',
-    provider: {
-      '@id': 'https://www.nm18transport.com/#organization',
-    },
-    areaServed: zone.schemaAreas.map((name) => ({
-      '@type': 'AdministrativeArea',
-      name,
-    })),
-    description: zone.heroDescription,
-    url: `https://www.nm18transport.com/area/${zone.slug}`,
-  };
-
-  // Schema 3: FAQPage (Direct reflection of visible FAQs)
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    '@id': `https://www.nm18transport.com/area/${zone.slug}#faq`,
-    mainEntity: zone.faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answer,
-      },
-    })),
-  };
+  const graph = buildGraph([
+    buildWebPageNode({
+      path: canonicalPath,
+      name: zone.heroHeading,
+      description: zone.heroDescription,
+      image: zone.coverImage,
+    }),
+    buildBreadcrumbList([
+      { name: 'หน้าแรก', item: '/' },
+      { name: 'พื้นที่ให้บริการ', item: '/area' },
+      { name: zone.displayName, item: canonicalPath },
+    ]),
+    buildServiceNode({
+      path: canonicalPath,
+      name: serviceName,
+      serviceType: 'บริการขนย้ายและขนส่งสินค้าด้วยรถกระบะตู้ทึบ',
+      description: zone.heroDescription,
+      areaServedNames: zone.schemaAreas,
+      offer: buildPriceOffer({
+        path: canonicalPath,
+        price: SITE.startingPriceThb,
+        name: `ค่าบริการเริ่มต้นรถกระบะตู้ทึบพื้นที่${zone.displayName}`,
+      }),
+    }),
+    buildFaqPage(zone.faqs, canonicalPath),
+  ]);
 
   return (
     <main className="min-h-screen bg-[#050A14] text-slate-200 selection:bg-[#FF4500] selection:text-white">
-      {/* Schema.org Structured Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c'),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(serviceSchema).replace(/</g, '\\u003c'),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c'),
-        }}
-      />
+      <JsonLd id={`area-${zone.slug}-jsonld`} data={graph} />
 
       {/* SECTION 1: HERO */}
       <section className="relative pt-12 pb-16 md:pt-16 md:pb-24 overflow-hidden border-b border-white/5">
@@ -326,24 +282,24 @@ export default function AreaZonePage({ params }: Props) {
               </p>
 
               {/* Action Buttons Row */}
-              <div className="flex flex-col sm:flex-row gap-4 max-w-md sm:max-w-none">
+              <div className="flex flex-col sm:flex-row gap-3.5 max-w-md sm:max-w-none">
                 <a
-                  href="tel:0958010958"
-                  className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full font-bold text-white bg-gradient-to-r from-[#FF4500] to-[#FF6B35] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-[0_0_20px_rgba(255,69,0,0.4)] hover:shadow-[0_0_25px_rgba(255,69,0,0.65)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white text-sm sm:text-base"
-                  aria-label="โทรด่วนติดต่อ N&M18 TRANSPORT เบอร์ 095-801-0958"
+                  href={SITE.phoneHref}
+                  className="inline-flex items-center justify-center gap-2.5 whitespace-nowrap px-6 py-3.5 rounded-full font-bold text-white bg-gradient-to-r from-[#FF4500] to-[#FF6B35] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-[0_0_20px_rgba(255,69,0,0.4)] hover:shadow-[0_0_25px_rgba(255,69,0,0.65)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white text-sm sm:text-base"
+                  aria-label={`โทรด่วนติดต่อ N&M18 TRANSPORT เบอร์ ${SITE.phoneDisplay}`}
                 >
-                  <FaPhoneVolume className="text-base" aria-hidden="true" />
-                  <span>โทรด่วน: 095-801-0958</span>
+                  <FaPhoneVolume className="text-base shrink-0" aria-hidden="true" />
+                  <span>โทรด่วน: {SITE.phoneDisplay}</span>
                 </a>
 
                 <a
-                  href="https://liff.line.me/1645278921-kWRPP32q/?accountId=952yyanc"
+                  href={SITE.lineUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full font-bold text-white bg-[#06C755] hover:bg-[#05a84a] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-[0_0_15px_rgba(6,199,85,0.4)] hover:shadow-[0_0_25px_rgba(6,199,85,0.65)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white text-sm sm:text-base"
+                  className="inline-flex items-center justify-center gap-2.5 whitespace-nowrap px-6 py-3.5 rounded-full font-bold text-white bg-[#06C755] hover:bg-[#05a84a] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-[0_0_15px_rgba(6,199,85,0.4)] hover:shadow-[0_0_25px_rgba(6,199,85,0.65)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white text-sm sm:text-base"
                   aria-label="แชท LINE เพื่อประเมินราคาฟรีกับ N&M18 TRANSPORT"
                 >
-                  <FaLine className="text-xl" aria-hidden="true" />
+                  <FaLine className="text-xl shrink-0" aria-hidden="true" />
                   <span>แชท LINE ประเมินราคาฟรี</span>
                 </a>
               </div>
@@ -365,91 +321,55 @@ export default function AreaZonePage({ params }: Props) {
               </div>
             </div>
 
-            {/* Right Column: Restrained Location & Route Graphic */}
+            {/* Right Column: Real Work Photo Showcase Card */}
             <div className="relative">
-              <div className="relative rounded-3xl border border-white/10 bg-[#0B1528]/80 p-6 sm:p-8 backdrop-blur-md shadow-2xl overflow-hidden">
-                <div
-                  aria-hidden="true"
-                  className="absolute -top-12 -right-12 w-48 h-48 bg-[#FF4500]/20 rounded-full blur-2xl pointer-events-none"
-                />
-
-                <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
-                  <div>
-                    <span className="text-xs uppercase tracking-wider text-slate-400 font-medium">Service Coverage Map</span>
-                    <h2 className="text-lg font-bold text-white flex items-center gap-2 mt-1">
-                      <FaCity className="text-[#FF6B35]" aria-hidden="true" />
-                      โครงข่ายเส้นทาง {zone.displayName}
-                    </h2>
-                  </div>
-                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                    พร้อมให้บริการ
-                  </span>
-                </div>
-
-                {/* SVG Route Visualization */}
-                <div className="relative h-64 sm:h-72 w-full bg-[#050A14]/70 rounded-2xl border border-white/5 p-4 flex flex-col justify-between overflow-hidden">
-                  <svg
-                    className="absolute inset-0 w-full h-full opacity-30 pointer-events-none"
-                    xmlns="http://www.w3.org/2000/svg"
+              <div className="relative rounded-3xl overflow-hidden border border-white/15 bg-[#0B1528] shadow-2xl">
+                <div className="relative aspect-[4/3] w-full overflow-hidden">
+                  <Image
+                    src={zone.coverImage ?? '/images/portfolio/nm18-enclosed-pickup-house-moving-cargo.webp'}
+                    alt={`ผลงานรถกระบะตู้ทึบรับจ้าง N&M18 TRANSPORT พื้นที่${zone.displayName}`}
+                    fill
+                    priority
+                    fetchPriority="high"
+                    quality={78}
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover object-center"
+                  />
+                  <div
                     aria-hidden="true"
-                  >
-                    <defs>
-                      <pattern id="grid-pattern" width="32" height="32" patternUnits="userSpaceOnUse">
-                        <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="0.5" />
-                      </pattern>
-                      <linearGradient id="route-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#FF4500" stopOpacity="0.8" />
-                        <stop offset="100%" stopColor="#FF6B35" stopOpacity="0.3" />
-                      </linearGradient>
-                    </defs>
-                    <rect width="100%" height="100%" fill="url(#grid-pattern)" />
-                    <path
-                      d="M 50 180 Q 150 90 280 140 T 450 70"
-                      fill="none"
-                      stroke="url(#route-grad)"
-                      strokeWidth="3"
-                      strokeDasharray="6 4"
-                    />
-                    <path
-                      d="M 80 230 Q 220 200 360 220"
-                      fill="none"
-                      stroke="rgba(255, 107, 53, 0.4)"
-                      strokeWidth="2"
-                    />
-                  </svg>
+                    className="absolute inset-x-0 bottom-0 h-[30%] bg-gradient-to-t from-[#050A14]/95 via-[#050A14]/45 to-transparent"
+                  />
 
-                  {/* Top Hub Indicator */}
-                  <div className="relative z-10 flex items-center justify-between">
-                    <div className="flex items-center gap-2 bg-[#0B1528] border border-white/10 px-3 py-1.5 rounded-xl text-xs text-white">
-                      <span className="w-2 h-2 rounded-full bg-[#FF4500] animate-pulse" />
-                      <span>ศูนย์บริการหลัก: {zone.displayName}</span>
-                    </div>
-                    <span className="text-[11px] text-slate-400 font-mono">GPS TRACKED</span>
+                  {/* Top-Right Live Status Pill */}
+                  <div className="absolute top-3 right-3">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#050A14]/75 backdrop-blur-md border border-emerald-400/30 px-2.5 py-1 text-[11px] font-semibold text-emerald-300">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />
+                      พร้อมให้บริการ 24 ชม.
+                    </span>
                   </div>
 
-                  {/* Nodes Highlight */}
-                  <div className="relative z-10 grid grid-cols-2 gap-2 my-auto">
-                    {zone.supportedDistrictsSummary.slice(0, 4).map((district, idx) => (
-                      <div
-                        key={idx}
-                        className="bg-[#0B1528]/90 border border-white/10 rounded-xl p-2.5 flex items-center gap-2 text-xs text-slate-200"
-                      >
-                        <FaLocationDot className="text-[#FF6B35] shrink-0" aria-hidden="true" />
-                        <span className="truncate font-medium">{district}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Vehicle Callout: Enclosed Pickup Trucks Only */}
-                  <div className="relative z-10 bg-[#0B1528]/95 border border-[#FF6B35]/20 rounded-xl p-3 flex items-center justify-between text-xs">
-                    <div className="flex items-center gap-2">
-                      <FaTruckFast className="text-[#FF6B35] text-base" aria-hidden="true" />
-                      <div>
-                        <p className="font-semibold text-white">รถกระบะตู้ทึบ (Enclosed Pickup)</p>
-                        <p className="text-[11px] text-slate-400">ปิดมิดชิด ป้องกันแดด ฝุ่น และละอองฝน</p>
-                      </div>
+                  {/* Compact Bottom Caption Bar */}
+                  <div className="absolute inset-x-0 bottom-0 p-3 sm:p-3.5">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+                      <p className="text-xs sm:text-sm font-bold text-white flex items-center gap-1.5">
+                        <FaLocationDot className="text-[#FF6B35] shrink-0 text-xs" aria-hidden="true" />
+                        <span>พื้นที่ให้บริการหลัก: {zone.displayName}</span>
+                      </p>
+                      <span className="inline-flex items-center rounded-full bg-[#FF4500]/25 border border-[#FF6B35]/40 px-2 py-0.5 text-[10px] sm:text-[11px] font-semibold text-orange-200">
+                        เริ่ม 1,000.-
+                      </span>
                     </div>
-                    <span className="text-[11px] font-semibold text-[#FF6B35]">ประเมินราคาตามจริง</span>
+
+                    <div className="flex flex-wrap gap-1.5">
+                      {zone.supportedDistrictsSummary.slice(0, 4).map((district, idx) => (
+                        <span
+                          key={idx}
+                          className="rounded-md bg-white/10 backdrop-blur-sm border border-white/10 px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-slate-100"
+                        >
+                          {district}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -458,35 +378,40 @@ export default function AreaZonePage({ params }: Props) {
         </Container>
       </section>
 
+      {/* SECTION 1.5: VISUAL SERVICE HIGHLIGHT BANNER */}
+      <Container className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <ServiceHighlightBanner areaName={zone.displayName} compact />
+      </Container>
+
       {/* SECTION 2: LOCAL TRUST SIGNALS */}
-      <section className="py-16 md:py-20 border-b border-white/5 relative">
+      <section className="py-12 md:py-16 border-b border-white/5 relative">
         <Container className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-3">
-              จุดเด่นบริการ N&M18 ในพื้นที่{zone.displayName}
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-2.5">
+              จุดเด่นบริการ N&amp;M18 ในพื้นที่{zone.displayName}
             </h2>
             <p className="text-slate-400 text-sm sm:text-base">
-              มั่นใจด้วยมาตรฐานการขนย้ายจริงใจ ข้อมูลตรงไปตรงมา และความเชี่ยวชาญในเส้นทางเฉพาะพื้นที่
+              มาตรฐานขนย้ายจริงใจ ตรงเวลา และเชี่ยวชาญเส้นทางเฉพาะพื้นที่
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
             {zone.trustSignals.map((signal, idx) => (
               <div
                 key={idx}
-                className="bg-[#0B1528]/90 border border-white/10 rounded-2xl p-6 shadow-xl backdrop-blur-md transition-all duration-300 hover:border-[#FF6B35]/40 hover:-translate-y-0.5 flex flex-col justify-between"
+                className="bg-[#0B1528]/90 border border-white/10 rounded-2xl p-4 sm:p-5 backdrop-blur-md transition-all duration-300 hover:border-[#FF6B35]/40"
               >
-                <div>
-                  <div className="w-12 h-12 rounded-xl bg-[#FF4500]/10 border border-[#FF4500]/20 flex items-center justify-center mb-4">
+                <div className="flex items-center gap-3 mb-2">
+                  <div className="w-10 h-10 rounded-xl bg-[#FF4500]/10 border border-[#FF4500]/20 flex items-center justify-center shrink-0">
                     {renderTrustIcon(signal.iconName)}
                   </div>
-                  <h3 className="text-base sm:text-lg font-bold text-white mb-2">
+                  <h3 className="text-sm sm:text-base font-bold text-white leading-snug">
                     {signal.title}
                   </h3>
-                  <p className="text-slate-300 text-sm leading-relaxed">
-                    {signal.description}
-                  </p>
                 </div>
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-3">
+                  {signal.description}
+                </p>
               </div>
             ))}
           </div>
@@ -494,74 +419,86 @@ export default function AreaZonePage({ params }: Props) {
       </section>
 
       {/* TASK 2 SECTION B: THREE LOCALIZED JOB-USE CARDS */}
-      <section className="py-16 md:py-20 border-b border-white/5 relative">
+      <section className="py-12 md:py-16 border-b border-white/5 relative">
         <Container className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="text-center max-w-3xl mx-auto mb-10">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF4500]/10 text-[#FF6B35] text-xs font-semibold mb-3">
               <FaBoxOpen aria-hidden="true" />
               <span>บริการขนย้ายเฉพาะทางด้วยรถกระบะตู้ทึบ</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-3">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-2.5">
               รูปแบบงานขนย้ายยอดนิยมในพื้นที่{zone.displayName}
             </h2>
             <p className="text-slate-400 text-sm sm:text-base">
-              เลือกประเภทงานที่ตรงกับความต้องการของคุณ ขนส่งด้วยรถกระบะตู้ทึบมาตรฐาน คล่องตัว ปลอดภัย และประเมินราคาตามขอบเขตจริง
+              เลือกประเภทงานที่ตรงกับความต้องการของคุณ ประเมินราคาตามขอบเขตจริงก่อนเริ่มงาน
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-5">
-            {zone.jobCards.map((card, idx) => (
-              <div
-                key={idx}
-                className="rounded-2xl bg-[#0B1528]/90 border border-white/10 p-6 md:p-7 flex flex-col justify-between transition-all duration-300 hover:border-[#FF6B35]/40 hover:-translate-y-1 shadow-xl"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 rounded-xl bg-[#FF4500]/10 border border-[#FF4500]/20 flex items-center justify-center">
-                      {renderJobIcon(card.iconName)}
-                    </div>
-                    <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#FF4500]/10 text-[#FF6B35] border border-[#FF4500]/20">
+            {zone.jobCards.map((card, idx) => {
+              const photo = JOB_CARD_PHOTOS[card.iconName] ?? JOB_CARD_PHOTOS.dorm;
+              return (
+                <div
+                  key={idx}
+                  className="rounded-2xl overflow-hidden bg-[#0B1528]/90 border border-white/10 hover:border-[#FF6B35]/50 transition-all duration-300 flex flex-col shadow-xl"
+                >
+                  {/* Top Real Work Photo */}
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
+                    <Image
+                      src={photo.src}
+                      alt={`${photo.altLabel} ในพื้นที่${zone.displayName}`}
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover object-center"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-[#0B1528] via-transparent to-transparent"
+                    />
+                    <span className="absolute top-3 left-3 inline-flex items-center px-2.5 py-1 rounded-full bg-[#050A14]/80 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-[#FF6B35]">
                       {card.tagText}
                     </span>
                   </div>
 
-                  <h3 className="text-lg sm:text-xl font-bold text-white mb-3 leading-snug">
-                    {card.title}
-                  </h3>
+                  {/* Punchy Card Body */}
+                  <div className="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                      <h3 className="text-lg font-bold text-white mb-3 leading-snug">
+                        {card.title}
+                      </h3>
 
-                  {/* Situation */}
-                  <div className="mb-3">
-                    <p className="text-xs font-semibold text-slate-400 mb-1">สถานการณ์ของลูกค้า:</p>
-                    <p className="text-sm text-slate-300 leading-relaxed">{card.situation}</p>
-                  </div>
+                      <ul className="space-y-2.5 mb-5 text-xs sm:text-sm text-slate-300">
+                        <li className="flex items-start gap-2">
+                          <FaCircleCheck className="text-[#FF6B35] mt-1 shrink-0 text-xs" aria-hidden="true" />
+                          <span className="leading-relaxed line-clamp-2">{card.situation}</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <FaCircleCheck className="text-[#FF6B35] mt-1 shrink-0 text-xs" aria-hidden="true" />
+                          <span className="leading-relaxed line-clamp-2">{card.pickupBenefit}</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <FaCircleCheck className="text-emerald-400 mt-1 shrink-0 text-xs" aria-hidden="true" />
+                          <span className="leading-relaxed text-slate-300 line-clamp-2">
+                            เตรียมข้อมูล: {card.detailsNeeded}
+                          </span>
+                        </li>
+                      </ul>
+                    </div>
 
-                  {/* Pickup Benefit */}
-                  <div className="mb-3">
-                    <p className="text-xs font-semibold text-[#FF6B35] mb-1">จุดเด่นของรถกระบะตู้ทึบ:</p>
-                    <p className="text-sm text-slate-300 leading-relaxed">{card.pickupBenefit}</p>
-                  </div>
-
-                  {/* Details Needed */}
-                  <div className="mb-5 bg-white/5 p-3.5 rounded-xl border border-white/5">
-                    <p className="text-xs font-semibold text-slate-300 mb-1 flex items-center gap-1.5">
-                      <FaCircleCheck className="text-emerald-400 shrink-0" aria-hidden="true" />
-                      ข้อมูลที่ใช้ในการประเมินราคา:
-                    </p>
-                    <p className="text-xs text-slate-400 leading-relaxed">{card.detailsNeeded}</p>
+                    <a
+                      href={SITE.lineUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-[#06C755] text-slate-200 hover:text-white border border-white/10 hover:border-[#06C755] text-xs sm:text-sm font-semibold transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                    >
+                      <FaLine className="text-base" aria-hidden="true" />
+                      <span>ประเมินราคางานนี้ผ่าน LINE</span>
+                    </a>
                   </div>
                 </div>
-
-                <a
-                  href="https://liff.line.me/1645278921-kWRPP32q/?accountId=952yyanc"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-[#06C755] text-slate-200 hover:text-white border border-white/10 hover:border-[#06C755] text-xs sm:text-sm font-semibold transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
-                >
-                  <FaLine className="text-base" aria-hidden="true" />
-                  <span>ประเมินราคางานนี้ผ่าน LINE</span>
-                </a>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </Container>
       </section>
@@ -585,7 +522,7 @@ export default function AreaZonePage({ params }: Props) {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {VERIFIED_PORTFOLIO_ITEMS.map((item, idx) => (
               <div
                 key={idx}
@@ -596,7 +533,7 @@ export default function AreaZonePage({ params }: Props) {
                     src={item.src}
                     alt={item.alt}
                     fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     loading="lazy"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
@@ -651,7 +588,7 @@ export default function AreaZonePage({ params }: Props) {
 
             <div className="text-center">
               <a
-                href="https://liff.line.me/1645278921-kWRPP32q/?accountId=952yyanc"
+                href={SITE.lineUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full font-bold text-white bg-[#06C755] hover:bg-[#05a84a] hover:scale-105 transition-all duration-300 shadow-[0_0_20px_rgba(6,199,85,0.4)] text-sm sm:text-base"
@@ -804,6 +741,15 @@ export default function AreaZonePage({ params }: Props) {
                 <FaBoxOpen className="text-[#FF6B35]" aria-hidden="true" />
                 รับส่งสัตว์เลี้ยง
               </Link>
+              {zone.slug === 'thonburi' && (
+                <Link
+                  href="/blog/condo-moving-thonburi-bangkok"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#FF4500]/10 border border-[#FF4500]/30 text-[#FF6B35] hover:text-white hover:border-[#FF6B35] transition-colors font-medium"
+                >
+                  <FaBuilding className="text-[#FF6B35]" aria-hidden="true" />
+                  คู่มือย้ายคอนโดฝั่งธนบุรี
+                </Link>
+              )}
             </div>
           </div>
         </Container>
@@ -891,7 +837,7 @@ export default function AreaZonePage({ params }: Props) {
 
               <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
                 <a
-                  href="https://liff.line.me/1645278921-kWRPP32q/?accountId=952yyanc"
+                  href={SITE.lineUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full font-bold text-white bg-[#06C755] hover:bg-[#05a84a] hover:scale-105 transition-all duration-300 shadow-[0_0_20px_rgba(6,199,85,0.4)] text-sm sm:text-base text-center"
@@ -901,11 +847,11 @@ export default function AreaZonePage({ params }: Props) {
                 </a>
 
                 <a
-                  href="tel:0958010958"
+                  href={SITE.phoneHref}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full font-bold text-slate-200 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-colors text-sm sm:text-base text-center"
                 >
                   <FaPhoneVolume className="text-sm shrink-0" aria-hidden="true" />
-                  <span>โทร 095-801-0958</span>
+                  <span>โทร {SITE.phoneDisplay}</span>
                 </a>
               </div>
             </div>
@@ -976,14 +922,14 @@ export default function AreaZonePage({ params }: Props) {
               </div>
               <div className="flex gap-3 shrink-0">
                 <a
-                  href="tel:0958010958"
+                  href={SITE.phoneHref}
                   className="px-5 py-2.5 rounded-full font-bold text-white bg-gradient-to-r from-[#FF4500] to-[#FF6B35] hover:scale-105 transition-all text-xs sm:text-sm inline-flex items-center gap-2 shadow-[0_0_15px_rgba(255,69,0,0.4)]"
                 >
                   <FaPhoneVolume aria-hidden="true" />
-                  <span>โทร 095-801-0958</span>
+                  <span>โทร {SITE.phoneDisplay}</span>
                 </a>
                 <a
-                  href="https://liff.line.me/1645278921-kWRPP32q/?accountId=952yyanc"
+                  href={SITE.lineUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-5 py-2.5 rounded-full font-bold text-white bg-[#06C755] hover:bg-[#05a84a] hover:scale-105 transition-all text-xs sm:text-sm inline-flex items-center gap-2"

@@ -7,7 +7,7 @@ import Image from 'next/image';
 import { Container } from '../../../components/ui/Container';
 
 export const metadata: Metadata = {
-  title: "คู่มือย้ายบ้าน ย้ายคอนโด และย้ายหอพัก ฉบับครบถ้วน วางแผนขนย้ายปลอดภัย - N&M18 TRANSPORT",
+  title: "คู่มือย้ายบ้าน ย้ายคอนโด ย้ายหอพัก วางแผนขนย้ายอย่างปลอดภัย",
   description: "เจาะลึกขั้นตอนการวางแผนย้ายบ้าน ย้ายคอนโด ย้ายหอพัก วิธีเตรียมตัว แพ็คของ และเลือกประเภทรถขนของรับจ้างให้ปลอดภัย ประหยัดงบ และคุ้มค่าที่สุด",
   alternates: {
     canonical: "/blog/ultimate-moving-guide",
@@ -159,6 +159,21 @@ export default function UltimateMovingGuidePage() {
           <p className="text-[#ccc] leading-relaxed mb-4">
             จัดวางของที่มีน้ำหนักมากลงที่ก้นกล่อง และของที่มีน้ำหนักเบาไว้ด้านบน ปิดกล่องและซีลเทปกาวให้แน่นหนาทั้งด้านบนและด้านล่าง การพันฟิล์มยืดรอบเฟอร์นิเจอร์ชิ้นใหญ่จะช่วยป้องกันไม่ให้หน้าลิ้นชักหรือประตูตู้เปิดออกระหว่างการเคลื่อนย้ายและป้องกันฝุ่นละออง
           </p>
+          <figure className="mt-5">
+            <div className="relative aspect-[4/3] max-w-[600px] overflow-hidden rounded-2xl border border-white/10 bg-slate-900">
+              <Image
+                src="/images/portfolio/nm18-enclosed-pickup-house-moving-cargo.webp"
+                alt="การจัดเรียงสัมภาระย้ายบ้านและกล่องติดเทประวังแตกภายในรถกระบะตู้ทึบ N&M18 TRANSPORT"
+                fill
+                loading="lazy"
+                sizes="(max-width: 768px) 100vw, 600px"
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="mt-2 text-xs text-slate-400">
+              ตัวอย่างการจัดเรียงสัมภาระและห่อของแตกง่ายด้วยเทประวังแตกภายในรถกระบะตู้ทึบปิดมิดชิด
+            </figcaption>
+          </figure>
         </section>
 
         {/* Section 8: Fragile Items Warning & Link */}
@@ -243,7 +258,7 @@ export default function UltimateMovingGuidePage() {
           <p className="text-[#ccc] text-sm mb-6">บริษัท เอ็นแอนด์เอ็ม 18 ทรานสปอร์ต จำกัด ยินดีประเมินราคาให้ฟรี ไม่มีค่าใช้จ่ายแฝง</p>
           <div className="flex gap-4 justify-center flex-wrap">
             <Link 
-              href="tel:0958010958" 
+              href="tel:+66958010958" 
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold bg-orange-lava text-white hover:bg-orange-glow transition-all shadow-neon-orange"
             >
               <FaPhone aria-hidden="true" focusable="false" className="h-[1em] w-[1em] shrink-0" /> โทร 095-801-0958

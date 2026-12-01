@@ -4,28 +4,28 @@ const FALLBACK_REVIEWS = [
   {
     text: '"บริการดี ราคาเป็นกันเองแนะนำครับ จากผู้ใช้บริการจริงมาแล้ว"',
     author: 'ลูกค้าผู้ใช้บริการจริง',
-    img: '/images/reviews/ลูกค้ารีวิว 1.jpg',
+    img: '/images/reviews/nm18-customer-review-1.webp',
     link: 'https://www.facebook.com/share/p/1GAruLkniU/',
     rating: 5
   },
   {
     text: '"บริการดี บริการเด่น เน้นบริการ เอาเป็นว่าถูกใจครับ"',
     author: 'ลูกค้าผู้ใช้บริการจริง',
-    img: '/images/reviews/ลูกค้ารีวิว 2.jpg',
+    img: '/images/reviews/nm18-customer-review-2.webp',
     link: 'https://www.facebook.com/share/p/1BzQhAJer8/',
     rating: 5
   },
   {
     text: '"บริการดี ปลอดภัย รวดเร็ว ราคาไม่แพง แนะนำเลยค่ะ วันนี้ส่งชุดโต๊ะทานข้าวหินอ่อน จากขอนแก่น ไป อ.บ้านผือ จ.อุดรธานี จัดแพ็คห่อกันกระแทก กันรอยดีมาก เข้ามารับสินค้า 10 โมง แพ็คเสร็จเกือบเที่ยง ส่งสินค้าเสร็จเรียบร้อยบ่ายสามโมง คือแนะนำเลยค่าา"',
     author: 'ลูกค้าผู้ใช้บริการจริง',
-    img: '/images/reviews/ลูกค้ารีวิว 3.jpg',
+    img: '/images/reviews/nm18-customer-review-3.webp',
     link: 'https://www.facebook.com/share/p/1CnXgdzM2d/',
     rating: 5
   },
   {
     text: '"บริการดีส่งใวค่ะ..สินค้าเรียบร้อยดีค่ะใว้ใช้บริการใหม่นะค่ะ"',
     author: 'ลูกค้าผู้ใช้บริการจริง',
-    img: '/images/reviews/ลูกค้ารีวิว 4.jpg',
+    img: '/images/reviews/nm18-customer-review-4.webp',
     link: 'https://www.facebook.com/share/p/1DJNwEFe4m/',
     rating: 5
   }
@@ -101,7 +101,7 @@ export async function GET() {
       return {
         text: rev.text?.text || rev.originalText?.text || 'รีวิวคุณภาพจาก Google Maps',
         author: rev.authorAttribution?.displayName || 'ลูกค้า Google Maps',
-        img: rev.authorAttribution?.photoUri || `/images/reviews/ลูกค้ารีวิว ${(index % 4) + 1}.jpg`,
+        img: rev.authorAttribution?.photoUri || `/images/reviews/nm18-customer-review-${(index % 4) + 1}.webp`,
         link: rev.authorAttribution?.uri || `https://maps.google.com/?cid=${placeId}`,
         rating: rev.rating || 5
       };

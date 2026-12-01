@@ -13,94 +13,127 @@ import {
 } from 'react-icons/fa6';
 import React from 'react';
 import type { Metadata } from 'next';
-import Script from 'next/script';
 import Image from 'next/image';
 import { Container } from '../../../components/ui/Container';
+import { JsonLd } from '../../../components/seo/JsonLd';
+import { DirectAnswerBox } from '../../../components/seo/DirectAnswerBox';
+import { QuickQuoteBuilder } from '../../../components/conversion/QuickQuoteBuilder';
+import { SITE, absoluteUrl } from '../../../data/site-config';
+import {
+  buildBreadcrumbList,
+  buildFaqPage,
+  buildGraph,
+  buildPriceOffer,
+  buildServiceNode,
+  buildWebPageNode,
+} from '../../../lib/schema';
 import ServiceTrustBadges from '../../../components/sections/ServiceTrustBadges';
 import ServiceWorkflow from '../../../components/sections/ServiceWorkflow';
 import ServiceChatReviews from '../../../components/sections/ServiceChatReviews';
 import ServiceFAQ from '../../../components/sections/ServiceFAQ';
 import ServiceLocalSEO from '../../../components/sections/ServiceLocalSEO';
 
+const PAGE_PATH = '/service/moto';
+const HERO_IMAGE = '/images/portfolio/S__17556169.webp';
+const OG_IMAGE = '/images/og/nm18-moto-og-1200x630.jpg';
+const PAGE_TITLE = 'ขนส่งมอเตอร์ไซค์ บิ๊กไบค์ ล็อคล้อ 100% ส่งถึงบ้าน ฝั่งธนบุรี-กรุงเทพฯ';
+const PAGE_DESCRIPTION =
+  'บริการขนส่งมอเตอร์ไซค์และบิ๊กไบค์ (Big Bike) ไปต่างจังหวัด ด้วยรถกระบะตู้ทึบ มีทางลาดขึ้น-ลง ล็อคล้อ Wheel Chock และสายรัด 4 จุด ส่งถึงหน้าบ้าน ไม่ล้ม ไม่เป็นรอย เริ่มต้น 1,000 บาท โทร 095-801-0958';
+
 export const metadata: Metadata = {
-  title: "ขนส่งบิ๊กไบค์ ขนส่งมอเตอร์ไซค์ ด้วยรถกระบะตู้ทึบ ล็อคล้อ 100% - N&M18",
-  description: "บริการขนส่งบิ๊กไบค์ (Big Bike) ขนส่งมอเตอร์ไซค์ ไปต่างจังหวัด ด้วยรถกระบะตู้ทึบรับจ้าง มีทางลาดขึ้น-ลง ล็อคล้อแน่นหนา ปลอดภัย กันฝน 100% โทร 095-801-0958",
-  keywords: "ขนส่งบิ๊กไบค์, ขนส่งมอเตอร์ไซค์, ส่งรถมอไซค์ไปต่างจังหวัด, รถกระบะตู้ทึบขนมอเตอร์ไซค์, รับส่งบิ๊กไบค์, รถตู้ทึบขนบิ๊กไบค์, รถรับจ้างขนรถ, N&M18 TRANSPORT",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  keywords: [
+    'ขนส่งมอเตอร์ไซค์',
+    'ขนส่งบิ๊กไบค์',
+    'ส่งมอเตอร์ไซค์ไปต่างจังหวัด',
+    'รถกระบะตู้ทึบขนมอเตอร์ไซค์',
+    'รับส่งบิ๊กไบค์',
+    'ขนส่งรถมอเตอร์ไซค์ กรุงเทพ',
+    'ขนส่งรถพ่วงข้าง',
+    'ขนส่งซาเล้ง',
+    'ขนส่งเวสป้า',
+    'เหมารถขนมอเตอร์ไซค์หลายคัน',
+  ],
   alternates: {
-    canonical: "https://www.nm18transport.com/service/moto",
+    canonical: absoluteUrl(PAGE_PATH),
   },
   openGraph: {
-    title: "ขนส่งบิ๊กไบค์ ขนส่งมอเตอร์ไซค์ ด้วยรถกระบะตู้ทึบ ล็อคล้อ 100%",
-    description: "บริการขนส่งบิ๊กไบค์ (Big Bike) ขนส่งมอเตอร์ไซค์ ไปต่างจังหวัด ด้วยรถกระบะตู้ทึบรับจ้าง มีทางลาดขึ้น-ลง ล็อคล้อแน่นหนา ปลอดภัย โทร 095-801-0958",
-    url: "https://www.nm18transport.com/service/moto",
-    siteName: "N&M18 TRANSPORT",
-    locale: "th_TH",
-    images: [{ 
-      url: "https://www.nm18transport.com/images/portfolio/S__2531437.webp",
-      width: 1200,
-      height: 630,
-      alt: "ขนส่งบิ๊กไบค์ มอเตอร์ไซค์ N&M18 TRANSPORT",
-    }],
-    type: "article",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: absoluteUrl(PAGE_PATH),
+    siteName: SITE.name,
+    locale: SITE.locale,
+    images: [
+      {
+        url: absoluteUrl(OG_IMAGE),
+        width: SITE.ogImageWidth,
+        height: SITE.ogImageHeight,
+        alt: 'บริการขนส่งมอเตอร์ไซค์และบิ๊กไบค์ด้วยรถกระบะตู้ทึบ N&M18 TRANSPORT',
+      },
+    ],
+    type: 'website',
   },
   twitter: {
-    card: "summary_large_image",
-    title: "ขนส่งบิ๊กไบค์ ขนส่งมอเตอร์ไซค์ ด้วยรถกระบะตู้ทึบ ล็อคล้อ 100%",
-    description: "บริการขนส่งบิ๊กไบค์ (Big Bike) ขนส่งมอเตอร์ไซค์ ไปต่างจังหวัด ด้วยรถกระบะตู้ทึบรับจ้าง ล็อคล้อแน่นหนา ปลอดภัย โทร 095-801-0958",
-    images: ["https://www.nm18transport.com/images/portfolio/S__2531437.webp"],
+    card: 'summary_large_image',
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [absoluteUrl(OG_IMAGE)],
   },
 };
 
 export default function ServiceMotoPage() {
   const motoFaqs = [
-    { question: "รับขนส่งมอเตอร์ไซค์รุ่นไหนบ้าง?", answer: "เรารับขนส่งมอเตอร์ไซค์ทุกรุ่น ตั้งแต่รถเล็ก รถแม่บ้าน ไปจนถึง Big Bike ขนาด 1000cc+ ครับ มีอุปกรณ์ขึ้นลงและล็อคล้อครบชุด" },
+    { question: "รับขนส่งมอเตอร์ไซค์รุ่นไหนบ้าง?", answer: "เรารับขนส่งมอเตอร์ไซค์ทุกรุ่น ตั้งแต่รถเล็ก รถแม่บ้าน เวสป้า (Vespa) สกู๊ตเตอร์ รถวิบาก ไปจนถึง Big Bike ขนาด 1000cc+ รวมถึงรถพ่วงข้างและซาเล้ง โดยมีอุปกรณ์ขึ้นลงและล็อคล้อครบชุด" },
+    { question: "รับขนส่งรถพ่วงข้าง ซาเล้ง หรือเวสป้าไหม?", answer: "รับครับ เรามีรถกระบะตู้ทึบที่รองรับรถพ่วงข้างและสามล้อซาเล้งขนาดมาตรฐาน รวมถึงบริการขนส่งเวสป้าและรถคลาสสิกโดยห่อฟิล์มกันรอยและใช้สายรัด Soft Strap ไม่ให้สัมผัสตัวถัง" },
+    { question: "เหมารถขนมอเตอร์ไซค์หลายคันพร้อมกันได้ไหม?", answer: "ได้ครับ สามารถเหมาขนส่งมอเตอร์ไซค์หลายคันในเที่ยวเดียวหรือจัดขบวนรถตู้ทึบ 2 คันพร้อมกันได้ เหมาะสำหรับร้านตัวแทนจำหน่าย ฟลีตรถเช่า หรือกลุ่มออกทริปต่างจังหวัด" },
     { question: "มีประกันความเสียหายระหว่างขนส่งไหม?", answer: "มีครับ เรารับประกันสินค้าและตัวรถตลอดการเดินทาง หากเกิดความเสียหายจากการขนส่ง ทางเรายินดีรับผิดชอบตามเงื่อนไขที่ตกลงไว้ครับ" },
     { question: "รถตู้ทึบมีสแลนหรือรอกดึงขึ้นไหม?", answer: "เรามีทางลาด (Ramp) อลูมิเนียมมาตรฐานและอุปกรณ์สายรัด (Tie-down) 4 จุด พร้อม Wheel Chock ล็อคล้อหน้าอย่างแน่นหนา ปลอดภัย 100% ครับ" }
   ];
 
-  const jsonLd = [
-    {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "serviceType": "Motorcycle Transport Service",
-      "provider": {
-        "@id": "https://www.nm18transport.com/#organization"
-      },
-      "areaServed": [
-        { "@type": "City", "name": "Bangkok" },
-        { "@type": "City", "name": "Nonthaburi" },
-        { "@type": "City", "name": "Chiang Mai" },
-        { "@type": "City", "name": "Phuket" },
-        { "@type": "Country", "name": "Thailand" }
-      ],
-      "description": "บริการขนส่งมอเตอร์ไซค์ รับส่งบิ๊กไบค์ (Big Bike) รถตู้ทึบ รับถึงหน้าบ้าน ส่งถึงที่หมายทั่วไทย ปลอดภัย กันฝน 100%",
-      "offers": {
-        "@type": "Offer",
-        "priceCurrency": "THB",
-        "price": "Call for price",
-        "availability": "https://schema.org/InStock"
-      }
-    }
-  ];
+  const graph = buildGraph([
+    buildWebPageNode({
+      path: PAGE_PATH,
+      name: PAGE_TITLE,
+      description: PAGE_DESCRIPTION,
+      image: HERO_IMAGE,
+    }),
+    buildBreadcrumbList([
+      { name: 'หน้าแรก', item: '/' },
+      { name: 'ขนส่งมอเตอร์ไซค์ / บิ๊กไบค์', item: PAGE_PATH },
+    ]),
+    buildServiceNode({
+      path: PAGE_PATH,
+      name: 'บริการขนส่งมอเตอร์ไซค์และบิ๊กไบค์ด้วยรถกระบะตู้ทึบ',
+      serviceType: 'Motorcycle Transport Service',
+      description:
+        'บริการขนส่งมอเตอร์ไซค์และบิ๊กไบค์ด้วยรถกระบะตู้ทึบ มีทางลาดขึ้น-ลง ล็อคล้อ Wheel Chock และสายรัด 4 จุด ส่งถึงหน้าบ้านทั่วไทย ปลอดภัยจากฝนและฝุ่น',
+      // Valid numeric Offer via PriceSpecification — never a "Call for price" string.
+      offer: buildPriceOffer({
+        path: PAGE_PATH,
+        price: SITE.startingPriceThb,
+        name: 'ค่าบริการเริ่มต้นขนส่งมอเตอร์ไซค์',
+      }),
+    }),
+    buildFaqPage(motoFaqs, PAGE_PATH),
+  ]);
 
   return (
     <main className="bg-[#02040a] min-h-screen text-[#e2e8f0] pb-24 md:pb-0">
-      <Script
-        id="service-moto-jsonld"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd id="service-moto-jsonld" data={graph} />
       
       {/* HERO SECTION */}
       <section className="relative w-full min-h-[550px] md:min-h-[620px] flex items-center justify-center overflow-hidden">
         {/* 1. Background Image Layer */}
         <div className="absolute inset-0 z-0 bg-slate-900">
           <Image 
-            src="/images/portfolio/S__2531437.webp" 
+            src={HERO_IMAGE} 
             alt="บริการขนส่งบิ๊กไบค์ ขนส่งมอเตอร์ไซค์ ด้วยรถกระบะตู้ทึบ ล็อคล้อ 100%" 
             fill 
             priority={true}
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 1920px"
+            fetchPriority="high"
+            quality={78}
+            sizes="100vw"
             className="object-cover object-center" 
           />
         </div>
@@ -128,7 +161,7 @@ export default function ServiceMotoPage() {
           
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4 max-w-md mx-auto hidden md:flex">
             <a 
-              href="tel:0958010958" 
+              href={SITE.phoneHref} 
               className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 py-3.5 px-8 rounded-full font-bold text-base text-navy-dark bg-neon-blue shadow-neon-blue transition-all duration-300 hover:scale-105 hover:bg-white hover:shadow-[0_0_30px_rgba(0,242,255,0.8)]"
             >
               <FaPhoneVolume className="shrink-0 animate-pulse" /> 
@@ -136,7 +169,7 @@ export default function ServiceMotoPage() {
             </a>
 
             <a 
-              href="https://liff.line.me/1645278921-kWRPP32q/?accountId=952yyanc" 
+              href={SITE.lineUrl} 
               target="_blank" 
               rel="noreferrer" 
               className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 py-3.5 px-8 rounded-full font-bold text-base text-white bg-[#06C755] shadow-neon-green transition-all duration-300 hover:scale-105 hover:bg-[#05b84e]"
@@ -151,6 +184,50 @@ export default function ServiceMotoPage() {
       <ServiceTrustBadges />
       <ServiceWorkflow />
       <ServiceChatReviews />
+
+      <Container className="pt-12 pb-2">
+        <DirectAnswerBox
+          headingId="moto-direct-answer"
+          question="ขนส่งมอเตอร์ไซค์และบิ๊กไบค์ไปต่างจังหวัด ราคาเท่าไหร่ ปลอดภัยแค่ไหน?"
+          answer={`N&M18 TRANSPORT ขนส่งมอเตอร์ไซค์และบิ๊กไบค์ด้วยรถกระบะตู้ทึบ มีทางลาดอะลูมิเนียมสำหรับเข็นขึ้น-ลง ล็อคล้อหน้าด้วย Wheel Chock และรัดด้วยสายรัด 4 จุด ป้องกันรถล้มหรือเป็นรอย ส่งถึงหน้าบ้านทั่วไทย ราคาเริ่มต้น 1,000 บาท ประเมินตามรุ่นรถและระยะทาง จองคิว 24 ชั่วโมงที่ ${SITE.phoneDisplay} หรือ LINE ${SITE.lineId}`}
+          facts={[
+            { label: 'รถที่รับ', value: 'มอเตอร์ไซค์ทั่วไป · บิ๊กไบค์ · เวสป้า · รถพ่วงข้าง · ซาเล้ง' },
+            { label: 'อุปกรณ์ยึดตรึง', value: 'Wheel Chock + สายรัด 4 จุด + ผ้ากันรอย + เหมารถหลายคัน' },
+            { label: 'การบรรจุ', value: 'ตู้ทึบปิดมิดชิด กันฝน กันฝุ่น 100% พร้อมทางลาดขึ้น-ลง' },
+            { label: 'พื้นที่ให้บริการ', value: 'ฝั่งธนบุรี กรุงเทพฯ ปริมณฑล และต่างจังหวัดทั่วไทย' },
+          ]}
+          priceRows={[
+            {
+              service: 'มอเตอร์ไซค์ทั่วไป / เวสป้า (กรุงเทพฯ/ปริมณฑล)',
+              startingPrice: 'เริ่ม 1,000.-',
+              note: 'รวมล็อคล้อและสายรัด Soft Strap',
+            },
+            {
+              service: 'บิ๊กไบค์ / รถพ่วงข้าง / ซาเล้ง',
+              startingPrice: 'เริ่ม 1,500.-',
+              note: 'เพิ่มผ้ากันรอยและจุดยึดเฉพาะรุ่น',
+            },
+            {
+              service: 'เหมารถขนมอเตอร์ไซค์หลายคัน (ตะวันออก/กลาง)',
+              startingPrice: 'เริ่ม 2,000.-',
+              note: 'รองรับฟลีตร้านค้าและออกทริปหลายคันพร้อมกัน',
+            },
+            {
+              service: 'ส่งต่างจังหวัด (เหนือ/อีสาน/ใต้)',
+              startingPrice: 'ประเมินตามระยะทาง',
+              note: 'แจ้งราคาสุทธิเป็นเหมาจ่ายก่อนเริ่มงาน',
+            },
+          ]}
+        />
+      </Container>
+
+      <Container className="py-12">
+        <QuickQuoteBuilder
+          defaultService="ส่งมอเตอร์ไซค์ / บิ๊กไบค์"
+          title="เช็คราคาขนส่งมอเตอร์ไซค์ / บิ๊กไบค์ ไวใน 3 ขั้นตอน"
+          intro="เลือกต้นทางและปลายทาง ระบบจะสร้างข้อความสรุปให้ส่งรูปและรุ่นรถทาง LINE เพื่อประเมินราคาได้ทันที"
+        />
+      </Container>
 
       <Container className="py-16">
         
@@ -203,8 +280,48 @@ export default function ServiceMotoPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             <div className="rounded-2xl overflow-hidden border border-white/10 relative group aspect-[4/3] bg-slate-900 hover:border-neon-blue hover:shadow-neon-blue transition-all duration-300">
               <Image 
-                src="/images/portfolio/S__2531431.webp" 
-                alt="ขนส่งรถบิ๊กไบค์ ขึ้นรถตู้ทึบ" 
+                src="/images/portfolio/nm18-sidecar-motorcycle-transport-thailand.webp" 
+                alt="ขนส่งรถมอเตอร์ไซค์พ่วงข้างและซาเล้งถึงหน้าบ้านทั่วไทย" 
+                fill 
+                loading="lazy"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-105" 
+              />
+            </div>
+            <div className="rounded-2xl overflow-hidden border border-white/10 relative group aspect-[4/3] bg-slate-900 hover:border-neon-blue hover:shadow-neon-blue transition-all duration-300">
+              <Image 
+                src="/images/portfolio/nm18-vespa-scooter-door-to-door-delivery.webp" 
+                alt="บริการขนส่งรถเวสป้า (Vespa) และสกู๊ตเตอร์ส่งตรงถึงหน้าบ้านลูกค้า" 
+                fill 
+                loading="lazy"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-105" 
+              />
+            </div>
+            <div className="rounded-2xl overflow-hidden border border-white/10 relative group aspect-[4/3] bg-slate-900 hover:border-neon-blue hover:shadow-neon-blue transition-all duration-300">
+              <Image 
+                src="/images/portfolio/nm18-multi-truck-wrapped-scooter-fleet.webp" 
+                alt="ห่อฟิล์มกันรอยรอบคัน เตรียมเหมารถขนมอเตอร์ไซค์หลายคันพร้อมกัน" 
+                fill 
+                loading="lazy"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-105" 
+              />
+            </div>
+            <div className="rounded-2xl overflow-hidden border border-white/10 relative group aspect-[4/3] bg-slate-900 hover:border-neon-blue hover:shadow-neon-blue transition-all duration-300">
+              <Image 
+                src="/images/portfolio/nm18-narrow-alley-motorcycle-pickup-bangkok.webp" 
+                alt="รถกระบะตู้ทึบเข้าซอยแคบรับส่งมอเตอร์ไซค์ถึงหน้าประตูบ้าน" 
+                fill 
+                loading="lazy"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-105" 
+              />
+            </div>
+            <div className="rounded-2xl overflow-hidden border border-white/10 relative group aspect-[4/3] bg-slate-900 hover:border-neon-blue hover:shadow-neon-blue transition-all duration-300">
+              <Image 
+                src="/images/portfolio/nm18-bikeshop-multi-motorcycle-charter.webp" 
+                alt="เหมารถขนส่งมอเตอร์ไซค์จากหน้าร้านตัวแทนจำหน่ายหลายคันในรอบเดียว" 
                 fill 
                 loading="lazy"
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -214,47 +331,7 @@ export default function ServiceMotoPage() {
             <div className="rounded-2xl overflow-hidden border border-white/10 relative group aspect-[4/3] bg-slate-900 hover:border-neon-blue hover:shadow-neon-blue transition-all duration-300">
               <Image 
                 src="/images/portfolio/S__17556169.webp" 
-                alt="แพ็คกันรอยรถบิ๊กไบค์ GS Adventure" 
-                fill 
-                loading="lazy"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105" 
-              />
-            </div>
-            <div className="rounded-2xl overflow-hidden border border-white/10 relative group aspect-[4/3] bg-slate-900 hover:border-neon-blue hover:shadow-neon-blue transition-all duration-300">
-              <Image 
-                src="/images/portfolio/S__17556176.webp" 
-                alt="ขนส่งรถคลาสสิคแบบเหมาคัน" 
-                fill 
-                loading="lazy"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105" 
-              />
-            </div>
-            <div className="rounded-2xl overflow-hidden border border-white/10 relative group aspect-[4/3] bg-slate-900 hover:border-neon-blue hover:shadow-neon-blue transition-all duration-300">
-              <Image 
-                src="/images/portfolio/S__17556173.webp" 
-                alt="บริการขนส่งรถมอเตอร์ไซค์ 24 ชม" 
-                fill 
-                loading="lazy"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105" 
-              />
-            </div>
-            <div className="rounded-2xl overflow-hidden border border-white/10 relative group aspect-[4/3] bg-slate-900 hover:border-neon-blue hover:shadow-neon-blue transition-all duration-300">
-              <Image 
-                src="/images/portfolio/S__17556286.webp" 
-                alt="ขนส่งรถวิบาก รถแข่งสนาม" 
-                fill 
-                loading="lazy"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105" 
-              />
-            </div>
-            <div className="rounded-2xl overflow-hidden border border-white/10 relative group aspect-[4/3] bg-slate-900 hover:border-neon-blue hover:shadow-neon-blue transition-all duration-300">
-              <Image 
-                src="/images/portfolio/S__17556168.webp" 
-                alt="รถตู้ทึบ N&M18 TRANSPORT" 
+                alt="แพ็คกันรอยรถบิ๊กไบค์ GS Adventure ด้วยรถกระบะตู้ทึบ" 
                 fill 
                 loading="lazy"
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -294,8 +371,8 @@ export default function ServiceMotoPage() {
               <h4 className="text-orange-400 font-bold text-base mb-3">ประเภทรถที่รับขนส่ง</h4>
               <ul className="space-y-2 text-xs sm:text-sm text-slate-300">
                 <li className="flex items-center gap-2"><FaCheck className="text-emerald-400 shrink-0" /> Big Bike ทุกรุ่น (Harley, BMW, Ducati)</li>
-                <li className="flex items-center gap-2"><FaCheck className="text-emerald-400 shrink-0" /> มอเตอร์ไซค์ทั่วไป / Vespa / รถคลาสสิค</li>
-                <li className="flex items-center gap-2"><FaCheck className="text-emerald-400 shrink-0" /> รถวิบาก / Enduro / ATV / รถแข่ง</li>
+                <li className="flex items-center gap-2"><FaCheck className="text-emerald-400 shrink-0" /> มอเตอร์ไซค์ทั่วไป / Vespa / รถคลาสสิค / เหมารถหลายคัน</li>
+                <li className="flex items-center gap-2"><FaCheck className="text-emerald-400 shrink-0" /> รถพ่วงข้าง / ซาเล้ง / รถวิบาก / ATV</li>
               </ul>
             </div>
           </div>
@@ -306,17 +383,11 @@ export default function ServiceMotoPage() {
       <ServiceFAQ faqs={motoFaqs} />
       <ServiceLocalSEO />
 
-      {/* STICKY MOBILE CTA BAR */}
-      <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-[#02040a]/90 backdrop-blur-md border-t border-white/10 p-4">
-        <div className="flex gap-3 max-w-md mx-auto">
-          <a href="tel:0958010958" className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-xl font-bold text-white bg-gradient-to-r from-orange-500 to-orange-600 shadow-neon-orange">
-            <FaPhoneVolume className="animate-pulse" /> โทรด่วน
-          </a>
-          <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=952yyanc" target="_blank" rel="noreferrer" className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-xl font-bold text-white bg-[#06C755] shadow-neon-green">
-            <FaLine className="text-xl" /> ทักไลน์
-          </a>
-        </div>
-      </div>
+      {/*
+        NOTE: no page-level sticky CTA bar here.
+        The single global <MobileStickyBar /> lives in src/app/layout.tsx so the
+        same three actions (call / LINE / Facebook) never stack on top of each other.
+      */}
     </main>
   );
 }

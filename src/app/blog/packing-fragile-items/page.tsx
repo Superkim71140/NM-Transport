@@ -7,7 +7,7 @@ import Image from 'next/image';
 import { Container } from '../../../components/ui/Container';
 
 export const metadata: Metadata = {
-  title: "วิธีแพ็คของแตกง่ายก่อนขนย้าย ให้ปลอดภัยและลดความเสียหาย - N&M18 TRANSPORT",
+  title: "วิธีแพ็คของแตกง่ายก่อนขนย้าย ลดความเสียหายอย่างถูกวิธี",
   description: "คู่มือแนะนำเคล็ดลับขั้นตอนการเตรียมอุปกรณ์และการแพ็คสิ่งของเปราะบางแตกง่าย เช่น แก้วน้ำ จานชาม ถ้วยเซรามิก เครื่องใช้ไฟฟ้า ก่อนการขนย้าย เพื่อลดความเสียหาย",
   alternates: {
     canonical: "/blog/packing-fragile-items",
@@ -183,7 +183,7 @@ export default function PackingFragileItemsPage() {
           <p className="text-[#ccc] text-sm mb-6">บริษัท เอ็นแอนด์เอ็ม 18 ทรานสปอร์ต จำกัด ยินดีให้บริการประเมินราคาก่อนเริ่มงานฟรี</p>
           <div className="flex gap-4 justify-center flex-wrap">
             <Link 
-              href="tel:0958010958" 
+              href="tel:+66958010958" 
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold bg-orange-lava text-white hover:bg-orange-glow transition-all shadow-neon-orange"
             >
               <FaPhone aria-hidden="true" focusable="false" className="h-[1em] w-[1em] shrink-0" /> โทร 095-801-0958

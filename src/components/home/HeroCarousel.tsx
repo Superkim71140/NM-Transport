@@ -4,21 +4,27 @@ import React, { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa6';
 
-const slideImages = [
-  "/n18back.webp",
-  "/n18back1.webp"
-];
+const slides = [
+  {
+    src: '/images/hero/nm18-enclosed-pickup-moving-hero-wide.webp',
+    alt: 'ของเยอะ ของใหญ่ ย้ายได้หมด รถกระบะตู้ทึบรับจ้าง ขนย้ายบ้าน ย้ายหอ เหมาคันทั่วไทย N&M18 TRANSPORT',
+  },
+  {
+    src: '/images/hero/nm18-transport-nationwide-service-hero.webp',
+    alt: 'บริการขนส่งย้ายของทั่วไทย รถกระบะตู้ทึบรับจ้าง ย้ายบ้าน ย้ายหอ และส่งมอเตอร์ไซค์ N&M18 TRANSPORT',
+  },
+] as const;
 
 export const HeroCarousel: React.FC = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
   const nextSlide = useCallback(() => {
-    setCurrentSlide((prev) => (prev + 1) % slideImages.length);
+    setCurrentSlide((prev) => (prev + 1) % slides.length);
   }, []);
 
   const prevSlide = useCallback(() => {
-    setCurrentSlide((prev) => (prev - 1 + slideImages.length) % slideImages.length);
+    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
   }, []);
 
   useEffect(() => {
@@ -33,30 +39,31 @@ export const HeroCarousel: React.FC = () => {
   return (
     <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 pt-2 sm:pt-4">
       <div 
-        className="relative w-full aspect-[16/9] md:aspect-[21/9] lg:aspect-[2.5/1] rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-white/10 bg-slate-900"
+        className="relative w-full aspect-[2.5/1] rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-white/10 bg-slate-900"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
         aria-label="N&M18 TRANSPORT แบนเนอร์บริการรถกระบะรับจ้าง"
       >
         {/* Slides */}
-        {slideImages.map((src, index) => {
+        {slides.map((slide, index) => {
           const isActive = index === currentSlide;
           return (
             <div
-              key={src}
+              key={slide.src}
               className={`absolute inset-0 transition-opacity duration-1000 ease-in-out z-0 bg-slate-900 ${
                 isActive ? 'opacity-100' : 'opacity-0 pointer-events-none'
               }`}
             >
               <Image
-                src={src}
-                alt="N&M18 TRANSPORT บริการรถรับจ้างตู้ทึบ ขนของ ย้ายบ้าน"
+                src={slide.src}
+                alt={slide.alt}
                 fill
                 priority={index === 0}
                 loading={index === 0 ? undefined : "lazy"}
                 fetchPriority={index === 0 ? "high" : "low"}
+                quality={index === 0 ? 78 : 72}
                 className="object-cover object-center"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 1920px"
+                sizes="(max-width: 1280px) 100vw, 1280px"
               />
             </div>
           );
@@ -81,7 +88,7 @@ export const HeroCarousel: React.FC = () => {
 
         {/* Dot Indicators */}
         <div className="absolute bottom-2 sm:bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 z-20">
-          {slideImages.map((_, index) => (
+          {slides.map((_, index) => (
             <button
               key={index}
               onClick={() => setCurrentSlide(index)}

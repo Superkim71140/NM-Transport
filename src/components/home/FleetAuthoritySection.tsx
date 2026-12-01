@@ -223,7 +223,7 @@ export const FleetAuthoritySection: React.FC = () => {
             <p className="text-slate-800 font-bold text-sm sm:text-base flex items-center justify-center flex-wrap gap-2">
               <span>พร้อมให้บริการช่วยเหลือ ลูกค้า 24 ชั่วโมง</span>
               <a 
-                href="tel:0958010958" 
+                href="tel:+66958010958" 
                 className="text-[#FF4500] hover:underline inline-flex items-center gap-1 transition-colors"
                 aria-label="โทรสอบถาม 095-801-0958"
               >

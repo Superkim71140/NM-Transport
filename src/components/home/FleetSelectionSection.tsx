@@ -185,7 +185,7 @@ export const FleetSelectionSection: React.FC = () => {
             <div className="text-center pt-6 border-t border-white/5">
               <p className="text-sm md:text-base text-slate-300 font-medium flex flex-col sm:flex-row items-center justify-center gap-2">
                 พร้อมให้บริการและให้คำปรึกษาตลอด 24 ชั่วโมง
-                <a href="tel:0958010958" className="inline-flex items-center gap-2 text-[#FF4500] font-bold hover:text-[#EA580C] transition-colors mt-2 sm:mt-0">
+                <a href="tel:+66958010958" className="inline-flex items-center gap-2 text-[#FF4500] font-bold hover:text-[#EA580C] transition-colors mt-2 sm:mt-0">
                   <FaPhoneVolume className="shrink-0" />
                   โทร 095-801-0958
                 </a>

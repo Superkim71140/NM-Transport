@@ -18,7 +18,7 @@ export const ContactSection: React.FC = () => {
             </div>
             <h3 className="text-xl font-bold mb-2">โทรศัพท์</h3>
             <p className="text-lg text-white font-medium mb-4">095-801-0958</p>
-            <Button href="tel:0958010958" aria-label="โทรติดต่อ N&M18 TRANSPORT เพื่อจองคิวรถรับจ้าง" className="w-full">โทรเลย</Button>
+            <Button href="tel:+66958010958" aria-label="โทรติดต่อ N&M18 TRANSPORT เพื่อจองคิวรถรับจ้าง" className="w-full">โทรเลย</Button>
           </div>
           <div className="glass-card p-8 flex flex-col items-center border-line-green/30">
             <div className="w-16 h-16 bg-line-green/10 text-line-green flex items-center justify-center text-3xl rounded-full mb-4">

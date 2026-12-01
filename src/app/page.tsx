@@ -32,119 +32,149 @@ import { CTASection } from '../components/sections/CTASection';
 import { ServiceCard } from '../components/cards/ServiceCard';
 import { Container } from '../components/ui/Container';
 import { FleetAuthoritySection } from '../components/home/FleetAuthoritySection';
-import { LazyReviewsSection } from '../components/performance/LazyBelowFoldSections';
+import { ReviewsSection } from '../components/performance/LazyBelowFoldSections';
+import { DirectAnswerBox } from '../components/seo/DirectAnswerBox';
+import { QuickQuoteBuilder } from '../components/conversion/QuickQuoteBuilder';
+import { JsonLd } from '../components/seo/JsonLd';
+import { SITE, SITE_URL, absoluteUrl } from '../data/site-config';
+import { homeFaqs } from '../data/home-faq';
+import {
+  buildBreadcrumbList,
+  buildFaqPage,
+  buildGraph,
+  buildPriceOffer,
+  buildServiceNode,
+} from '../lib/schema';
 import dynamic from 'next/dynamic';
 import { ProgrammaticHub } from '../components/seo/ProgrammaticHub';
 
 const IndexFAQ = dynamic(() => import('./IndexFAQ').then(m => m.IndexFAQ), { ssr: true });
 
+const HOME_TITLE =
+  "รถกระบะตู้ทึบรับจ้างย้ายบ้าน ย้ายคอนโด กรุงเทพฯ ฝั่งธนบุรี เริ่ม 1,000.-";
+const HOME_DESCRIPTION =
+  "รถกระบะตู้ทึบรับจ้างย้ายบ้าน ย้ายคอนโด ย้ายหอพัก พร้อมคนยกของ ฝั่งธนบุรี กรุงเทพฯ ปทุมธานี นนทบุรี ชลบุรี ระยอง และขนย้ายต่างจังหวัด เริ่มต้น 1,000 บาท โทร 095-801-0958 LINE @952yyanc";
+
 export const metadata: Metadata = {
-  title: "N&M18 TRANSPORT - รถกระบะตู้ทึบ/รถ 4 ล้อใหญ่รับจ้างขนของ ย้ายบ้าน เริ่ม 1,000.-",
-  description: "N&M18 TRANSPORT บริการรถกระบะตู้ทึบรับจ้าง รถ 4 ล้อใหญ่ย้ายบ้าน ย้ายหอพัก คอนโด กรุงเทพ-ปริมณฑลและทั่วไทย ราคาถูก ปลอดภัย เริ่มต้น 1,000 บาท โทร 095-801-0958",
+  // `absolute` prevents the layout template from producing
+  // "... | N&M18 TRANSPORT | N&M18 TRANSPORT"
+  title: {
+    absolute: `${HOME_TITLE} | N&M18 TRANSPORT`,
+  },
+  description: HOME_DESCRIPTION,
   alternates: {
-    canonical: "https://www.nm18transport.com/",
+    canonical: SITE_URL,
   },
   openGraph: {
-    title: "N&M18 TRANSPORT - รถกระบะตู้ทึบ/รถ 4 ล้อใหญ่รับจ้างขนของ ย้ายบ้าน",
-    description: "บริการรถกระบะตู้ทึบรับจ้าง รถ 4 ล้อใหญ่ย้ายบ้าน ย้ายหอพัก คอนโด กรุงเทพ-ปริมณฑลและทั่วไทย โทร 095-801-0958",
-    url: "https://www.nm18transport.com/",
-    siteName: "N&M18 TRANSPORT",
-    locale: "th_TH",
-    type: "website",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    url: SITE_URL,
+    siteName: SITE.name,
+    locale: SITE.locale,
+    type: 'website',
     images: [
       {
-        url: "https://www.nm18transport.com/images/logos/logo-nm18.png",
-        width: 1200,
-        height: 630,
-        alt: "N&M18 TRANSPORT บริการรถกระบะรับจ้างขนของ",
+        url: absoluteUrl(SITE.ogImage),
+        width: SITE.ogImageWidth,
+        height: SITE.ogImageHeight,
+        alt: "N&M18 TRANSPORT บริการรถกระบะตู้ทึบรับจ้าง ย้ายบ้าน ย้ายคอนโด ฝั่งธนบุรี กรุงเทพฯ ปริมณฑล",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "N&M18 TRANSPORT - รถกระบะตู้ทึบ/รถ 4 ล้อใหญ่รับจ้างขนของ ย้ายบ้าน",
-    description: "บริการรถกระบะตู้ทึบรับจ้าง รถ 4 ล้อใหญ่ย้ายบ้าน ย้ายหอพัก คอนโด กรุงเทพ-ปริมณฑลและทั่วไทย โทร 095-801-0958",
-    images: ["https://www.nm18transport.com/images/logos/logo-nm18.png"],
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [absoluteUrl(SITE.ogImage)],
   },
 };
 
 export default function Home() {
-  const jsonLd = [
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "หน้าแรก",
-          "item": "https://www.nm18transport.com"
-        }
-      ]
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "คิดค่าบริการขนส่งอย่างไร?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "ราคาขึ้นอยู่กับ ระยะทาง + ประเภทรถ + จำนวนคนยกของ ครับ แนะนำให้ทักแชทหรือโทรแจ้งต้นทาง-ปลายทาง เพื่อให้เราประเมินราคาเหมาจ่ายที่คุ้มที่สุดให้ฟรีครับ"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "สินค้าจะปลอดภัยไหม มีประกันหรือเปล่า?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "ปลอดภัยแน่นอนครับ รถทุกคันเป็นตู้ทึบอลูมิเนียมกันน้ำฝน 100% มีอุปกรณ์เซฟตี้รัดของแน่นหนา และมีประกันความเสียหายกรณีเกิดอุบัติเหตุตามเงื่อนไขที่ตกลงกันครับ"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "มีบริการช่วยยกของด้วยไหม?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "มีครับ! เรามีทีมงานมืออาชีพพร้อมช่วยยกของ จัดเรียง และดูแลสินค้าของท่านอย่างระมัดระวังตลอดการขนย้ายครับ"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "ต้องจองคิวล่วงหน้ากี่วัน?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "จองล่วงหน้า 1-3 วันเพื่อให้ได้เวลาที่ต้องการที่สุด หรือกรณีงานด่วนสามารถติดต่อสอบถามคิวรถว่างในแต่ละวันได้ทันทีตลอด 24 ชม. ครับ"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "รถกระบะตู้ทึบ บรรทุกของได้เยอะแค่ไหน?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "ตู้ทึบสูง 2.10 เมตร สามารถบรรทุกตู้เย็นขนาดใหญ่ ที่นอน 6 ฟุต เครื่องซักผ้า และกล่องพัสดุได้เป็นจำนวนมาก เหมาะมากสำหรับการย้ายห้องพัก หอพัก และคอนโดครับ"
-          }
-        }
-      ]
-    }
-  ];
+  // FAQPage is generated from the SAME array IndexFAQ renders, so the structured
+  // data can never drift from the visible Q&A (a Google/AI-citation hard rule).
+  const graph = buildGraph([
+    buildBreadcrumbList([{ name: 'หน้าแรก', item: '/' }]),
+    buildServiceNode({
+      path: '/',
+      name: 'บริการรถกระบะตู้ทึบรับจ้างย้ายบ้าน ย้ายคอนโด',
+      serviceType: 'Moving and Transport Service',
+      description:
+        'บริการรถกระบะตู้ทึบและรถ 4 ล้อใหญ่สำหรับย้ายบ้าน ย้ายคอนโด ย้ายหอพัก ขนส่งมอเตอร์ไซค์-บิ๊กไบค์ และรับส่งสัตว์เลี้ยง ครอบคลุมฝั่งธนบุรี กรุงเทพฯ ปทุมธานี นนทบุรี ชลบุรี ระยอง และเส้นทางต่างจังหวัดทั่วไทย',
+      offer: buildPriceOffer({
+        path: '/',
+        price: SITE.startingPriceThb,
+        name: 'ค่าบริการเริ่มต้นรถกระบะตู้ทึบรับจ้าง',
+      }),
+    }),
+    buildFaqPage(
+      homeFaqs.map((faq) => ({ question: faq.question, answer: faq.answer })),
+      '/'
+    ),
+  ]);
 
   return (
     <main className="w-full bg-[#050a14] min-h-screen overflow-x-hidden">
-      <script
-        type="application/ld+json"
-        id="homepage-jsonld"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
-        }}
-      />
+      <JsonLd id="homepage-jsonld" data={graph} />
       
       {/* 1. Auto-Sliding Hero Carousel */}
       <HeroCarousel />
 
-      {/* 2. Value Props / Feature Highlights Grid */}
-      <section className="relative z-10 pb-12 -mt-10 sm:-mt-12 w-full overflow-hidden">
+      {/*
+        2. PRIMARY H1 + AEO SUMMARY
+        The carousel is image-only, so the page's single H1 lives in this static,
+        server-rendered block directly beneath it. It is plain text (no image, no
+        web font dependency beyond the body font) so it introduces zero CLS and
+        keeps the hero's visual rhythm — the old "-mt-10" overlap was replaced by
+        normal flow spacing because the H1 now occupies that space.
+      */}
+      <section
+        aria-labelledby="home-h1"
+        className="relative z-10 w-full pt-8 sm:pt-10"
+      >
+        <Container>
+          <h1
+            id="home-h1"
+            className="mx-auto max-w-4xl text-center text-[1.65rem] font-black leading-snug tracking-tight text-white sm:text-4xl lg:text-[2.6rem]"
+          >
+            รถกระบะตู้ทึบรับจ้างย้ายบ้าน ย้ายคอนโด{' '}
+            <span className="bg-gradient-to-r from-orange-lava via-orange-glow to-amber-400 bg-clip-text text-transparent">
+              ฝั่งธนบุรี-กรุงเทพฯ-ปริมณฑล
+            </span>{' '}
+            และต่างจังหวัด
+          </h1>
+
+          <p className="mx-auto mt-4 max-w-3xl text-center text-sm leading-relaxed text-slate-300 sm:text-base">
+            N&amp;M18 TRANSPORT ให้บริการรถกระบะตู้ทึบและรถ 4 ล้อใหญ่สำหรับย้ายบ้าน ย้ายคอนโด
+            และย้ายหอพัก พร้อมทีมยกของและแพ็คกันกระแทก ราคาเริ่มต้น 1,000 บาท
+            ประเมินจากระยะทางจริงและปริมาณสัมภาระ โดยแจ้งราคาสุทธิชัดเจนก่อนเริ่มงาน
+            จองคิวได้ตลอด 24 ชั่วโมงที่ 095-801-0958 หรือ LINE @952yyanc
+          </p>
+
+          <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a
+              href={SITE.phoneHref}
+              aria-label={`โทรจองรถ N&M18 TRANSPORT ${SITE.phoneDisplay}`}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-orange-lava to-orange-glow px-7 py-3.5 text-sm font-bold text-white shadow-neon-orange transition-transform hover:scale-[1.02] sm:w-auto"
+            >
+              <FaPhoneVolume aria-hidden="true" />
+              <span>โทร {SITE.phoneDisplay}</span>
+            </a>
+            <a
+              href={SITE.lineUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`แชท LINE ${SITE.lineId} ประเมินราคาฟรี`}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-line-green/40 bg-line-green/15 px-7 py-3.5 text-sm font-bold text-line-green transition-colors hover:bg-line-green hover:text-white sm:w-auto"
+            >
+              <FaLine aria-hidden="true" className="text-lg" />
+              <span>แชท LINE {SITE.lineId}</span>
+            </a>
+          </div>
+        </Container>
+      </section>
+
+      {/* 3. Value Props / Feature Highlights Grid */}
+      <section className="relative z-10 pb-12 pt-10 sm:pt-12 w-full overflow-hidden">
         <Container>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             
@@ -201,7 +231,7 @@ export default function Home() {
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden">
           <div className="relative w-full max-w-[1400px] h-full min-h-[550px] opacity-25 lg:opacity-30">
             <Image
-              src="/nm18backg.png"
+              src="/nm18backg.webp"
               alt="แผนที่เส้นทางโลจิสติกส์ N&M18 TRANSPORT ขนส่งทั่วไทย"
               fill
               loading="lazy"
@@ -248,8 +278,8 @@ export default function Home() {
               description="เดินทางปลอดภัยด้วยรถกระบะตู้ทึบดูแลอุณหภูมิ ถ่ายรูปและคลิปวิดีโออัปเดตตลอดทาง ดูแลอย่างทะนุถนอม"
               icon={FaPaw}
               href="/service/pets"
-              imageSrc="/NM18-freight-cargo-chartered-truck.webp"
-              imageAlt="บริการรับส่งสัตว์เลี้ยงและสินค้าเหมาคัน N&M18 TRANSPORT"
+              imageSrc="/images/services/nm18-pet-taxi-service.webp"
+              imageAlt="บริการรับส่งสัตว์เลี้ยง Pet Taxi ด้วยรถกระบะตู้ทึบควบคุมอุณหภูมิ N&M18 TRANSPORT"
               priceBadge="VIP Service"
             />
 
@@ -270,27 +300,27 @@ export default function Home() {
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-5">
             
             <div className="aspect-[4/3] rounded-2xl overflow-hidden relative border border-white/10 bg-slate-900 group hover:border-orange-lava hover:shadow-[0_0_20px_rgba(255,69,0,0.3)] transition-all duration-300">
-              <Image src="/images/portfolio/S__2531437.webp" alt="บริการรถกระบะรับจ้างตู้ทึบ ขนของ ย้ายบ้าน กรุงเทพ ปริมณฑล ราคาถูก N&M18 TRANSPORT" fill loading="lazy" sizes="(max-width: 768px) 50vw, 33vw" quality={75} className="object-cover transition-transform duration-500 group-hover:scale-110" />
+              <Image src="/images/portfolio/nm18-team-trolley-house-moving-loading.webp" alt="ทีมงาน N&M18 TRANSPORT ใช้รถเข็นลำเลียงเครื่องใช้ไฟฟ้าและกล่องขึ้นรถกระบะตู้ทึบ" fill loading="lazy" sizes="(max-width: 768px) 50vw, 33vw" quality={75} className="object-cover transition-transform duration-500 group-hover:scale-110" />
             </div>
 
             <div className="aspect-[4/3] rounded-2xl overflow-hidden relative border border-white/10 bg-slate-900 group hover:border-orange-lava hover:shadow-[0_0_20px_rgba(255,69,0,0.3)] transition-all duration-300">
-              <Image src="/images/portfolio/S__17556285.webp" alt="บริการขนย้ายหอพัก ย้ายคอนโด พร้อมทีมงานยกของ กรุงเทพ ปริมณฑล N&M18 TRANSPORT" fill loading="lazy" sizes="(max-width: 768px) 50vw, 33vw" quality={75} className="object-cover transition-transform duration-500 group-hover:scale-110" />
+              <Image src="/images/portfolio/nm18-narrow-alley-motorcycle-pickup-bangkok.webp" alt="รถกระบะตู้ทึบเข้าซอยแคบหน้าบ้านลูกค้า รับส่งมอเตอร์ไซค์ถึงหน้าประตู" fill loading="lazy" sizes="(max-width: 768px) 50vw, 33vw" quality={75} className="object-cover transition-transform duration-500 group-hover:scale-110" />
             </div>
 
             <div className="aspect-[4/3] rounded-2xl overflow-hidden relative border border-white/10 bg-slate-900 group hover:border-orange-lava hover:shadow-[0_0_20px_rgba(255,69,0,0.3)] transition-all duration-300">
-              <Image src="/images/portfolio/S__2531426.webp" alt="บริการรถ 6 ล้อรับจ้าง ขนของจำนวนมาก ย้ายบ้าน ย้ายสำนักงาน ทั่วประเทศ N&M18 TRANSPORT" fill loading="lazy" sizes="(max-width: 768px) 50vw, 33vw" quality={75} className="object-cover transition-transform duration-500 group-hover:scale-110" />
+              <Image src="/images/portfolio/nm18-multi-truck-industrial-drum-convoy.webp" alt="ขบวนรถกระบะตู้ทึบ 2 คันพร้อมสายรัดแน่นหนา สำหรับงานเหมาขนส่งโรงงานและย้ายบ้านใหญ่" fill loading="lazy" sizes="(max-width: 768px) 50vw, 33vw" quality={75} className="object-cover transition-transform duration-500 group-hover:scale-110" />
             </div>
 
             <div className="aspect-[4/3] rounded-2xl overflow-hidden relative border border-white/10 bg-slate-900 group hover:border-orange-lava hover:shadow-[0_0_20px_rgba(255,69,0,0.3)] transition-all duration-300">
-              <Image src="/images/portfolio/S__17556168.webp" alt="บริการขนส่งมอเตอร์ไซค์ Big Bike ด้วยรถรับจ้างตู้ทึบ ปลอดภัย ทั่วประเทศ N&M18 TRANSPORT" fill loading="lazy" sizes="(max-width: 768px) 50vw, 33vw" quality={75} className="object-cover transition-transform duration-500 group-hover:scale-110" />
+              <Image src="/images/portfolio/nm18-multi-truck-wrapped-scooter-fleet.webp" alt="ห่อฟิล์มกันรอยรอบคัน เตรียมขนส่งรถมอเตอร์ไซค์หลายคันพร้อมกันแบบเหมาเที่ยว" fill loading="lazy" sizes="(max-width: 768px) 50vw, 33vw" quality={75} className="object-cover transition-transform duration-500 group-hover:scale-110" />
             </div>
 
             <div className="aspect-[4/3] rounded-2xl overflow-hidden relative border border-white/10 bg-slate-900 group hover:border-orange-lava hover:shadow-[0_0_20px_rgba(255,69,0,0.3)] transition-all duration-300">
-              <Image src="/images/portfolio/S__2531424.webp" alt="บริการแพ็คของกันกระแทก พร้อมทีมงานขนย้ายบ้าน ย้ายหอพัก อย่างปลอดภัย N&M18 TRANSPORT" fill loading="lazy" sizes="(max-width: 768px) 50vw, 33vw" quality={75} className="object-cover transition-transform duration-500 group-hover:scale-110" />
+              <Image src="/images/portfolio/nm18-sidecar-motorcycle-transport-thailand.webp" alt="บริการขนส่งรถมอเตอร์ไซค์พ่วงข้างและซาเล้งถึงหน้าบ้านทั่วไทย" fill loading="lazy" sizes="(max-width: 768px) 50vw, 33vw" quality={75} className="object-cover transition-transform duration-500 group-hover:scale-110" />
             </div>
 
             <div className="aspect-[4/3] rounded-2xl overflow-hidden relative border border-white/10 bg-slate-900 group hover:border-orange-lava hover:shadow-[0_0_20px_rgba(255,69,0,0.3)] transition-all duration-300">
-              <Image src="/images/portfolio/S__2531422.webp" alt="บริการรถกระบะรับจ้างขนของทั่วไป รถตู้ทึบกันฝน กรุงเทพ ปริมณฑล และทั่วประเทศ N&M18 TRANSPORT" fill loading="lazy" sizes="(max-width: 768px) 50vw, 33vw" quality={75} className="object-cover transition-transform duration-500 group-hover:scale-110" />
+              <Image src="/images/portfolio/nm18-night-service-24h-moving-truck.webp" alt="ทีมงาน N&M18 ให้บริการขนย้ายด่วนช่วงกลางคืนตลอด 24 ชั่วโมง" fill loading="lazy" sizes="(max-width: 768px) 50vw, 33vw" quality={75} className="object-cover transition-transform duration-500 group-hover:scale-110" />
             </div>
 
           </div>
@@ -305,7 +335,7 @@ export default function Home() {
               <span>ดูผลงานทั้งหมด</span>
             </Link>
             <a 
-              href="https://www.facebook.com/profile.php?id=100085299521050" 
+              href={SITE.facebookUrl} 
               target="_blank" 
               rel="noopener noreferrer" 
               aria-label="ดูรีวิวเพิ่มเติมของ N&M18 TRANSPORT บน Facebook" 
@@ -337,7 +367,7 @@ export default function Home() {
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden">
           <div className="relative w-full max-w-[1400px] h-full min-h-[600px] opacity-25 lg:opacity-30">
             <Image
-              src="/nm18backg1.png"
+              src="/nm18backg1.webp"
               alt="จุดเด่นและข้อได้เปรียบของบริการขนส่ง N&M18 TRANSPORT"
               fill
               loading="lazy"
@@ -482,7 +512,7 @@ export default function Home() {
             <p className="text-text-gray max-w-xl mx-auto">ความประทับใจจากการบริการขนย้ายของ N&M18 TRANSPORT</p>
           </div>
           
-          <LazyReviewsSection />
+          <ReviewsSection />
         </Container>
       </section>
 
@@ -505,8 +535,8 @@ export default function Home() {
             
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center">
               <a 
-                href="tel:0958010958" 
-                aria-label="โทรเช็คราคากับเจ้าหน้าที่ 095-801-0958" 
+                href={SITE.phoneHref} 
+                aria-label={`โทรเช็คราคากับเจ้าหน้าที่ ${SITE.phoneDisplay}`} 
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 sm:px-8 py-3.5 rounded-full font-bold text-sm sm:text-base text-white bg-gradient-to-r from-orange-lava to-orange-glow shadow-neon-orange transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(255,69,0,0.9)]"
               >
                 <FaCalculator className="shrink-0" />
@@ -514,7 +544,7 @@ export default function Home() {
               </a>
 
               <a 
-                href="https://liff.line.me/1645278921-kWRPP32q/?accountId=952yyanc" 
+                href={SITE.lineUrl} 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 aria-label="เช็คราคาผ่าน LINE ตลอด 24 ชม." 
@@ -588,6 +618,57 @@ export default function Home() {
         </Container>
       </section>
 
+      {/* 10.5 AEO / GEO Direct-Answer Summary */}
+      <section className="py-12 w-full">
+        <Container>
+          <DirectAnswerBox
+            headingId="home-direct-answer"
+            question="รถกระบะตู้ทึบรับจ้างย้ายบ้าน ย้ายคอนโด ที่ไหนดี ราคาเท่าไหร่ และให้บริการพื้นที่ไหนบ้าง?"
+            answer={`N&M18 TRANSPORT คือบริการรถกระบะตู้ทึบรับจ้างย้ายบ้าน ย้ายคอนโด ย้ายหอพัก และรับส่งสัตว์เลี้ยง พร้อมทีมยกของมืออาชีพ ให้บริการ 29 เขต/อำเภอ ครอบคลุมฝั่งธนบุรี กรุงเทพฯ ปทุมธานี นนทบุรี ชลบุรี ระยอง และขนย้ายต่างจังหวัด ราคาเริ่มต้น 1,000 บาท ประเมินตามระยะทางจริงและปริมาณสัมภาระ จองคิว 24 ชั่วโมงที่ ${SITE.phoneDisplay} หรือ LINE ${SITE.lineId}`}
+            facts={[
+              {
+                label: 'พื้นที่ให้บริการหลัก',
+                value: 'ฝั่งธนบุรี 15 เขต · กรุงเทพฯ เหนือ 4 เขต · ปทุมธานี · นนทบุรี · ชลบุรี · ระยอง',
+              },
+              {
+                label: 'ประเภทรถ',
+                value: 'รถกระบะตู้ทึบ (สูง ~2.10 ม.) และรถ 4 ล้อใหญ่ตู้ทึบ',
+              },
+              {
+                label: 'บริการเสริม',
+                value: 'ทีมยกของ · แพ็คกันกระแทก · ขนส่งมอเตอร์ไซค์/บิ๊กไบค์ · Pet Taxi',
+              },
+              {
+                label: 'เวลาให้บริการและเงื่อนไขราคา',
+                value: '24 ชั่วโมงทุกวัน · แจ้งราคาสุทธิชัดเจนก่อนเริ่มงาน',
+              },
+            ]}
+            priceRows={[
+              {
+                service: 'ย้ายหอพัก / คอนโด 1 ห้องนอน',
+                startingPrice: 'เริ่ม 1,000.-',
+                note: 'รถกระบะตู้ทึบ + คนขับช่วยยก 1 ท่าน',
+              },
+              {
+                service: 'ย้ายคอนโดพร้อมคนยกของ',
+                startingPrice: 'เริ่ม 1,500.-',
+                note: 'เพิ่มทีมยกตามจำนวนชั้นและปริมาณของ',
+              },
+              {
+                service: 'ย้ายบ้าน / ทาวน์โฮม (4 ล้อใหญ่)',
+                startingPrice: 'เริ่ม 2,500.-',
+                note: 'เหมาะกับเฟอร์นิเจอร์ครบชุด',
+              },
+              {
+                service: 'รับส่งสัตว์เลี้ยง / ขนส่งมอเตอร์ไซค์',
+                startingPrice: 'เริ่ม 1,000.-',
+                note: 'แจ้งชนิดสัตว์เลี้ยงหรือรุ่นรถเพื่อประเมิน',
+              },
+            ]}
+          />
+        </Container>
+      </section>
+
       {/* 11. FAQ Section */}
       <section className="py-20 w-full overflow-hidden" id="faq">
         <Container>
@@ -599,6 +680,91 @@ export default function Home() {
           </div>
           
           <IndexFAQ />
+        </Container>
+      </section>
+
+      {/* 11.5 Quick Quote Builder (SXO: 3-tap quote request) */}
+      <section className="w-full py-14 sm:py-16" id="quick-quote">
+        <Container>
+          <QuickQuoteBuilder
+            defaultService="ย้ายคอนโด"
+            title="เช็คราคาค่าขนย้าย ไวใน 3 ขั้นตอน"
+            intro="เลือกประเภทบริการ ต้นทาง และปลายทาง ระบบจะสร้างข้อความสรุปให้คัดลอกส่งให้ทีมงานประเมินราคาผ่าน LINE ได้ทันที — ไม่ต้องกรอกฟอร์มยาว"
+          />
+        </Container>
+      </section>
+
+      {/* 11.8 Editorial Guides Showcase (Internal Link Equity → Pillar Articles) */}
+      <section className="py-14 border-t border-white/5 w-full" id="guides">
+        <Container>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-2">
+                บทความและคู่มือ <span className="text-orange-lava">เตรียมตัวก่อนย้าย</span>
+              </h2>
+              <p className="text-text-gray text-sm sm:text-base">
+                เช็กลิสต์การย้ายบ้าน ย้ายคอนโด วิธีแพ็คของแตกง่าย และคู่มือ Pet Taxi ต่างจังหวัด
+              </p>
+            </div>
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-orange-lava hover:text-orange-glow transition-colors shrink-0"
+            >
+              <span>ดูบทความทั้งหมด</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              {
+                href: '/blog/condo-moving-thonburi-bangkok',
+                badge: 'คู่มือย้ายคอนโด',
+                title: 'ย้ายคอนโดฝั่งธนบุรี-กรุงเทพฯ พร้อมคนยกของ',
+                desc: 'เช็กลิสต์จองลิฟต์ ความสูงลานจอด 2.10 ม. และวิธีเตรียมตัวก่อนย้าย',
+              },
+              {
+                href: '/blog/pet-transport-bangkok-chonburi-rayong',
+                badge: 'Pet Taxi ต่างจังหวัด',
+                title: 'รับส่งสัตว์เลี้ยง กรุงเทพฯ–ชลบุรี–ระยอง',
+                desc: 'มาตรฐานตู้ทึบจัดการอุณหภูมิ การเตรียมกรง และจุดแวะพักให้น้ำ',
+              },
+              {
+                href: '/blog/ultimate-moving-guide',
+                badge: 'คู่มือย้ายบ้าน',
+                title: 'วางแผนย้ายบ้าน-หอพัก เลือกขนาดรถไม่พลาด',
+                desc: 'เปรียบเทียบกระบะตู้ทึบ 4 ล้อใหญ่ 6 ล้อ และ Moving Checklist ฉบับเต็ม',
+              },
+              {
+                href: '/blog/packing-fragile-items',
+                badge: 'เทคนิคแพ็คของ',
+                title: 'วิธีแพ็คของแตกง่าย ทีวี ตู้เย็น กระจก',
+                desc: 'ขั้นตอนห่อบับเบิ้ล ซีลฟิล์มยืด และจัดเรียงบนรถไม่ให้ล้มกระแทก',
+              },
+            ].map((guide) => (
+              <Link
+                key={guide.href}
+                href={guide.href}
+                className="group rounded-2xl border border-white/10 bg-[#0b1528]/80 p-5 flex flex-col justify-between hover:border-orange-lava/50 transition-all duration-300"
+              >
+                <div>
+                  <span className="inline-block rounded-full bg-orange-lava/10 border border-orange-lava/25 px-2.5 py-0.5 text-[11px] font-semibold text-orange-lava mb-3">
+                    {guide.badge}
+                  </span>
+                  <h3 className="text-base font-bold text-white group-hover:text-orange-lava transition-colors mb-2 leading-snug">
+                    {guide.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">
+                    {guide.desc}
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-200 group-hover:text-orange-lava">
+                  <span>อ่านคู่มือ</span>
+                  <span aria-hidden="true">→</span>
+                </span>
+              </Link>
+            ))}
+          </div>
         </Container>
       </section>
 

@@ -26,6 +26,7 @@ yarn-debug.log*
 yarn-error.log*
 
 # local env files
+.env*
 .env*.local
 
 # vercel
@@ -35,7 +36,14 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# external tooling
-/claude-seo-main/
-/impeccable-main/
+# external tooling & review artifacts
+claude-seo-main/
+ponytail-main/
+impeccable-main/
+superpowers-main/
+*.zip
+nm-transport-code-bundle.txt
+phase10-review-*.txt
+seo-full-review-*.md
+
 
